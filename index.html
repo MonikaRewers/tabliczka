@@ -224,11 +224,41 @@ let db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!db.profiles){db={profiles:[],current:null}}
 
+const isNew=!db.firstRun;
 if(!db.firstRun){db.firstRun=Date.now();save()}
 const isFull=()=>!!db.unlocked;
 const daysLeft=()=>Math.max(0,TRIAL_DAYS-Math.floor((Date.now()-db.firstRun)/864e5));
 const canPlay=m=>isFull()||promoOn()||(FREE_MODES.includes(m)&&daysLeft()>0);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+
+/* ===== LICZNIK WEJŚĆ (GoatCounter) =====
+   Liczy tylko: wejście na stronę, nowe urządzenie, dzień wersji próbnej, kliknięcia "Kup" i odblokowania.
+   Bez ciasteczek, bez imion dzieci, bez wyników. Imiona i postępy zostają tylko na telefonie.
+   Własne wejścia autorki: otwórz raz stronę z ?bezlicznika na końcu adresu, a ten telefon przestanie być liczony.
+   Pusty GC_CODE wyłącza licznik. */
+const GC_CODE="wycinankowa-tabliczka";
+try{const q=new URLSearchParams(location.search);
+  if(q.has("bezlicznika"))localStorage.setItem("bez-licznika","1");
+  if(q.has("zlicznikiem"))localStorage.removeItem("bez-licznika")}catch(e){}
+function track(path,title,isEvent){
+  try{
+    if(!GC_CODE||location.protocol!=="https:"||localStorage.getItem("bez-licznika"))return;
+    if(navigator.webdriver)return;
+    const u=new URLSearchParams({p:path,t:title||path,rnd:Math.random().toString(36).slice(2)});
+    if(isEvent)u.set("e","true");
+    else if(document.referrer&&!document.referrer.startsWith(location.origin))u.set("r",document.referrer);
+    new Image().src="https://"+GC_CODE+".goatcounter.com/count?"+u;
+  }catch(e){}
+}
+function trialState(){
+  if(isFull())return["z-kodem","Otwarcie: pełna wersja (zapłacone)"];
+  const day=Math.floor((Date.now()-db.firstRun)/864e5)+1;
+  if(day<=TRIAL_DAYS)return["dzien-"+day,"Otwarcie: wersja próbna, dzień "+day];
+  return["po-probie-bez-kodu","Otwarcie: po 7 dniach, bez zapłaty"];
+}
+track("/","Wejście na stronę");
+if(isNew)track("nowe-urzadzenie","Nowe urządzenie (start wersji próbnej)",true);
+{const[s,t]=trialState();track("otwarcie-"+s,t,true)}
 const me=()=>db.profiles.find(p=>p.id===db.current);
 
 /* ---------- facts & mastery ---------- */
@@ -456,8 +486,10 @@ function vUnlock(){
    <p style="margin:0;color:var(--muted);font-size:.9rem">Kod wpisujesz raz na każdym telefonie. Nie potrzebujesz konta ani internetu.</p>
   </div>`;
   app.querySelector(".back").onclick=()=>me()?vHome():vProfiles();
+  track("ekran-kup","Otwarty ekran \"Pełna wersja\"",true);
+  app.querySelector("a.big").onclick=()=>track("klik-kup","Kliknięcie \"Kup kod\" (przejście do płatności)",true);
   app.querySelector("#use").onclick=()=>{const c=app.querySelector("#code").value,m=app.querySelector("#msg");
-    if(validCode(c)){db.unlocked=c.toUpperCase();save();m.style.color="var(--mint)";m.textContent="Gotowe! Wszystko odblokowane.";confetti();setTimeout(()=>me()?vHome():vProfiles(),1400)}
+    if(validCode(c)){db.unlocked=c.toUpperCase();save();track("kod-wpisany","Odblokowanie kodem",true);m.style.color="var(--mint)";m.textContent="Gotowe! Wszystko odblokowane.";confetti();setTimeout(()=>me()?vHome():vProfiles(),1400)}
     else{m.style.color="var(--red)";m.textContent="Ten kod nie pasuje. Sprawdź litery i cyfry i spróbuj jeszcze raz."}};
 }
 /* Powrót ze Stripe: ?zaplacono={CHECKOUT_SESSION_ID} */
@@ -476,7 +508,7 @@ function vPaid(code){
 }
 const paid=new URLSearchParams(location.search).get("zaplacono");
 if(paid&&/^cs_(live|test)_[A-Za-z0-9]{10,}$/.test(paid)){
-  const code=codeFrom(paid);db.unlocked=code.replace(/-/g,"");save();
+  const code=codeFrom(paid);db.unlocked=code.replace(/-/g,"");save();track("zaplacono","Zapłata przez Stripe (powrót z płatności)",true);
   try{history.replaceState(null,"",location.pathname)}catch(e){}
   vPaid(code);
 }else if(me())vHome();else vProfiles();
