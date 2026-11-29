@@ -244,7 +244,8 @@ function track(path,title,isEvent){
   try{
     if(!GC_CODE||location.protocol!=="https:"||localStorage.getItem("bez-licznika"))return;
     if(navigator.webdriver)return;
-    const u=new URLSearchParams({p:path,t:title||path,rnd:Math.random().toString(36).slice(2)});
+    /* każda pozycja zaczyna się od "tabliczka-" / "Tabliczka:", żeby w panelu odróżnić ją od innych gier */
+    const u=new URLSearchParams({p:path==="/"?"/tabliczka/":"tabliczka-"+path,t:"Tabliczka: "+(title||path),rnd:Math.random().toString(36).slice(2)});
     if(isEvent)u.set("e","true");
     else if(document.referrer&&!document.referrer.startsWith(location.origin))u.set("r",document.referrer);
     new Image().src="https://"+GC_CODE+".goatcounter.com/count?"+u;
