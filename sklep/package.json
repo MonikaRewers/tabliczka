@@ -1,0 +1,25 @@
+{
+  "name": "wycinankowa-tabliczka-sklep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wycinankowa Tabliczka jako aplikacja do App Store i Google Play (Capacitor).",
+  "scripts": {
+    "build": "node zbuduj-www.mjs",
+    "sync": "node zbuduj-www.mjs && npx cap sync",
+    "ios": "node zbuduj-www.mjs && npx cap sync ios && npx cap open ios",
+    "android": "node zbuduj-www.mjs && npx cap sync android && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@fontsource/baloo-2": "^5.3.0",
+    "@fontsource/chakra-petch": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "cordova-plugin-purchase": "^13.20.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0"
+  }
+}
