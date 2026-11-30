@@ -16,6 +16,7 @@ Wszystko poniżej można skopiować do formularzy sklepów. Obrazki są w tym sa
 | Zakup w aplikacji | „Pełna wersja”, jednorazowy, identyfikator `pelna_wersja` |
 | Polityka prywatności | https://monikarewers.github.io/tabliczka/prywatnosc.html |
 | Strona wsparcia (Apple wymaga) | https://monikarewers.github.io/tabliczka/ |
+| E-mail kontaktowy | kontakt@revers.com.pl |
 
 ## Podtytuł (App Store, do 30 znaków)
 
