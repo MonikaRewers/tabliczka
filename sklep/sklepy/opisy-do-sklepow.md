@@ -14,8 +14,8 @@ Wszystko poniżej można skopiować do formularzy sklepów. Obrazki są w tym sa
 | Wiek | 6–12 lat (Apple: kategoria „Dla dzieci”, przedział 6–8 lat. Google: grupy wiekowe 6–8 i 9–12) |
 | Cena aplikacji | za darmo (pobranie) |
 | Zakup w aplikacji | „Pełna wersja”, jednorazowy, identyfikator `pelna_wersja` |
-| Polityka prywatności | https://monikarewers.github.io/tabliczka/prywatnosc.html |
-| Strona wsparcia (Apple wymaga) | https://monikarewers.github.io/tabliczka/ |
+| Polityka prywatności | https://www.revers.com.pl/prywatnosc.html |
+| Strona wsparcia (Apple wymaga) | https://www.revers.com.pl |
 | E-mail kontaktowy | kontakt@revers.com.pl |
 
 ## Podtytuł (App Store, do 30 znaków)
