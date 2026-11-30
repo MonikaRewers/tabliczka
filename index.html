@@ -183,6 +183,9 @@ function hexBadge(i){
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${h(47,Math.PI/6)}" fill="${p[0]}"/><polygon points="${h(41,Math.PI/6)}" fill="#0d0d2b"/><polygon points="${h(41,0)}" fill="none" stroke="${p[1]}" stroke-width="2.5" opacity=".9"/><polygon points="${h(33,Math.PI/6)}" fill="none" stroke="${p[2]}" stroke-width="2"/></svg>`;
 }
 const KEY="wycinankowa-tabliczka-v1";
+/* Aplikacja ze sklepu (App Store / Google Play, zbudowana w folderze sklep/). Tam: zakup przez sklep,
+   bez licznika, bez wersji próbnej na czas i bez linków do płatności poza sklepem. */
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 /* ===== USTAWIENIA SPRZEDAŻY ===== */
 const SHOP_URL="https://buy.stripe.com/6oUeV6e2p6kF5jVc9Z5gc02";      // link płatności Stripe (Payment Link)
 const PRICE="9,90 zł";
@@ -191,8 +194,8 @@ const TRIAL_DAYS=7;                                       // ile dni działa wer
 /* Promocja: Międzynarodowy Dzień Tabliczki Mnożenia. Cała aplikacja za darmo 20–26 listopada 2026 (czas polski). */
 const PROMO_START=new Date("2026-11-20T00:00:00+01:00").getTime();
 const PROMO_END=new Date("2026-11-27T00:00:00+01:00").getTime();   // koniec: 26.11 o północy
-const promoOn=()=>Date.now()>=PROMO_START&&Date.now()<PROMO_END;
-const promoSoon=()=>Date.now()<PROMO_START&&PROMO_START-Date.now()<14*864e5;
+const promoOn=()=>!NATIVE&&Date.now()>=PROMO_START&&Date.now()<PROMO_END;
+const promoSoon=()=>!NATIVE&&Date.now()<PROMO_START&&PROMO_START-Date.now()<14*864e5;
 const SALT="wt-2026-ludowa";                              // ten sam napis musi być w generator.html
 function h32(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
 const ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -228,7 +231,7 @@ const isNew=!db.firstRun;
 if(!db.firstRun){db.firstRun=Date.now();save()}
 const isFull=()=>!!db.unlocked;
 const daysLeft=()=>Math.max(0,TRIAL_DAYS-Math.floor((Date.now()-db.firstRun)/864e5));
-const canPlay=m=>isFull()||promoOn()||(FREE_MODES.includes(m)&&daysLeft()>0);
+const canPlay=m=>isFull()||promoOn()||(FREE_MODES.includes(m)&&(NATIVE||daysLeft()>0));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 
 /* ===== LICZNIK WEJŚĆ (GoatCounter) =====
@@ -242,7 +245,7 @@ try{const q=new URLSearchParams(location.search);
   if(q.has("zlicznikiem"))localStorage.removeItem("bez-licznika")}catch(e){}
 function track(path,title,isEvent){
   try{
-    if(!GC_CODE||location.protocol!=="https:"||localStorage.getItem("bez-licznika"))return;
+    if(NATIVE||!GC_CODE||location.protocol!=="https:"||localStorage.getItem("bez-licznika"))return;
     if(navigator.webdriver)return;
     /* każda pozycja zaczyna się od "tabliczka-" / "Tabliczka:", żeby w panelu odróżnić ją od innych gier */
     const u=new URLSearchParams({p:path==="/"?"/tabliczka/":"tabliczka-"+path,t:"Tabliczka: "+(title||path),rnd:Math.random().toString(36).slice(2)});
@@ -334,15 +337,15 @@ function vHome(){
   ${p.example?'<p class="note">To przykładowy gracz z wypełnionymi wynikami. Dodaj własnego na ekranie „Zmień”.</p>':""}`;
   app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>play(b.dataset.m));
   app.querySelector("#sw").onclick=vProfiles;
-  if(!isStandalone()){const ib=document.createElement("button");ib.className="big alt";ib.textContent="📲 Dodaj do ekranu głównego";ib.onclick=install;app.appendChild(ib)}
+  if(!isStandalone()&&!NATIVE){const ib=document.createElement("button");ib.className="big alt";ib.textContent="📲 Dodaj do ekranu głównego";ib.onclick=install;app.appendChild(ib)}
   if(!isFull()&&promoOn()){const b=document.createElement("div");b.className="promo";
     const dl=Math.max(1,Math.ceil((PROMO_END-Date.now())/864e5));
     b.innerHTML=`<b>🎉 Dzień Tabliczki Mnożenia!</b>Cała aplikacja za darmo do 26 listopada: dzielenie, mieszane i gra na czas. Zostało ${dl} ${dl===1?"dzień":"dni"}.`;
     app.querySelector(".modes").before(b);
     const u=document.createElement("button");u.className="big alt";u.textContent="Zostaw na zawsze za "+PRICE;u.onclick=vUnlock;app.appendChild(u);
-  }else if(!isFull()){const u=document.createElement("button");u.className="big";u.textContent="Odblokuj wszystko za "+PRICE;u.onclick=vUnlock;app.appendChild(u);
+  }else if(!isFull()){const u=document.createElement("button");u.className="big";u.textContent=NATIVE?"Odblokuj wszystko":"Odblokuj wszystko za "+PRICE;u.onclick=vUnlock;app.appendChild(u);
     if(promoSoon()){const b=document.createElement("p");b.className="note";b.innerHTML="🎉 <b>20 listopada: Dzień Tabliczki Mnożenia.</b> Od 20 do 26 listopada cała aplikacja za darmo!";app.appendChild(b)}
-    const n=document.createElement("p");n.className="note";const d=daysLeft();n.textContent=d>0?`Wersja próbna: mnożenie za darmo jeszcze przez ${d} ${d===1?"dzień":"dni"}.`:"Wersja próbna się skończyła. Wpisz kod, żeby grać dalej.";app.appendChild(n)}
+    const n=document.createElement("p");n.className="note";const d=daysLeft();n.textContent=NATIVE?"Mnożenie jest za darmo. Dzielenie, mieszane i gra na czas są w pełnej wersji.":d>0?`Wersja próbna: mnożenie za darmo jeszcze przez ${d} ${d===1?"dzień":"dni"}.`:"Wersja próbna się skończyła. Wpisz kod, żeby grać dalej.";app.appendChild(n)}
   app.querySelector("#zoo").onclick=vZoo;app.querySelector("#map").onclick=vMap;app.querySelector("#rec").onclick=vRecords;
 }
 
@@ -477,6 +480,7 @@ function confetti(){
 }
 
 function vUnlock(){
+  if(NATIVE)return parentGate(vStoreUnlock);
   app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Pełna wersja</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
    <p style="margin:0;font-size:1.1rem">${promoOn()?"Do 26 listopada cała aplikacja jest za darmo z okazji Dnia Tabliczki Mnożenia. Kup kod, żeby zostawić ją na zawsze.":daysLeft()>0?"Odblokuj dzielenie, tryb mieszany i grę na czas.":"Wersja próbna (7 dni) się skończyła. Odblokuj aplikację na zawsze: mnożenie, dzielenie, tryb mieszany i grę na czas."} <b>Jedna opłata ${PRICE}, na zawsze.</b> Bez reklam i bez abonamentu.</p>
@@ -493,6 +497,71 @@ function vUnlock(){
     if(validCode(c)){db.unlocked=c.toUpperCase();save();track("kod-wpisany","Odblokowanie kodem",true);m.style.color="var(--mint)";m.textContent="Gotowe! Wszystko odblokowane.";confetti();setTimeout(()=>me()?vHome():vProfiles(),1400)}
     else{m.style.color="var(--red)";m.textContent="Ten kod nie pasuje. Sprawdź litery i cyfry i spróbuj jeszcze raz."}};
 }
+/* ===== ZAKUP W SKLEPIE (tylko aplikacja z App Store / Google Play) =====
+   Jeden produkt "pelna_wersja" typu Non-Consumable (jednorazowy, na zawsze).
+   Ten sam identyfikator trzeba założyć w App Store Connect i w Google Play Console. */
+const PRODUCT_ID="pelna_wersja";
+let storeReady=false,storePrice="",afterUnlock=null;
+const storeApi=()=>window.CdvPurchase&&window.CdvPurchase.store;
+function initStore(){
+  const S=storeApi();if(!S)return;
+  const P=CdvPurchase.Platform,platform=Capacitor.getPlatform()==="ios"?P.APPLE_APPSTORE:P.GOOGLE_PLAY;
+  S.register([{id:PRODUCT_ID,type:CdvPurchase.ProductType.NON_CONSUMABLE,platform}]);
+  S.when()
+    .productUpdated(p=>{if(p.id===PRODUCT_ID&&p.pricing)storePrice=p.pricing.price;checkOwned()})
+    .approved(t=>t.verify())
+    .verified(r=>r.finish())
+    .finished(()=>checkOwned())
+    .receiptUpdated(()=>checkOwned());
+  S.initialize([platform]).then(()=>{storeReady=true;checkOwned()});
+}
+function checkOwned(){
+  const S=storeApi();if(!S||db.unlocked||!S.owned(PRODUCT_ID))return;
+  db.unlocked="sklep";save();
+  if(afterUnlock){const f=afterUnlock;afterUnlock=null;f()}else if(document.querySelector(".modes"))vHome();
+}
+if(NATIVE)document.addEventListener("deviceready",initStore,false);
+/* Bramka dla rodzica: zakupy i przywracanie tylko po rozwiązaniu działania spoza tabliczki. */
+function parentGate(onPass){
+  const a=[13,14,16,17,18,19,23,24,26,27,28,29][Math.floor(Math.random()*12)],b=12+Math.floor(Math.random()*8),back=()=>me()?vHome():vProfiles();
+  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Dla rodzica</h1></div>
+  <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
+   <p style="margin:0;font-size:1.1rem">Pełną wersję kupuje dorosły. Poproś rodzica, żeby wpisał wynik działania:</p>
+   <div class="score" style="font-size:2rem;text-align:center">${a} × ${b} = ?</div>
+   <input type="text" id="pg" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Wynik">
+   <p id="pgm" style="margin:0;min-height:1.4em;font-weight:800;color:var(--red)"></p>
+   <button class="big" id="pgok" style="background:var(--blue);color:#fff">Dalej</button>
+  </div>`;
+  app.querySelector(".back").onclick=back;
+  app.querySelector("#pgok").onclick=()=>{
+    if(parseInt(app.querySelector("#pg").value,10)===a*b)onPass();
+    else{app.querySelector("#pgm").textContent="To nie jest poprawny wynik.";setTimeout(back,1300)}};
+}
+function vStoreUnlock(){
+  const back=()=>{afterUnlock=null;me()?vHome():vProfiles()};
+  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Pełna wersja</h1></div>
+  <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
+   <p style="margin:0;font-size:1.1rem">Mnożenie jest za darmo. Pełna wersja odblokowuje dzielenie, tryb mieszany i grę na czas. <b>Jedna opłata, na zawsze.</b> Bez reklam i bez abonamentu.</p>
+   <button class="big" id="buy">Kup pełną wersję${storePrice?" za "+esc(storePrice):""}</button>
+   <button class="big alt" id="restore">Przywróć zakup</button>
+   <p id="msg" style="margin:0;min-height:1.4em;font-weight:800"></p>
+   <p style="margin:0;color:var(--muted);font-size:.9rem">Pełna wersja kupiona wcześniej na tym samym koncie Apple lub Google? Stuknij „Przywróć zakup”.</p>
+  </div>`;
+  const m=app.querySelector("#msg"),say=(t,c)=>{m.style.color=c||"var(--ink)";m.textContent=t};
+  const done=()=>{say("Gotowe! Wszystko odblokowane.","var(--mint)");confetti();setTimeout(back,1500)};
+  app.querySelector(".back").onclick=back;
+  if(isFull())return done();
+  const S=storeApi(),offline=()=>say("Sklep jest teraz niedostępny. Sprawdź internet i spróbuj za chwilę.","var(--red)");
+  app.querySelector("#buy").onclick=()=>{
+    const p=S&&storeReady&&S.get(PRODUCT_ID),offer=p&&p.getOffer();if(!offer)return offline();
+    say("Łączę ze sklepem…");afterUnlock=done;
+    S.order(offer).then(err=>{if(!err)return;afterUnlock=null;
+      say(err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?"Zakup anulowany.":"Nie udało się kupić. Spróbuj jeszcze raz.",err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?"":"var(--red)")})};
+  app.querySelector("#restore").onclick=()=>{
+    if(!S||!storeReady)return offline();
+    say("Sprawdzam zakupy…");afterUnlock=done;
+    S.restorePurchases().then(()=>setTimeout(()=>{checkOwned();if(!isFull()){afterUnlock=null;say("Nie znaleziono zakupu na tym koncie.","var(--red)")}},1500))};
+}
 /* Powrót ze Stripe: ?zaplacono={CHECKOUT_SESSION_ID} */
 function codeFrom(seed){let h=h32(seed),b="";for(let i=0;i<8;i++){b+=ABC[h%32];h=Math.floor(h/32)||h32(seed+i)}const c=b+sig(b);return c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8)}
 function vPaid(code){
@@ -508,7 +577,7 @@ function vPaid(code){
   confetti();
 }
 const paid=new URLSearchParams(location.search).get("zaplacono");
-if(paid&&/^cs_(live|test)_[A-Za-z0-9]{10,}$/.test(paid)){
+if(!NATIVE&&paid&&/^cs_(live|test)_[A-Za-z0-9]{10,}$/.test(paid)){
   const code=codeFrom(paid);db.unlocked=code.replace(/-/g,"");save();track("zaplacono","Zapłata przez Stripe (powrót z płatności)",true);
   try{history.replaceState(null,"",location.pathname)}catch(e){}
   vPaid(code);
@@ -529,7 +598,7 @@ function install(){
    <p style="margin:0;color:var(--muted);font-size:.95rem">To nie jest konieczne. Tabliczka działa też zwyczajnie w przeglądarce, wystarczy zapisać stronę w zakładkach.</p><button class="big" id="ok">Rozumiem</button></div>`;
   const back=()=>me()?vHome():vProfiles();app.querySelector(".back").onclick=back;app.querySelector("#ok").onclick=back;
 }
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!NATIVE&&"serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
 
