@@ -70,7 +70,7 @@ tabliczka,mnożenie,dzielenie,matematyka,szkoła,nauka,dzieci,liczenie,klasa 2,k
 | Typ | Apple: Non-Consumable (niekonsumpcyjny). Google: produkt jednorazowy (one-time product) |
 | Nazwa | Pełna wersja |
 | Opis | Odblokowuje dzielenie, tryb mieszany i grę na czas. Na zawsze. |
-| Cena | 9,99 zł (lub inna, którą wybierzesz) |
+| Cena | Apple: 19,99 zł (najbliższy próg cenowy). Google: 19,90 zł. Jednorazowo, dostęp na zawsze. |
 
 ## Uwagi dla recenzenta Apple (App Review Information → Notes)
 
