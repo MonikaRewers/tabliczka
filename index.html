@@ -155,6 +155,22 @@ input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:1.2rem;
 #sig{text-align:center;font-family:var(--body);font-weight:800;font-size:.8rem;letter-spacing:.06em;color:rgba(255,255,255,.7);padding:0 16px max(14px,env(safe-area-inset-bottom,0px))}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.family .fixed{font-family:var(--display);font-weight:800;font-size:2.4rem;text-align:center;margin:4px 0}
+.family .fixed b{color:var(--pink)}
+.family .because{margin:0 0 8px;text-align:center;font-size:1.15rem}
+.trick{background:rgba(255,201,40,.25);border:3px dashed var(--orange);border-radius:14px;padding:12px 14px;margin:8px 0 14px;font-size:1.15rem;line-height:1.4}
+body[data-style="mistrz"] .trick{background:rgba(255,201,40,.1)}
+.trick .tt{font-weight:800;margin-bottom:4px}
+.speak{background:rgba(0,0,0,.22);color:#fff;border-radius:999px;width:44px;height:38px;font-size:1.25rem;flex:none}
+.speak[aria-pressed="true"]{background:var(--yellow)}
+.goal{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(255,201,40,.22);font-weight:700}
+.diploma-btn{background:var(--yellow);color:#1d1b2e}
+.diploma{padding:8px}.diploma img{display:block;width:100%;height:auto;border-radius:8px}
+@media print{@page{size:A4 landscape;margin:0}
+ body{background:#fff!important}body>*{display:none!important}
+ body>#app{display:block!important;padding:0!important;margin:0!important;max-width:none!important}
+ #app>*{display:none!important}#app>.diploma{display:block!important;box-shadow:none;padding:0;background:#fff}
+ .diploma img{width:100%;border-radius:0}}
 </style>
 
 </head>
@@ -172,8 +188,8 @@ const ZOO_P=["Brawo!","Super!","Ekstra!","Mistrz!","Tak trzymaj!","Wow!","Świet
 const SPACE_A=["🌍","🌙","☀️","🪐","⭐","☄️","🌌","🚀","🛰️","🛸","👩‍🚀","🔭","🌑","🌕","🌠","💫","🪨","🌀","📡","⚛️","💎","🌋","🧑‍🚀","🌗"];
 const SPACE_N=["Ziemia","Księżyc","Słońce","Saturn","Gwiazda","Kometa","Droga Mleczna","Rakieta","Satelita","UFO","Astronautka","Teleskop","Nów","Pełnia","Spadająca gwiazda","Mgławica","Asteroida","Czarna dziura","Radioteleskop","Atom","Kosmiczny kryształ","Olympus Mons","Astronauta","Kwadra Księżyca"];
 const SPACE_P=["Czysto!","Kombo!","Bez pudła!","Mistrzowsko!","Level up!","Perfekcyjnie!","Tak jest!","Rakieta!"];
-const TXT={maluch:{zoo:"Moje zoo",count:"zwierzątek",pick:"Twoje zwierzątko",got:"Nowe zwierzątko w Twoim zoo",hint:"a w zoo zamieszka nowe zwierzątko",intro:"Każda świetna runda (8 na 10 albo rekord na czas) przynosi nowe zwierzątko. Zbierzesz wszystkie?"},
- mistrz:{zoo:"Moja galaktyka",count:"odkryć",pick:"Twój znak",got:"Nowe odkrycie w Twojej galaktyce",hint:"a odkryjesz nowy obiekt w kosmosie",intro:"Każda świetna runda (8 na 10 albo rekord na czas) odkrywa nowy obiekt w kosmosie. Odkryjesz całą galaktykę?"}};
+const TXT={maluch:{zoo:"Moje zoo",count:"zwierzątek",pick:"Twoje zwierzątko",got:"Nowe zwierzątko w Twoim zoo",hint:"a w zoo zamieszka nowe zwierzątko",intro:"Każda świetna runda (8 na 10 albo rekord na czas) przynosi nowe zwierzątko. Zbierzesz wszystkie?",all:"za zebranie całego zoo",goal:"Zbierz wszystkie 24 zwierzątka, a dostaniesz dyplom do wydruku!"},
+ mistrz:{zoo:"Moja galaktyka",count:"odkryć",pick:"Twój znak",got:"Nowe odkrycie w Twojej galaktyce",hint:"a odkryjesz nowy obiekt w kosmosie",intro:"Każda świetna runda (8 na 10 albo rekord na czas) odkrywa nowy obiekt w kosmosie. Odkryjesz całą galaktykę?",all:"za odkrycie całej galaktyki",goal:"Odkryj wszystkie 24 obiekty, a dostaniesz dyplom do wydruku!"}};
 const RANKS=["Kadet","Pilot","Nawigator","Kapitan","Komandor","Admirał galaktyki"];
 let ANIMALS=ZOO_A,NAMES=ZOO_N,PRAISE=ZOO_P,T=TXT.maluch;
 function useSet(st){const m=st==="mistrz";ANIMALS=m?SPACE_A:ZOO_A;NAMES=m?SPACE_N:ZOO_N;PRAISE=m?SPACE_P:ZOO_P;T=TXT[m?"mistrz":"maluch"]}
@@ -277,6 +293,23 @@ function makeQ(p,kind){
   return k==="mul"?{a,b,text:`${a} × ${b}`,ans:a*b,kind:"mul"}:{a,b,text:`${a*b} : ${a}`,ans:b,kind:"div"};
 }
 
+/* ---------- czytanie na głos (włącza się głośniczkiem w grze, osobno dla każdego gracza; domyślnie wyłączone) ---------- */
+const TTS_NATIVE=NATIVE&&window.Capacitor&&(Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech||(Capacitor.registerPlugin&&Capacitor.registerPlugin("TextToSpeech")));
+const TTS_WEB=!TTS_NATIVE&&"speechSynthesis" in window&&window.SpeechSynthesisUtterance;
+const canSpeak=()=>!!(TTS_NATIVE||TTS_WEB);
+let plVoice=null;
+function findVoice(){if(!TTS_WEB)return;const v=speechSynthesis.getVoices();plVoice=v.find(x=>/^pl/i.test(x.lang)&&x.localService)||v.find(x=>/^pl/i.test(x.lang))||null}
+if(TTS_WEB){findVoice();speechSynthesis.onvoiceschanged=findVoice}
+function say(text){
+  const p=me();if(!p||!p.voice||!canSpeak())return;
+  try{
+    if(TTS_NATIVE){TTS_NATIVE.stop().catch(()=>{}).then(()=>TTS_NATIVE.speak({text,lang:"pl-PL",rate:.9})).catch(()=>{});return}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="pl-PL";u.rate=.9;if(plVoice)u.voice=plVoice;speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){try{if(TTS_NATIVE)TTS_NATIVE.stop().catch(()=>{});else if(TTS_WEB)speechSynthesis.cancel()}catch(e){}}
+const spoken=q=>q.kind==="mul"?`${q.a} razy ${q.b}`:`${q.a*q.b} podzielić przez ${q.a}`;
+
 /* ---------- views ---------- */
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -363,13 +396,17 @@ function vGame(){
   const timed=G.mode==="time";
   app.innerHTML=`<div class="hud"><button class="back" aria-label="Zakończ">←</button>
    <div class="progress"><i id="bar" style="width:${timed?100:G.i/G.total*100}%"></i></div>
-   <span class="pill" id="tl">${timed?Math.max(0,Math.ceil((G.end-Date.now())/1000))+" s":(G.i+1)+"/10"}</span><span class="pill">★ ${G.ok}</span></div>
+   <span class="pill" id="tl">${timed?Math.max(0,Math.ceil((G.end-Date.now())/1000))+" s":(G.i+1)+"/10"}</span><span class="pill">★ ${G.ok}</span>${canSpeak()?`<button class="speak" id="spk" aria-pressed="${!!me().voice}" aria-label="Czytanie na głos">${me().voice?"🔊":"🔈"}</button>`:""}</div>
   <div class="sheet q" id="qcard"><div class="expr">${G.q.text} = <span class="ans" id="ans">${G.input||"?"}</span></div>
    ${G.streak>=3?`<div style="color:var(--orange);font-weight:800;margin-top:6px">Seria: ${G.streak} z rzędu!</div>`:""}</div>
   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join("")}
    <button class="key del" data-k="del" aria-label="Usuń">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">OK</button></div>`;
-  app.querySelector(".back").onclick=()=>{clearInterval(timer);vHome()};
+  app.querySelector(".back").onclick=()=>{clearInterval(timer);hush();vHome()};
   app.querySelectorAll(".key").forEach(b=>b.onclick=()=>press(b.dataset.k));
+  const spk=app.querySelector("#spk");
+  if(spk)spk.onclick=()=>{const p=me();p.voice=!p.voice;save();spk.textContent=p.voice?"🔊":"🔈";spk.setAttribute("aria-pressed",p.voice);if(p.voice)say(spoken(G.q));else hush()};
+  app.querySelector("#qcard").onclick=()=>say(spoken(G.q));
+  say(spoken(G.q));
 }
 function press(k){
   if(!G||G.lock)return;
@@ -395,28 +432,40 @@ function showPop(ms,cb){
   d.innerHTML=`<div class="card"><div class="rosette" style="${G.mode==="time"?"width:120px;height:120px":""}">${rosette(i)}<span class="animal">${ANIMALS[i]}</span></div><div class="praise">${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</div></div>`;
   document.body.appendChild(d);setTimeout(()=>{d.remove();cb()},ms);
 }
+/* Sztuczka nauczycielki: prosty sposób, jak dojść do wyniku, dobrany do łatwiejszego z dwóch czynników. */
+function trick(a,b){
+  const ord=[1,10,2,5,9,4,3,6,8];let k=ord.find(n=>n===a||n===b),n=k===a?b:a;
+  if(k===undefined)return{t:"Siedem siódemek",s:`7 × 7 = 49. Ten wynik trzeba po prostu zapamiętać. Powiedz go na głos 3 razy!`};
+  const r=n*k;
+  switch(k){
+    case 1:return{t:"Razy 1",s:`Razy 1 to zawsze ta sama liczba: ${n} × 1 = ${n}.`};
+    case 10:return{t:"Razy 10",s:`Dopisz zero na końcu: ${n} → ${r}.`};
+    case 2:return{t:"Razy 2",s:`Dodaj liczbę do siebie: ${n} + ${n} = ${r}.`};
+    case 5:return{t:"Razy 5",s:`Policz razy 10 i weź połowę: ${n} × 10 = ${n*10}, połowa to ${r}.`};
+    case 9:return{t:"Razy 9",s:`Policz razy 10 i odejmij ${n}: ${n*10} − ${n} = ${r}.`};
+    case 4:return{t:"Razy 4",s:`Podwój dwa razy: ${n} → ${n*2} → ${r}.`};
+    case 3:return{t:"Razy 3",s:`Policz razy 2 i dodaj jeszcze raz: ${n*2} + ${n} = ${r}.`};
+    case 6:return{t:"Razy 6",s:`Policz razy 5 i dodaj jeszcze raz: ${n*5} + ${n} = ${r}.`};
+    case 8:return{t:"Razy 8",s:`Podwój trzy razy: ${n} → ${n*2} → ${n*4} → ${r}.`};
+  }
+}
 function vFamily(q){
-  const prod=q.a*q.b;
-  app.innerHTML=`<div class="top"><h1>Rodzina działań</h1></div>
+  const prod=q.a*q.b,tr=trick(q.a,q.b),div=q.kind==="div";
+  tr.s=tr.s.replace(/ ([=+−→×]) /g,"\u00a0$1\u00a0");
+  app.innerHTML=`<div class="top"><h1>Prawie!</h1></div>
   <div class="sheet family">
-   <p>Prawie! Prawidłowa odpowiedź to <b style="color:var(--pink);font-size:1.4rem">${q.ans}</b></p>
-   <svg viewBox="0 0 200 170" aria-label="Trójkąt: ${prod} na górze, ${q.a} i ${q.b} na dole">
-     <path d="M100 10 L190 160 L10 160 Z" fill="var(--yellow)" stroke="var(--orange)" stroke-width="6" stroke-linejoin="round"/>
-     <text x="100" y="70" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="34" fill="#1d1b2e">${prod}</text>
-     <line x1="55" y1="100" x2="145" y2="100" stroke="#1d1b2e" stroke-width="3" stroke-dasharray="6 6"/>
-     <text x="65" y="145" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#e8293f">${q.a}</text>
-     <text x="100" y="142" text-anchor="middle" font-size="24" fill="#1d1b2e">×</text>
-     <text x="135" y="145" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#2f6cf6">${q.b}</text>
-   </svg>
-   <p><b>${q.a} × ${q.b} = ${prod}</b>, więc<br><b>${prod} : ${q.a} = ${q.b}</b> i <b>${prod} : ${q.b} = ${q.a}</b></p>
-   <p style="color:var(--muted);font-size:.95rem">To jedna rodzina. Znasz mnożenie, znasz też dzielenie!</p>
+   <p style="margin:0">Dobra odpowiedź to:</p>
+   <div class="fixed">${q.text} = <b>${q.ans}</b></div>
+   ${div?`<p class="because">Bo <b>${q.a} × ${q.b} = ${prod}</b></p>`:""}
+   <div class="trick"><div class="tt">💡 Sztuczka: ${tr.t}</div><div>${div?`Żeby policzyć ${q.a} × ${q.b}: `+tr.s[0].toLowerCase()+tr.s.slice(1):tr.s}</div></div>
    <button class="big" id="go">Dalej</button>
   </div>`;
   app.querySelector("#go").onclick=advance;
-  if(G.mode==="time")setTimeout(()=>{if(document.getElementById("go"))advance()},2600);
+  say(`${spoken(q)} to ${q.ans}`);
+  if(G.mode==="time")setTimeout(()=>{if(document.getElementById("go"))advance()},3200);
 }
 function finish(){
-  if(G.done)return;G.done=true;clearInterval(timer);const p=me(),timed=G.mode==="time";
+  if(G.done)return;G.done=true;clearInterval(timer);hush();const p=me(),timed=G.mode==="time";
   const names={mul:"Mnożenie",div:"Dzielenie",mix:"Mieszane",time:"Na czas"};
   let record=false;
   if(timed&&G.ok>p.bestTimed){p.bestTimed=G.ok;record=true}
@@ -434,8 +483,10 @@ function finish(){
    <p style="margin:0;color:var(--muted)">${timed?`Twój rekord: ${p.bestTimed}. `:""}Najdłuższa seria: ${G.best}</p>
    ${newAnimal!==null?`<div class="rosette" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${NAMES[newAnimal]}!</p>`:`<p style="margin:0">${timed?"Zdobądź 15 punktów albo pobij rekord":"Zdobądź 8 na 10"}, ${T.hint}.</p>`}
   </div>
+  ${newAnimal!==null&&p.zoo.length>=ANIMALS.length?`<button class="big diploma-btn" id="dip">🏅 Masz wszystkie! Odbierz dyplom</button>`:""}
   <button class="big" id="again">Jeszcze raz</button><button class="big alt" id="home">Menu</button>`;
   app.querySelector("#again").onclick=()=>play(G.mode);app.querySelector("#home").onclick=vHome;
+  if(app.querySelector("#dip"))app.querySelector("#dip").onclick=vDiploma;
   if(won||record)confetti();
 }
 
@@ -444,8 +495,62 @@ function vZoo(){
   const p=me();
   app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>${T.zoo}</h1><span class="pill" style="color:#fff">${p.zoo.length}/24</span></div>
   <div class="sheet"><p style="margin:0 0 12px">${T.intro}</p>
+  ${p.zoo.length>=ANIMALS.length?`<button class="big diploma-btn" id="dip" style="margin-bottom:12px">🏅 Mój dyplom</button>`:`<p class="goal">🏅 ${T.goal} Brakuje jeszcze: <b>${ANIMALS.length-p.zoo.length}</b>.</p>`}
   <div class="zoo">${ANIMALS.map((a,i)=>p.zoo.includes(i)?`<div class="slot" title="${NAMES[i]}">${rosette(i,10)}<span>${a}</span></div>`:`<div class="slot locked"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--muted)" stroke-width="4" stroke-dasharray="8 8"/></svg><span>${a}</span></div>`).join("")}</div></div>`;
   app.querySelector(".back").onclick=vHome;
+  if(app.querySelector("#dip"))app.querySelector("#dip").onclick=vDiploma;
+}
+/* ---------- dyplom do wydruku (po zebraniu całego zoo / całej galaktyki) ---------- */
+function diplomaCanvas(p){
+  const W=1754,H=1240,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  const pal=["#e8293f","#ffc928","#2f6cf6","#22c58b","#ff4fa3","#7b3fe4","#ff7a1a"],D='"Baloo 2","Nunito",sans-serif';
+  x.fillStyle="#fffaf0";x.fillRect(0,0,W,H);
+  /* ramka z wycinankowych kropek */
+  x.lineWidth=14;x.strokeStyle="#e8293f";x.strokeRect(40,40,W-80,H-80);
+  x.lineWidth=4;x.strokeStyle="#2f6cf6";x.strokeRect(66,66,W-132,H-132);
+  let k=0;const dot=(cx,cy)=>{x.fillStyle=pal[k++%pal.length];x.beginPath();x.arc(cx,cy,9,0,7);x.fill()};
+  for(let i=90;i<=W-90;i+=44){dot(i,92);dot(i,H-92)}
+  for(let j=136;j<=H-136;j+=44){dot(92,j);dot(W-92,j)}
+  /* rozety w rogach */
+  const ros=(cx,cy,r,i)=>{const c=PALETTES[i%PALETTES.length];for(let n=0;n<12;n++){const a=n/12*Math.PI*2;x.fillStyle=c[0];x.beginPath();x.arc(cx+Math.cos(a)*r*.72,cy+Math.sin(a)*r*.72,r*.24,0,7);x.fill()}
+    for(let n=0;n<12;n++){const a=(n+.5)/12*Math.PI*2;x.fillStyle=c[1];x.beginPath();x.arc(cx+Math.cos(a)*r*.6,cy+Math.sin(a)*r*.6,r*.16,0,7);x.fill()}
+    x.fillStyle=c[2];x.beginPath();x.arc(cx,cy,r*.62,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,r*.5,0,7);x.fill()};
+  ros(230,230,95,0);ros(W-230,230,95,2);
+  x.textAlign="center";x.textBaseline="middle";
+  x.font=`70px ${D}`;x.fillText(ANIMALS[p.animal]||"⭐",230,234);x.fillText("🏅",W-230,234);
+  x.fillStyle="#e8293f";x.font=`800 150px ${D}`;x.fillText("DYPLOM",W/2,250);
+  x.fillStyle="#1d1b2e";x.font=`800 64px ${D}`;x.fillText("Mistrz Tabliczki",W/2,385);
+  x.font=`600 42px ${D}`;x.fillStyle="#555";x.fillText("otrzymuje",W/2,475);
+  let name=p.name.replace("Przykład: ","").slice(0,24),fs=120;x.font=`800 ${fs}px ${D}`;
+  while(x.measureText(name).width>W-520&&fs>50){fs-=6;x.font=`800 ${fs}px ${D}`}
+  x.fillStyle="#2f6cf6";x.fillText(name,W/2,590);
+  x.fillStyle="#1d1b2e";x.font=`600 46px ${D}`;x.fillText(T.all+" w Wycinankowej Tabliczce",W/2,710);
+  /* cała kolekcja w dwóch rzędach */
+  x.font=`62px ${D}`;ANIMALS.forEach((a,i)=>{const row=i<12?0:1,col=i%12;x.fillText(a,W/2+(col-5.5)*104,815+row*92)});
+  const d=new Date(),ds=String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
+  x.font=`600 36px ${D}`;x.fillStyle="#1d1b2e";
+  x.fillText(ds,430,1020);
+  x.lineWidth=3;x.strokeStyle="#1d1b2e";[430,W-430].forEach(cx=>{x.beginPath();x.moveTo(cx-220,1050);x.lineTo(cx+220,1050);x.stroke()});
+  x.font=`600 30px ${D}`;x.fillStyle="#777";x.fillText("data",430,1085);x.fillText("podpis rodzica lub nauczyciela",W-430,1085);
+  return cv;
+}
+async function vDiploma(){
+  const p=me();if(p.zoo.length<ANIMALS.length)return vZoo();
+  try{await document.fonts.load('800 60px "Baloo 2"');await document.fonts.load('600 40px "Baloo 2"')}catch(e){}
+  const url=diplomaCanvas(p).toDataURL("image/png"),file="dyplom-"+p.name.replace(/[^\p{L}\p{N}]+/gu,"-").toLowerCase()+".png";
+  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Mój dyplom</h1></div>
+  <div class="sheet diploma"><img src="${url}" alt="Dyplom Mistrza Tabliczki dla ${esc(p.name)}"></div>
+  <button class="big" id="dshare">${NATIVE?"📤 Zapisz albo wyślij":"🖨️ Drukuj"}</button>
+  ${NATIVE?"":`<a class="big alt" id="dsave" href="${url}" download="${file}" style="display:block;text-align:center;text-decoration:none">💾 Zapisz obrazek</a>`}
+  <p class="note" id="dnote">Poproś rodzica albo nauczyciela, żeby wydrukował dyplom i się podpisał.</p>`;
+  app.querySelector(".back").onclick=vZoo;
+  confetti();
+  app.querySelector("#dshare").onclick=async()=>{
+    if(!NATIVE){window.print();return}
+    try{const blob=await (await fetch(url)).blob(),f=new File([blob],file,{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Dyplom Mistrza Tabliczki"});return}}catch(e){if(e&&e.name==="AbortError")return}
+    app.querySelector("#dnote").textContent="Przytrzymaj palec na dyplomie, żeby go zapisać w zdjęciach, a potem wydrukuj.";
+  };
 }
 function vMap(){
   const p=me();let cells='<div></div>';
