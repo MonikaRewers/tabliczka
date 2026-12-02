@@ -202,7 +202,7 @@ Zeven talen: Nederlands, Engels, Duits, Frans, Italiaans, Spaans en Pools. De ap
 
 **Nome:** Tabelline di Carta
 **Sottotitolo (App Store):** Tabelline e divisioni
-**Descrizione breve (Google Play):** Tabelline e divisioni in un gioco per bambini dai 6 ai 12 anni. Senza pubblicità.
+**Descrizione breve (Google Play):** Tabelline e divisioni in un gioco per bambini da 6 a 12 anni. Senza pubblicità.
 **Testo promozionale (App Store):** Tabelline e divisioni in un gioco colorato. La mappa dei campioni mostra cosa ripassare e ogni partita super regala un animale per lo zoo. Senza pubblicità.
 **Parole chiave (App Store):** tabelline,moltiplicazioni,divisioni,matematica,scuola,primaria,bambini,imparare,gioco educativo
 **Acquisto in-app:** Versione completa. Sblocca divisioni, miste e gioco a tempo. Per sempre.
@@ -249,7 +249,7 @@ Sette lingue: italiano, inglese, tedesco, francese, olandese, spagnolo e polacco
 
 **Nombre:** Tablas de Papel Recortado
 **Subtítulo (App Store):** Multiplicar y dividir jugando
-**Descripción breve (Google Play):** Tablas de multiplicar y dividir jugando, para niños de 6 a 12 años. Sin anuncios.
+**Descripción breve (Google Play):** Las tablas de multiplicar y dividir jugando, niños de 6 a 12 años. Sin anuncios.
 **Texto promocional (App Store):** Las tablas de multiplicar y la división en un juego de colores. El mapa del campeón muestra qué practicar y cada buena ronda trae un animal al zoo. Sin anuncios.
 **Palabras clave (App Store):** tablas,multiplicar,dividir,matemáticas,colegio,primaria,niños,aprender,juego educativo
 **Compra integrada:** Versión completa. Desbloquea dividir, mezcla y contrarreloj. Para siempre.
