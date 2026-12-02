@@ -204,17 +204,571 @@ body[data-style="mistrz"] .trick{background:rgba(255,201,40,.1)}
 <script>
 (function(){
 const ZOO_A=["🐸","🦊","🐻","🐼","🐨","🦁","🐯","🐰","🐶","🐱","🦄","🐙","🦉","🐧","🐢","🦋","🐳","🦒","🐘","🦔","🐞","🦜","🐿️","🦩"];
-const ZOO_N=["Żabka","Lisek","Miś","Panda","Koala","Lew","Tygrys","Królik","Piesek","Kotek","Jednorożec","Ośmiorniczka","Sowa","Pingwin","Żółwik","Motyl","Wieloryb","Żyrafa","Słoń","Jeżyk","Biedronka","Papuga","Wiewiórka","Flaming"];
+/* ===== JĘZYKI =====
+   Domyślnie język telefonu. Rodzic może zmienić język przyciskiem 🌐 na ekranie „Kto dziś gra?”.
+   Podgląd w danym języku: dopisz do adresu ?lang=en (albo de, fr, nl, it, es, pl).
+   Brakujący tekst w którymś języku pokaże się po polsku. */
+const LANG_KEY="tabliczka-jezyk";
+const LANG_NAMES={pl:"Polski",en:"English",de:"Deutsch",fr:"Français",nl:"Nederlands",it:"Italiano",es:"Español"};
+const LANG_FLAGS={pl:"🇵🇱",en:"🇬🇧",de:"🇩🇪",fr:"🇫🇷",nl:"🇳🇱",it:"🇮🇹",es:"🇪🇸"};
+const VOICES={pl:"pl-PL",en:"en-GB",de:"de-DE",fr:"fr-FR",nl:"nl-NL",it:"it-IT",es:"es-ES"};
+const I18N={};
+I18N.pl={
+ appName:"Wycinankowa Tabliczka",lang:"Język",
+ whoPlays:"Kto dziś gra?",newPlayer:"+ Nowy gracz",savedNote:"Wyniki zapisują się na tym telefonie. Bez konta i bez reklam.",
+ back:"Wróć",newPlayerTitle:"Nowy gracz",name:"Imię",namePh:"np. Kuba",look:"Wygląd",
+ styleKid:"Maluch: zwierzątka, 6–9 lat",styleMaster:"Mistrz: kosmos, rangi, 10–12 lat",start:"Zaczynamy!",
+ fullTag:"🔒 pełna wersja",hello:n=>`Cześć, ${n}!`,rank:"Ranga",change:"Zmień",
+ mul:"Mnożenie",div:"Dzielenie",mix:"Mieszane",time:"Na czas",q10:"10 pytań",mixSub:"× i : razem",record:"Rekord",
+ map:"Mapa",mapSub:"mistrzostwa",records:"Rekordy",streakSub:n=>`seria ${n}`,
+ exampleNote:"To przykładowy gracz z wypełnionymi wynikami. Dodaj własnego na ekranie „Zmień”.",
+ addHome:"📲 Dodaj do ekranu głównego",
+ unlockAll:"Odblokuj wszystko",unlockAllFor:p=>`Odblokuj wszystko za ${p}`,
+ trialNative:"Mnożenie jest za darmo. Dzielenie, mieszane i gra na czas są w pełnej wersji.",
+ trialLeft:d=>`Wersja próbna: mnożenie za darmo jeszcze przez ${d} ${d===1?"dzień":"dni"}.`,
+ trialOver:"Wersja próbna się skończyła. Wpisz kod, żeby grać dalej.",
+ end:"Zakończ",tts:"Czytanie na głos",del:"Usuń",streakRun:n=>`Seria: ${n} z rzędu!`,
+ almost:"Prawie!",rightAns:"Dobra odpowiedź to:",because:"Bo",trick:"Sztuczka",trickFor:(a,b)=>`Żeby policzyć ${a} × ${b}: `,next:"Dalej",
+ tricks:{
+  1:(n,r)=>["Razy 1",`Razy 1 to zawsze ta sama liczba: ${n} × 1 = ${n}.`],
+  10:(n,r)=>["Razy 10",`Dopisz zero na końcu: ${n} → ${r}.`],
+  2:(n,r)=>["Razy 2",`Dodaj liczbę do siebie: ${n} + ${n} = ${r}.`],
+  5:(n,r)=>["Razy 5",`Policz razy 10 i weź połowę: ${n} × 10 = ${n*10}, połowa to ${r}.`],
+  9:(n,r)=>["Razy 9",`Policz razy 10 i odejmij ${n}: ${n*10} − ${n} = ${r}.`],
+  4:(n,r)=>["Razy 4",`Podwój dwa razy: ${n} → ${n*2} → ${r}.`],
+  3:(n,r)=>["Razy 3",`Policz razy 2 i dodaj jeszcze raz: ${n*2} + ${n} = ${r}.`],
+  6:(n,r)=>["Razy 6",`Policz razy 5 i dodaj jeszcze raz: ${n*5} + ${n} = ${r}.`],
+  8:(n,r)=>["Razy 8",`Podwój trzy razy: ${n} → ${n*2} → ${n*4} → ${r}.`],
+  7:()=>["Siedem siódemek","7 × 7 = 49. Ten wynik trzeba po prostu zapamiętać. Powiedz go na głos 3 razy!"]},
+ sayMul:(a,b)=>`${a} razy ${b}`,sayDiv:(x,a)=>`${x} podzielić przez ${a}`,sayAns:(s,n)=>`${s} to ${n}`,
+ newRecord:"Nowy rekord!",timeUp:"Koniec czasu!",great:"Wspaniale!",goodJob:"Dobra robota!",
+ yourRecord:n=>`Twój rekord: ${n}. `,longest:n=>`Najdłuższa seria: ${n}`,
+ get15:"Zdobądź 15 punktów albo pobij rekord",get8:"Zdobądź 8 na 10",getAll:"🏅 Masz wszystkie! Odbierz dyplom",
+ again:"Jeszcze raz",menu:"Menu",starsAria:s=>`${s} z 3 gwiazdek`,
+ myDiploma:"🏅 Mój dyplom",missing:"Brakuje jeszcze:",
+ dTitle:"DYPLOM",dMaster:"Mistrz Tabliczki",dReceives:"otrzymuje",dFor:a=>`${a} w Wycinankowej Tabliczce`,dDate:"data",dSign:"podpis rodzica lub nauczyciela",
+ dFile:"dyplom",dAlt:n=>`Dyplom Mistrza Tabliczki dla ${n}`,dPrint:"🖨️ Drukuj",dShare:"📤 Zapisz albo wyślij",dSave:"💾 Zapisz obrazek",
+ dNote:"Poproś rodzica albo nauczyciela, żeby wydrukował dyplom i się podpisał.",dShareTitle:"Dyplom Mistrza Tabliczki",
+ dHold:"Przytrzymaj palec na dyplomie, żeby go zapisać w zdjęciach, a potem wydrukuj.",
+ mapTitle:"Mapa mistrzostwa",
+ mapIntro:g=>`Złote pole to działanie, które znasz na pamięć. Masz już <b>${g} ze 100</b>. Czerwone pola pojawiają się w grze częściej, żeby je poćwiczyć.`,
+ legend:["jeszcze nie było","do poćwiczenia","prawie","dobrze","bardzo dobrze","mistrz"],
+ recTitle:"Moje rekordy",recTimed:"rekord na czas",recStreak:"najdłuższa seria",lastGames:"Ostatnie gry",
+ noGames:"Zagraj pierwszą rundę, a tu pojawią się Twoje wyniki.",pts:" pkt",beat:n=>`Pobij swój rekord: zdobądź ${n} ${n===1?"punkt":n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?"punkty":"punktów"} w grze na czas!`,
+ fullVersion:"Pełna wersja",unlockMore:"Odblokuj dzielenie, tryb mieszany i grę na czas.",
+ trialOverUnlock:"Wersja próbna (7 dni) się skończyła. Odblokuj aplikację na zawsze: mnożenie, dzielenie, tryb mieszany i grę na czas.",
+ oneFee:p=>`Jedna opłata ${p}, na zawsze.`,noAds:"Bez reklam i bez abonamentu.",buyCode:p=>`Kup kod za ${p}`,haveCode:"Masz już kod?",codePh:"np. ABCD-EFGH-JKLM",
+ unlocked:"Gotowe! Wszystko odblokowane.",codeBad:"Ten kod nie pasuje. Sprawdź litery i cyfry i spróbuj jeszcze raz.",unlockBtn:"Odblokuj",
+ codeNote:"Kod wpisujesz raz na każdym telefonie. Nie potrzebujesz konta ani internetu.",
+ forParent:"Dla rodzica",gateText:"Pełną wersję kupuje dorosły. Poproś rodzica, żeby wpisał wynik działania:",result:"Wynik",gateWrong:"To nie jest poprawny wynik.",
+ storeText:"Mnożenie jest za darmo. Pełna wersja odblokowuje dzielenie, tryb mieszany i grę na czas.",oneFeeStore:"Jedna opłata, na zawsze.",
+ buyFull:"Kup pełną wersję",buyFullFor:p=>`Kup pełną wersję za ${p}`,restore:"Przywróć zakup",
+ restoreNote:"Pełna wersja kupiona wcześniej na tym samym koncie Apple lub Google? Stuknij „Przywróć zakup”.",
+ connecting:"Łączę ze sklepem…",cancelled:"Zakup anulowany.",buyFail:"Nie udało się kupić. Spróbuj jeszcze raz.",
+ offline:"Sklep jest teraz niedostępny. Sprawdź internet i spróbuj za chwilę.",checking:"Sprawdzam zakupy…",notFound:"Nie znaleziono zakupu na tym koncie.",
+ thanks:"Dziękujemy!",paidTitle:"Pełna wersja odblokowana",
+ paidText:"Twój kod do pełnej wersji. Zapisz go albo zrób zdjęcie ekranu. Przyda się na drugim telefonie albo po wyczyszczeniu przeglądarki.",
+ copy:"Kopiuj kod",copied:"Skopiowano.",copyManual:"Zaznacz kod i skopiuj go ręcznie.",play:"Graj!",
+ installTitle:"Ikona na ekranie",installIntro:"Dodaj Tabliczkę do ekranu głównego, a będzie się otwierać jak zwykła aplikacja, także bez internetu.",
+ ios:["Otwórz tę stronę w <b>Safari</b>.","Stuknij <b>☰</b> (trzy kreski) obok adresu strony na dole ekranu, a potem <b>Udostępnij</b>. W starszych iPhone'ach przycisk Udostępnij (kwadrat ze strzałką) jest od razu na dole.","Przesuń panel w górę i wybierz <b>Do ekranu początkowego</b>. Nie widzisz jej? Stuknij na dole <b>Edycja czynności</b> i dodaj ją zielonym plusem.","Stuknij <b>Dodaj</b>. Ikona Tabliczki pojawi się na ekranie."],
+ android:["Otwórz tę stronę w <b>Chrome</b>.","Stuknij <b>⋮</b> (trzy kropki) w prawym górnym rogu.","Wybierz <b>Zainstaluj aplikację</b> albo <b>Dodaj do ekranu głównego</b>.","Potwierdź. Ikona Tabliczki pojawi się na ekranie."],
+ installNote:"To nie jest konieczne. Tabliczka działa też zwyczajnie w przeglądarce, wystarczy zapisać stronę w zakładkach.",gotIt:"Rozumiem",
+ zoo:{zoo:"Moje zoo",count:"zwierzątek",pick:"Twoje zwierzątko",got:"Nowe zwierzątko w Twoim zoo",hint:"a w zoo zamieszka nowe zwierzątko",intro:"Każda świetna runda (8 na 10 albo rekord na czas) przynosi nowe zwierzątko. Zbierzesz wszystkie?",all:"za zebranie całego zoo",goal:"Zbierz wszystkie 24 zwierzątka, a dostaniesz dyplom do wydruku!"},
+ space:{zoo:"Moja galaktyka",count:"odkryć",pick:"Twój znak",got:"Nowe odkrycie w Twojej galaktyce",hint:"a odkryjesz nowy obiekt w kosmosie",intro:"Każda świetna runda (8 na 10 albo rekord na czas) odkrywa nowy obiekt w kosmosie. Odkryjesz całą galaktykę?",all:"za odkrycie całej galaktyki",goal:"Odkryj wszystkie 24 obiekty, a dostaniesz dyplom do wydruku!"},
+ ranks:["Kadet","Pilot","Nawigator","Kapitan","Komandor","Admirał galaktyki"],
+ zooN:["Żabka","Lisek","Miś","Panda","Koala","Lew","Tygrys","Królik","Piesek","Kotek","Jednorożec","Ośmiorniczka","Sowa","Pingwin","Żółwik","Motyl","Wieloryb","Żyrafa","Słoń","Jeżyk","Biedronka","Papuga","Wiewiórka","Flaming"],
+ spaceN:["Ziemia","Księżyc","Słońce","Saturn","Gwiazda","Kometa","Droga Mleczna","Rakieta","Satelita","UFO","Astronautka","Teleskop","Nów","Pełnia","Spadająca gwiazda","Mgławica","Asteroida","Czarna dziura","Radioteleskop","Atom","Kosmiczny kryształ","Olympus Mons","Astronauta","Kwadra Księżyca"],
+ zooP:["Brawo!","Super!","Ekstra!","Mistrz!","Tak trzymaj!","Wow!","Świetnie!","Bomba!"],
+ spaceP:["Czysto!","Kombo!","Bez pudła!","Mistrzowsko!","Level up!","Perfekcyjnie!","Tak jest!","Rakieta!"],
+ divSym:":",
+ /* plansza 10×10 (gotowe na grę z planszą) */
+ bTitle:"Plansza 10×10",bSub:n=>`${n}/100 pól · wypełnij całą tabliczkę`,
+ bLblOk:(r,c,v)=>`${r} razy ${c} równa się ${v}`,bLblBad:(r,c,v)=>`${r} razy ${c}: błąd, wpisane ${v}`,bLblEmpty:(r,c)=>`${r} razy ${c}, puste pole`,
+ bEraseHint:"Dotknij przekreślone pole, które chcesz zmazać.",bFull:"Cała tabliczka wypełniona!",bTap:"Dotknij puste pole i wpisz wynik.",
+ bEraser:"Gumka",bReady:"gotowa!",bNew:"Nowa plansza",
+ bNote:"Dobry wynik zostaje. Zły zostaje przekreślony. Za 2 dobre odpowiedzi z rzędu dostajesz gumkę i możesz zmazać jeden błąd.",
+ bRestart:"Zacznij od nowa",bSure:"Na pewno?",bClear:"Tak, wyczyść planszę",bUseEraser:"Weź gumkę 🧽, żeby zmazać to pole.",
+ bNeed2:"Odpowiedz dobrze 2 razy z rzędu, a dostaniesz gumkę do zmazania błędu.",bOops:(r,c,v)=>`Ups, ${r} × ${c} to nie ${v}. Pole zostaje przekreślone.`,
+ bGot:"🧽 Masz gumkę! Możesz zmazać jedno przekreślone pole.",bMisses:n=>`Pomyłek po drodze: ${n}`,bSee:"Zobacz planszę"
+};
+I18N.en={
+ appName:"Paper-Cut Times Tables",lang:"Language",
+ whoPlays:"Who's playing today?",newPlayer:"+ New player",savedNote:"Scores are saved on this phone. No account and no ads.",
+ back:"Back",newPlayerTitle:"New player",name:"Name",namePh:"e.g. Jack",look:"Style",
+ styleKid:"Little one: animals, age 6–9",styleMaster:"Master: space, ranks, age 10–12",start:"Let's go!",
+ fullTag:"🔒 full version",hello:n=>`Hi, ${n}!`,rank:"Rank",change:"Switch",
+ mul:"Multiplying",div:"Dividing",mix:"Mixed",time:"Beat the clock",q10:"10 questions",mixSub:"× and ÷ together",record:"Best",
+ map:"Map",mapSub:"of mastery",records:"Records",streakSub:n=>`streak ${n}`,
+ exampleNote:"This is a sample player with scores filled in. Add your own on the “Switch” screen.",
+ addHome:"📲 Add to Home Screen",
+ unlockAll:"Unlock everything",unlockAllFor:p=>`Unlock everything for ${p}`,
+ trialNative:"Multiplying is free. Dividing, mixed and beat the clock are in the full version.",
+ trialLeft:d=>`Free trial: multiplying is free for ${d} more ${d===1?"day":"days"}.`,
+ trialOver:"The free trial has ended. Enter a code to keep playing.",
+ end:"Finish",tts:"Read aloud",del:"Delete",streakRun:n=>`${n} in a row!`,
+ almost:"Nearly!",rightAns:"The right answer is:",because:"Because",trick:"Trick",trickFor:(a,b)=>`To work out ${a} × ${b}: `,next:"Next",
+ tricks:{
+  1:(n,r)=>["Times 1",`Times 1 is always the same number: ${n} × 1 = ${n}.`],
+  10:(n,r)=>["Times 10",`Put a zero on the end: ${n} → ${r}.`],
+  2:(n,r)=>["Times 2",`Add the number to itself: ${n} + ${n} = ${r}.`],
+  5:(n,r)=>["Times 5",`Do times 10 and take half: ${n} × 10 = ${n*10}, half of that is ${r}.`],
+  9:(n,r)=>["Times 9",`Do times 10 and take away ${n}: ${n*10} − ${n} = ${r}.`],
+  4:(n,r)=>["Times 4",`Double it twice: ${n} → ${n*2} → ${r}.`],
+  3:(n,r)=>["Times 3",`Do times 2 and add the number once more: ${n*2} + ${n} = ${r}.`],
+  6:(n,r)=>["Times 6",`Do times 5 and add the number once more: ${n*5} + ${n} = ${r}.`],
+  8:(n,r)=>["Times 8",`Double it three times: ${n} → ${n*2} → ${n*4} → ${r}.`],
+  7:()=>["Seven sevens","7 × 7 = 49. You just have to remember this one. Say it out loud 3 times!"]},
+ sayMul:(a,b)=>`${a} times ${b}`,sayDiv:(x,a)=>`${x} divided by ${a}`,sayAns:(s,n)=>`${s} is ${n}`,
+ newRecord:"New record!",timeUp:"Time's up!",great:"Brilliant!",goodJob:"Good job!",
+ yourRecord:n=>`Your best: ${n}. `,longest:n=>`Longest streak: ${n}`,
+ get15:"Score 15 points or beat your best",get8:"Get 8 out of 10",getAll:"🏅 You've got them all! Get your certificate",
+ again:"Play again",menu:"Menu",starsAria:s=>`${s} of 3 stars`,
+ myDiploma:"🏅 My certificate",missing:"Still to go:",
+ dTitle:"CERTIFICATE",dMaster:"Times Tables Champion",dReceives:"is awarded to",dFor:a=>`${a} in Paper-Cut Times Tables`,dDate:"date",dSign:"parent or teacher signature",
+ dFile:"certificate",dAlt:n=>`Times Tables Champion certificate for ${n}`,dPrint:"🖨️ Print",dShare:"📤 Save or send",dSave:"💾 Save picture",
+ dNote:"Ask a parent or teacher to print the certificate and sign it.",dShareTitle:"Times Tables Champion certificate",
+ dHold:"Press and hold the certificate to save it to your photos, then print it.",
+ mapTitle:"Map of mastery",
+ mapIntro:g=>`A gold square is a sum you know by heart. You have <b>${g} out of 100</b> so far. Red squares come up more often in the game so you can practise them.`,
+ legend:["not yet","needs practice","nearly","good","very good","champion"],
+ recTitle:"My records",recTimed:"beat the clock best",recStreak:"longest streak",lastGames:"Recent games",
+ noGames:"Play your first round and your scores will show up here.",pts:" pts",beat:n=>`Beat your best: score ${n} ${n===1?"point":"points"} in beat the clock!`,
+ fullVersion:"Full version",unlockMore:"Unlock dividing, mixed mode and beat the clock.",
+ trialOverUnlock:"The 7-day free trial has ended. Unlock the app for good: multiplying, dividing, mixed mode and beat the clock.",
+ oneFee:p=>`One payment of ${p}, for ever.`,noAds:"No ads and no subscription.",buyCode:p=>`Buy a code for ${p}`,haveCode:"Already have a code?",codePh:"e.g. ABCD-EFGH-JKLM",
+ unlocked:"Done! Everything is unlocked.",codeBad:"That code doesn't match. Check the letters and numbers and try again.",unlockBtn:"Unlock",
+ codeNote:"Enter the code once on each phone. No account or internet needed.",
+ forParent:"For grown-ups",gateText:"The full version is bought by an adult. Ask a parent to type in the answer:",result:"Answer",gateWrong:"That's not the right answer.",
+ storeText:"Multiplying is free. The full version unlocks dividing, mixed mode and beat the clock.",oneFeeStore:"One payment, for ever.",
+ buyFull:"Buy the full version",buyFullFor:p=>`Buy the full version for ${p}`,restore:"Restore purchase",
+ restoreNote:"Bought the full version before on the same Apple or Google account? Tap “Restore purchase”.",
+ connecting:"Connecting to the store…",cancelled:"Purchase cancelled.",buyFail:"The purchase didn't work. Please try again.",
+ offline:"The store isn't available right now. Check your internet and try again in a moment.",checking:"Checking purchases…",notFound:"No purchase found on this account.",
+ thanks:"Thank you!",paidTitle:"Full version unlocked",
+ paidText:"Here is your full version code. Write it down or take a screenshot. You'll need it on another phone or after clearing your browser.",
+ copy:"Copy code",copied:"Copied.",copyManual:"Select the code and copy it yourself.",play:"Play!",
+ installTitle:"Icon on your screen",installIntro:"Add the app to your Home Screen and it will open like a normal app, even without internet.",
+ ios:["Open this page in <b>Safari</b>.","Tap <b>☰</b> (three lines) next to the address at the bottom of the screen, then <b>Share</b>. On older iPhones the Share button (a square with an arrow) is right at the bottom.","Swipe the panel up and choose <b>Add to Home Screen</b>. Can't see it? Tap <b>Edit Actions</b> at the bottom and add it with the green plus.","Tap <b>Add</b>. The app icon will appear on your screen."],
+ android:["Open this page in <b>Chrome</b>.","Tap <b>⋮</b> (three dots) in the top right corner.","Choose <b>Install app</b> or <b>Add to Home screen</b>.","Confirm. The app icon will appear on your screen."],
+ installNote:"You don't have to. The app also works in the browser, just bookmark the page.",gotIt:"Got it",
+ zoo:{zoo:"My zoo",count:"animals",pick:"Your animal",got:"A new animal in your zoo",hint:"and a new animal will move into your zoo",intro:"Every great round (8 out of 10 or a new best in beat the clock) brings a new animal. Can you collect them all?",all:"for collecting the whole zoo",goal:"Collect all 24 animals and you'll get a certificate to print!"},
+ space:{zoo:"My galaxy",count:"discoveries",pick:"Your badge",got:"A new discovery in your galaxy",hint:"and you'll discover something new in space",intro:"Every great round (8 out of 10 or a new best in beat the clock) discovers something new in space. Can you discover the whole galaxy?",all:"for discovering the whole galaxy",goal:"Discover all 24 objects and you'll get a certificate to print!"},
+ ranks:["Cadet","Pilot","Navigator","Captain","Commander","Galaxy Admiral"],
+ zooN:["Frog","Fox","Bear","Panda","Koala","Lion","Tiger","Bunny","Puppy","Kitten","Unicorn","Octopus","Owl","Penguin","Turtle","Butterfly","Whale","Giraffe","Elephant","Hedgehog","Ladybird","Parrot","Squirrel","Flamingo"],
+ spaceN:["Earth","Moon","Sun","Saturn","Star","Comet","Milky Way","Rocket","Satellite","UFO","Astronaut","Telescope","New Moon","Full Moon","Shooting Star","Nebula","Asteroid","Black Hole","Radio Telescope","Atom","Space Crystal","Olympus Mons","Space Explorer","Half Moon"],
+ zooP:["Bravo!","Super!","Great!","Champion!","Keep it up!","Wow!","Brilliant!","Awesome!"],
+ spaceP:["Clean!","Combo!","Bullseye!","Masterful!","Level up!","Perfect!","Yes!","Rocket!"],
+ divSym:"÷",
+ bTitle:"10×10 Board",bSub:n=>`${n}/100 squares · fill the whole table`,
+ bLblOk:(r,c,v)=>`${r} times ${c} equals ${v}`,bLblBad:(r,c,v)=>`${r} times ${c}: wrong, you wrote ${v}`,bLblEmpty:(r,c)=>`${r} times ${c}, empty square`,
+ bEraseHint:"Tap the crossed-out square you want to rub out.",bFull:"The whole table is filled in!",bTap:"Tap an empty square and type the answer.",
+ bEraser:"Rubber",bReady:"ready!",bNew:"New board",
+ bNote:"A right answer stays. A wrong one gets crossed out. Get 2 right in a row and you win a rubber to rub out one mistake.",
+ bRestart:"Start again",bSure:"Are you sure?",bClear:"Yes, clear the board",bUseEraser:"Use the rubber 🧽 to rub out this square.",
+ bNeed2:"Get 2 right in a row and you'll win a rubber to rub out a mistake.",bOops:(r,c,v)=>`Oops, ${r} × ${c} isn't ${v}. The square gets crossed out.`,
+ bGot:"🧽 You've got a rubber! You can rub out one crossed-out square.",bMisses:n=>`Mistakes along the way: ${n}`,bSee:"See the board"
+};
+I18N.de={
+ appName:"Scherenschnitt-Einmaleins",lang:"Sprache",
+ whoPlays:"Wer spielt heute?",newPlayer:"+ Neuer Spieler",savedNote:"Die Ergebnisse bleiben auf diesem Handy. Ohne Konto und ohne Werbung.",
+ back:"Zurück",newPlayerTitle:"Neuer Spieler",name:"Name",namePh:"z. B. Paul",look:"Aussehen",
+ styleKid:"Klein: Tiere, 6–9 Jahre",styleMaster:"Meister: Weltraum, Ränge, 10–12 Jahre",start:"Los geht's!",
+ fullTag:"🔒 Vollversion",hello:n=>`Hallo, ${n}!`,rank:"Rang",change:"Wechseln",
+ mul:"Malnehmen",div:"Teilen",mix:"Gemischt",time:"Gegen die Uhr",q10:"10 Aufgaben",mixSub:"× und : zusammen",record:"Rekord",
+ map:"Karte",mapSub:"Meisterschaft",records:"Rekorde",streakSub:n=>`Serie ${n}`,
+ exampleNote:"Das ist ein Beispielspieler mit ausgefüllten Ergebnissen. Lege deinen eigenen unter „Wechseln“ an.",
+ addHome:"📲 Zum Home-Bildschirm",
+ unlockAll:"Alles freischalten",unlockAllFor:p=>`Alles freischalten für ${p}`,
+ trialNative:"Malnehmen ist kostenlos. Teilen, Gemischt und Gegen die Uhr gibt es in der Vollversion.",
+ trialLeft:d=>`Testversion: Malnehmen noch ${d} ${d===1?"Tag":"Tage"} kostenlos.`,
+ trialOver:"Die Testversion ist abgelaufen. Gib einen Code ein, um weiterzuspielen.",
+ end:"Beenden",tts:"Vorlesen",del:"Löschen",streakRun:n=>`${n} richtig hintereinander!`,
+ almost:"Fast!",rightAns:"Die richtige Antwort ist:",because:"Denn",trick:"Trick",trickFor:(a,b)=>`So rechnest du ${a} × ${b}: `,next:"Weiter",
+ tricks:{
+  1:(n,r)=>["Mal 1",`Mal 1 ergibt immer dieselbe Zahl: ${n} × 1 = ${n}.`],
+  10:(n,r)=>["Mal 10",`Hänge eine Null an: ${n} → ${r}.`],
+  2:(n,r)=>["Mal 2",`Zähle die Zahl zu sich selbst dazu: ${n} + ${n} = ${r}.`],
+  5:(n,r)=>["Mal 5",`Rechne mal 10 und nimm die Hälfte: ${n} × 10 = ${n*10}, die Hälfte ist ${r}.`],
+  9:(n,r)=>["Mal 9",`Rechne mal 10 und ziehe ${n} ab: ${n*10} − ${n} = ${r}.`],
+  4:(n,r)=>["Mal 4",`Verdopple zweimal: ${n} → ${n*2} → ${r}.`],
+  3:(n,r)=>["Mal 3",`Rechne mal 2 und zähle die Zahl noch einmal dazu: ${n*2} + ${n} = ${r}.`],
+  6:(n,r)=>["Mal 6",`Rechne mal 5 und zähle die Zahl noch einmal dazu: ${n*5} + ${n} = ${r}.`],
+  8:(n,r)=>["Mal 8",`Verdopple dreimal: ${n} → ${n*2} → ${n*4} → ${r}.`],
+  7:()=>["Sieben mal sieben","7 × 7 = 49. Das musst du dir einfach merken. Sag es 3-mal laut!"]},
+ sayMul:(a,b)=>`${a} mal ${b}`,sayDiv:(x,a)=>`${x} geteilt durch ${a}`,sayAns:(s,n)=>`${s} ist ${n}`,
+ newRecord:"Neuer Rekord!",timeUp:"Die Zeit ist um!",great:"Super gemacht!",goodJob:"Gut gemacht!",
+ yourRecord:n=>`Dein Rekord: ${n}. `,longest:n=>`Längste Serie: ${n}`,
+ get15:"Schaffe 15 Punkte oder einen neuen Rekord",get8:"Schaffe 8 von 10",getAll:"🏅 Du hast alle! Hol dir deine Urkunde",
+ again:"Nochmal",menu:"Menü",starsAria:s=>`${s} von 3 Sternen`,
+ myDiploma:"🏅 Meine Urkunde",missing:"Es fehlen noch:",
+ dTitle:"URKUNDE",dMaster:"Einmaleins-Meister",dReceives:"verliehen an",dFor:a=>`${a} im Scherenschnitt-Einmaleins`,dDate:"Datum",dSign:"Unterschrift Eltern oder Lehrkraft",
+ dFile:"urkunde",dAlt:n=>`Einmaleins-Meister-Urkunde für ${n}`,dPrint:"🖨️ Drucken",dShare:"📤 Speichern oder senden",dSave:"💾 Bild speichern",
+ dNote:"Bitte Eltern oder Lehrkraft, die Urkunde auszudrucken und zu unterschreiben.",dShareTitle:"Einmaleins-Meister-Urkunde",
+ dHold:"Halte den Finger auf die Urkunde, um sie in den Fotos zu speichern, und drucke sie dann aus.",
+ mapTitle:"Meisterkarte",
+ mapIntro:g=>`Ein goldenes Feld ist eine Aufgabe, die du auswendig kannst. Du hast schon <b>${g} von 100</b>. Rote Felder kommen im Spiel öfter dran, damit du sie üben kannst.`,
+ legend:["noch nicht dran","üben","fast","gut","sehr gut","Meister"],
+ recTitle:"Meine Rekorde",recTimed:"Rekord gegen die Uhr",recStreak:"längste Serie",lastGames:"Letzte Spiele",
+ noGames:"Spiel deine erste Runde, dann erscheinen hier deine Ergebnisse.",pts:" Pkt.",beat:n=>`Knack deinen Rekord: Schaffe ${n} ${n===1?"Punkt":"Punkte"} gegen die Uhr!`,
+ fullVersion:"Vollversion",unlockMore:"Schalte Teilen, Gemischt und Gegen die Uhr frei.",
+ trialOverUnlock:"Die Testversion (7 Tage) ist abgelaufen. Schalte die App für immer frei: Malnehmen, Teilen, Gemischt und Gegen die Uhr.",
+ oneFee:p=>`Einmal ${p}, für immer.`,noAds:"Ohne Werbung und ohne Abo.",buyCode:p=>`Code kaufen für ${p}`,haveCode:"Hast du schon einen Code?",codePh:"z. B. ABCD-EFGH-JKLM",
+ unlocked:"Fertig! Alles ist freigeschaltet.",codeBad:"Dieser Code passt nicht. Prüfe Buchstaben und Zahlen und versuche es noch einmal.",unlockBtn:"Freischalten",
+ codeNote:"Den Code gibst du auf jedem Handy einmal ein. Du brauchst kein Konto und kein Internet.",
+ forParent:"Für Eltern",gateText:"Die Vollversion kauft ein Erwachsener. Bitte deine Eltern, das Ergebnis einzugeben:",result:"Ergebnis",gateWrong:"Das ist nicht das richtige Ergebnis.",
+ storeText:"Malnehmen ist kostenlos. Die Vollversion schaltet Teilen, Gemischt und Gegen die Uhr frei.",oneFeeStore:"Einmal zahlen, für immer.",
+ buyFull:"Vollversion kaufen",buyFullFor:p=>`Vollversion kaufen für ${p}`,restore:"Kauf wiederherstellen",
+ restoreNote:"Vollversion schon mit demselben Apple- oder Google-Konto gekauft? Tippe auf „Kauf wiederherstellen“.",
+ connecting:"Verbinde mit dem Store…",cancelled:"Kauf abgebrochen.",buyFail:"Der Kauf hat nicht geklappt. Versuche es noch einmal.",
+ offline:"Der Store ist gerade nicht erreichbar. Prüfe das Internet und versuche es gleich noch einmal.",checking:"Prüfe Käufe…",notFound:"Auf diesem Konto wurde kein Kauf gefunden.",
+ thanks:"Danke!",paidTitle:"Vollversion freigeschaltet",
+ paidText:"Dein Code für die Vollversion. Schreib ihn auf oder mach ein Bildschirmfoto. Du brauchst ihn auf einem zweiten Handy oder nach dem Löschen des Browsers.",
+ copy:"Code kopieren",copied:"Kopiert.",copyManual:"Markiere den Code und kopiere ihn selbst.",play:"Spielen!",
+ installTitle:"Symbol auf dem Bildschirm",installIntro:"Leg die App auf den Home-Bildschirm, dann öffnet sie sich wie eine normale App, auch ohne Internet.",
+ ios:["Öffne diese Seite in <b>Safari</b>.","Tippe auf <b>☰</b> (drei Striche) neben der Adresse unten am Bildschirm und dann auf <b>Teilen</b>. Bei älteren iPhones ist die Teilen-Taste (Quadrat mit Pfeil) direkt unten.","Schiebe das Fenster nach oben und wähle <b>Zum Home-Bildschirm</b>. Nicht zu sehen? Tippe unten auf <b>Aktionen bearbeiten</b> und füge es mit dem grünen Plus hinzu.","Tippe auf <b>Hinzufügen</b>. Das App-Symbol erscheint auf dem Bildschirm."],
+ android:["Öffne diese Seite in <b>Chrome</b>.","Tippe oben rechts auf <b>⋮</b> (drei Punkte).","Wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.","Bestätige. Das App-Symbol erscheint auf dem Bildschirm."],
+ installNote:"Das ist nicht nötig. Die App funktioniert auch im Browser, speichere die Seite einfach als Lesezeichen.",gotIt:"Verstanden",
+ zoo:{zoo:"Mein Zoo",count:"Tiere",pick:"Dein Tier",got:"Ein neues Tier in deinem Zoo",hint:"dann zieht ein neues Tier in deinen Zoo",intro:"Jede tolle Runde (8 von 10 oder ein neuer Rekord gegen die Uhr) bringt ein neues Tier. Sammelst du alle?",all:"für den ganzen Zoo",goal:"Sammle alle 24 Tiere, dann bekommst du eine Urkunde zum Ausdrucken!"},
+ space:{zoo:"Meine Galaxie",count:"Entdeckungen",pick:"Dein Zeichen",got:"Eine neue Entdeckung in deiner Galaxie",hint:"dann entdeckst du etwas Neues im Weltraum",intro:"Jede tolle Runde (8 von 10 oder ein neuer Rekord gegen die Uhr) entdeckt etwas Neues im Weltraum. Entdeckst du die ganze Galaxie?",all:"für die ganze entdeckte Galaxie",goal:"Entdecke alle 24 Objekte, dann bekommst du eine Urkunde zum Ausdrucken!"},
+ ranks:["Kadett","Pilot","Navigator","Kapitän","Kommandant","Galaxie-Admiral"],
+ zooN:["Frosch","Fuchs","Bär","Panda","Koala","Löwe","Tiger","Hase","Hündchen","Kätzchen","Einhorn","Krake","Eule","Pinguin","Schildkröte","Schmetterling","Wal","Giraffe","Elefant","Igel","Marienkäfer","Papagei","Eichhörnchen","Flamingo"],
+ spaceN:["Erde","Mond","Sonne","Saturn","Stern","Komet","Milchstraße","Rakete","Satellit","UFO","Astronautin","Teleskop","Neumond","Vollmond","Sternschnuppe","Nebel","Asteroid","Schwarzes Loch","Radioteleskop","Atom","Weltraumkristall","Olympus Mons","Astronaut","Halbmond"],
+ zooP:["Bravo!","Super!","Klasse!","Spitze!","Weiter so!","Wow!","Toll!","Prima!"],
+ spaceP:["Sauber!","Kombo!","Volltreffer!","Meisterhaft!","Level up!","Perfekt!","Jawohl!","Rakete!"],
+ divSym:":",
+ bTitle:"Tafel 10×10",bSub:n=>`${n}/100 Felder · füll das ganze Einmaleins aus`,
+ bLblOk:(r,c,v)=>`${r} mal ${c} ist ${v}`,bLblBad:(r,c,v)=>`${r} mal ${c}: falsch, eingegeben ${v}`,bLblEmpty:(r,c)=>`${r} mal ${c}, leeres Feld`,
+ bEraseHint:"Tippe auf das durchgestrichene Feld, das du wegradieren willst.",bFull:"Das ganze Einmaleins ist ausgefüllt!",bTap:"Tippe auf ein leeres Feld und gib das Ergebnis ein.",
+ bEraser:"Radiergummi",bReady:"bereit!",bNew:"Neue Tafel",
+ bNote:"Ein richtiges Ergebnis bleibt stehen. Ein falsches wird durchgestrichen. Für 2 richtige hintereinander bekommst du einen Radiergummi und kannst einen Fehler wegradieren.",
+ bRestart:"Von vorn anfangen",bSure:"Bist du sicher?",bClear:"Ja, Tafel leeren",bUseEraser:"Nimm den Radiergummi 🧽, um dieses Feld wegzuradieren.",
+ bNeed2:"Antworte 2-mal hintereinander richtig, dann bekommst du einen Radiergummi.",bOops:(r,c,v)=>`Hoppla, ${r} × ${c} ist nicht ${v}. Das Feld wird durchgestrichen.`,
+ bGot:"🧽 Du hast einen Radiergummi! Du kannst ein durchgestrichenes Feld wegradieren.",bMisses:n=>`Fehler unterwegs: ${n}`,bSee:"Tafel ansehen"
+};
+I18N.fr={
+ appName:"Tables en papier découpé",lang:"Langue",
+ whoPlays:"Qui joue aujourd'hui ?",newPlayer:"+ Nouveau joueur",savedNote:"Les résultats restent sur ce téléphone. Sans compte et sans publicité.",
+ back:"Retour",newPlayerTitle:"Nouveau joueur",name:"Prénom",namePh:"ex. Léo",look:"Style",
+ styleKid:"Petit : animaux, 6–9 ans",styleMaster:"Champion : espace, grades, 10–12 ans",start:"C'est parti !",
+ fullTag:"🔒 version complète",hello:n=>`Salut, ${n} !`,rank:"Grade",change:"Changer",
+ mul:"Multiplication",div:"Division",mix:"Mélange",time:"Chrono",q10:"10 questions",mixSub:"× et ÷ ensemble",record:"Record",
+ map:"Carte",mapSub:"des champions",records:"Records",streakSub:n=>`série ${n}`,
+ exampleNote:"Voici un joueur d'exemple avec des résultats déjà remplis. Ajoute le tien avec « Changer ».",
+ addHome:"📲 Ajouter à l'écran d'accueil",
+ unlockAll:"Tout débloquer",unlockAllFor:p=>`Tout débloquer pour ${p}`,
+ trialNative:"La multiplication est gratuite. La division, le mélange et le chrono sont dans la version complète.",
+ trialLeft:d=>`Version d'essai : multiplication gratuite encore ${d} jour${d===1?"":"s"}.`,
+ trialOver:"La version d'essai est terminée. Entre un code pour continuer à jouer.",
+ end:"Terminer",tts:"Lecture à voix haute",del:"Effacer",streakRun:n=>`${n} d'affilée !`,
+ almost:"Presque !",rightAns:"La bonne réponse est :",because:"Car",trick:"Astuce",trickFor:(a,b)=>`Pour calculer ${a} × ${b} : `,next:"Suivant",
+ tricks:{
+  1:(n,r)=>["Fois 1",`Fois 1, c'est toujours le même nombre : ${n} × 1 = ${n}.`],
+  10:(n,r)=>["Fois 10",`Ajoute un zéro à la fin : ${n} → ${r}.`],
+  2:(n,r)=>["Fois 2",`Ajoute le nombre à lui-même : ${n} + ${n} = ${r}.`],
+  5:(n,r)=>["Fois 5",`Calcule fois 10 et prends la moitié : ${n} × 10 = ${n*10}, la moitié, c'est ${r}.`],
+  9:(n,r)=>["Fois 9",`Calcule fois 10 et enlève ${n} : ${n*10} − ${n} = ${r}.`],
+  4:(n,r)=>["Fois 4",`Double deux fois : ${n} → ${n*2} → ${r}.`],
+  3:(n,r)=>["Fois 3",`Calcule fois 2 et ajoute le nombre encore une fois : ${n*2} + ${n} = ${r}.`],
+  6:(n,r)=>["Fois 6",`Calcule fois 5 et ajoute le nombre encore une fois : ${n*5} + ${n} = ${r}.`],
+  8:(n,r)=>["Fois 8",`Double trois fois : ${n} → ${n*2} → ${n*4} → ${r}.`],
+  7:()=>["Sept fois sept","7 × 7 = 49. Celui-là, il faut le retenir par cœur. Dis-le 3 fois à voix haute !"]},
+ sayMul:(a,b)=>`${a} fois ${b}`,sayDiv:(x,a)=>`${x} divisé par ${a}`,sayAns:(s,n)=>`${s} égale ${n}`,
+ newRecord:"Nouveau record !",timeUp:"Temps écoulé !",great:"Magnifique !",goodJob:"Bon travail !",
+ yourRecord:n=>`Ton record : ${n}. `,longest:n=>`Plus longue série : ${n}`,
+ get15:"Marque 15 points ou bats ton record",get8:"Obtiens 8 sur 10",getAll:"🏅 Tu les as tous ! Reçois ton diplôme",
+ again:"Rejouer",menu:"Menu",starsAria:s=>`${s} étoile${s>1?"s":""} sur 3`,
+ myDiploma:"🏅 Mon diplôme",missing:"Il en manque encore :",
+ dTitle:"DIPLÔME",dMaster:"Champion des tables",dReceives:"est décerné à",dFor:a=>`${a} dans Tables en papier découpé`,dDate:"date",dSign:"signature du parent ou de l'enseignant",
+ dFile:"diplome",dAlt:n=>`Diplôme de champion des tables pour ${n}`,dPrint:"🖨️ Imprimer",dShare:"📤 Enregistrer ou envoyer",dSave:"💾 Enregistrer l'image",
+ dNote:"Demande à un parent ou à ton enseignant d'imprimer le diplôme et de le signer.",dShareTitle:"Diplôme de champion des tables",
+ dHold:"Appuie longuement sur le diplôme pour l'enregistrer dans tes photos, puis imprime-le.",
+ mapTitle:"Carte des champions",
+ mapIntro:g=>`Une case dorée, c'est un calcul que tu connais par cœur. Tu en as déjà <b>${g} sur 100</b>. Les cases rouges reviennent plus souvent dans le jeu pour que tu t'entraînes.`,
+ legend:["pas encore vu","à revoir","presque","bien","très bien","champion"],
+ recTitle:"Mes records",recTimed:"record au chrono",recStreak:"plus longue série",lastGames:"Dernières parties",
+ noGames:"Joue ta première partie et tes résultats apparaîtront ici.",pts:" pts",beat:n=>`Bats ton record : marque ${n} point${n===1?"":"s"} au chrono !`,
+ fullVersion:"Version complète",unlockMore:"Débloque la division, le mélange et le chrono.",
+ trialOverUnlock:"La version d'essai (7 jours) est terminée. Débloque l'application pour toujours : multiplication, division, mélange et chrono.",
+ oneFee:p=>`Un seul paiement de ${p}, pour toujours.`,noAds:"Sans publicité et sans abonnement.",buyCode:p=>`Acheter un code pour ${p}`,haveCode:"Tu as déjà un code ?",codePh:"ex. ABCD-EFGH-JKLM",
+ unlocked:"C'est fait ! Tout est débloqué.",codeBad:"Ce code ne correspond pas. Vérifie les lettres et les chiffres et réessaie.",unlockBtn:"Débloquer",
+ codeNote:"Tu entres le code une seule fois sur chaque téléphone. Pas besoin de compte ni d'internet.",
+ forParent:"Pour les parents",gateText:"La version complète est achetée par un adulte. Demande à un parent d'écrire le résultat :",result:"Résultat",gateWrong:"Ce n'est pas le bon résultat.",
+ storeText:"La multiplication est gratuite. La version complète débloque la division, le mélange et le chrono.",oneFeeStore:"Un seul paiement, pour toujours.",
+ buyFull:"Acheter la version complète",buyFullFor:p=>`Acheter la version complète pour ${p}`,restore:"Restaurer l'achat",
+ restoreNote:"Version complète déjà achetée avec le même compte Apple ou Google ? Touche « Restaurer l'achat ».",
+ connecting:"Connexion à la boutique…",cancelled:"Achat annulé.",buyFail:"L'achat n'a pas fonctionné. Réessaie.",
+ offline:"La boutique n'est pas disponible pour le moment. Vérifie internet et réessaie dans un instant.",checking:"Vérification des achats…",notFound:"Aucun achat trouvé sur ce compte.",
+ thanks:"Merci !",paidTitle:"Version complète débloquée",
+ paidText:"Voici ton code pour la version complète. Note-le ou fais une capture d'écran. Il te servira sur un autre téléphone ou après avoir vidé le navigateur.",
+ copy:"Copier le code",copied:"Copié.",copyManual:"Sélectionne le code et copie-le toi-même.",play:"Jouer !",
+ installTitle:"Icône sur l'écran",installIntro:"Ajoute l'application à l'écran d'accueil : elle s'ouvrira comme une application normale, même sans internet.",
+ ios:["Ouvre cette page dans <b>Safari</b>.","Touche <b>☰</b> (trois traits) à côté de l'adresse en bas de l'écran, puis <b>Partager</b>. Sur les anciens iPhone, le bouton Partager (un carré avec une flèche) est directement en bas.","Fais glisser le panneau vers le haut et choisis <b>Sur l'écran d'accueil</b>. Tu ne le vois pas ? Touche <b>Modifier les actions</b> en bas et ajoute-le avec le plus vert.","Touche <b>Ajouter</b>. L'icône apparaîtra sur l'écran."],
+ android:["Ouvre cette page dans <b>Chrome</b>.","Touche <b>⋮</b> (trois points) en haut à droite.","Choisis <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.","Confirme. L'icône apparaîtra sur l'écran."],
+ installNote:"Ce n'est pas obligatoire. L'application marche aussi dans le navigateur, il suffit d'ajouter la page aux favoris.",gotIt:"J'ai compris",
+ zoo:{zoo:"Mon zoo",count:"animaux",pick:"Ton animal",got:"Un nouvel animal dans ton zoo",hint:"et un nouvel animal viendra dans ton zoo",intro:"Chaque super partie (8 sur 10 ou un nouveau record au chrono) apporte un nouvel animal. Tu vas tous les collectionner ?",all:"pour avoir rempli tout le zoo",goal:"Collectionne les 24 animaux et tu recevras un diplôme à imprimer !"},
+ space:{zoo:"Ma galaxie",count:"découvertes",pick:"Ton emblème",got:"Une nouvelle découverte dans ta galaxie",hint:"et tu découvriras un nouvel objet dans l'espace",intro:"Chaque super partie (8 sur 10 ou un nouveau record au chrono) fait découvrir un nouvel objet dans l'espace. Tu vas découvrir toute la galaxie ?",all:"pour avoir découvert toute la galaxie",goal:"Découvre les 24 objets et tu recevras un diplôme à imprimer !"},
+ ranks:["Cadet","Pilote","Navigateur","Capitaine","Commandant","Amiral de la galaxie"],
+ zooN:["Grenouille","Renard","Ours","Panda","Koala","Lion","Tigre","Lapin","Chiot","Chaton","Licorne","Pieuvre","Hibou","Pingouin","Tortue","Papillon","Baleine","Girafe","Éléphant","Hérisson","Coccinelle","Perroquet","Écureuil","Flamant rose"],
+ spaceN:["Terre","Lune","Soleil","Saturne","Étoile","Comète","Voie lactée","Fusée","Satellite","OVNI","Astronaute","Télescope","Nouvelle lune","Pleine lune","Étoile filante","Nébuleuse","Astéroïde","Trou noir","Radiotélescope","Atome","Cristal cosmique","Olympus Mons","Cosmonaute","Quartier de lune"],
+ zooP:["Bravo !","Super !","Génial !","Champion !","Continue !","Waouh !","Excellent !","Trop fort !"],
+ spaceP:["Nickel !","Combo !","Dans le mille !","Magistral !","Level up !","Parfait !","Yes !","Fusée !"],
+ divSym:"÷",
+ bTitle:"Grille 10×10",bSub:n=>`${n}/100 cases · remplis toute la table`,
+ bLblOk:(r,c,v)=>`${r} fois ${c} égale ${v}`,bLblBad:(r,c,v)=>`${r} fois ${c} : erreur, écrit ${v}`,bLblEmpty:(r,c)=>`${r} fois ${c}, case vide`,
+ bEraseHint:"Touche la case barrée que tu veux effacer.",bFull:"Toute la table est remplie !",bTap:"Touche une case vide et écris le résultat.",
+ bEraser:"Gomme",bReady:"prête !",bNew:"Nouvelle grille",
+ bNote:"Une bonne réponse reste. Une mauvaise est barrée. Avec 2 bonnes réponses d'affilée, tu gagnes une gomme pour effacer une erreur.",
+ bRestart:"Recommencer",bSure:"Tu es sûr ?",bClear:"Oui, vider la grille",bUseEraser:"Prends la gomme 🧽 pour effacer cette case.",
+ bNeed2:"Réponds juste 2 fois d'affilée et tu gagneras une gomme pour effacer une erreur.",bOops:(r,c,v)=>`Oups, ${r} × ${c} ne fait pas ${v}. La case est barrée.`,
+ bGot:"🧽 Tu as une gomme ! Tu peux effacer une case barrée.",bMisses:n=>`Erreurs en chemin : ${n}`,bSee:"Voir la grille"
+};
+I18N.nl={
+ appName:"Knipkunst Tafels",lang:"Taal",
+ whoPlays:"Wie speelt er vandaag?",newPlayer:"+ Nieuwe speler",savedNote:"De scores blijven op deze telefoon. Zonder account en zonder reclame.",
+ back:"Terug",newPlayerTitle:"Nieuwe speler",name:"Naam",namePh:"bijv. Daan",look:"Uiterlijk",
+ styleKid:"Klein: dieren, 6–9 jaar",styleMaster:"Kampioen: ruimte, rangen, 10–12 jaar",start:"We gaan!",
+ fullTag:"🔒 volledige versie",hello:n=>`Hoi, ${n}!`,rank:"Rang",change:"Wissel",
+ mul:"Keersommen",div:"Deelsommen",mix:"Gemengd",time:"Tegen de klok",q10:"10 vragen",mixSub:"× en : samen",record:"Record",
+ map:"Kaart",mapSub:"van de kampioen",records:"Records",streakSub:n=>`reeks ${n}`,
+ exampleNote:"Dit is een voorbeeldspeler met ingevulde scores. Maak je eigen speler via „Wissel”.",
+ addHome:"📲 Zet op beginscherm",
+ unlockAll:"Alles ontgrendelen",unlockAllFor:p=>`Alles ontgrendelen voor ${p}`,
+ trialNative:"Keersommen zijn gratis. Deelsommen, gemengd en tegen de klok zitten in de volledige versie.",
+ trialLeft:d=>`Proefversie: keersommen nog ${d} ${d===1?"dag":"dagen"} gratis.`,
+ trialOver:"De proefversie is voorbij. Vul een code in om verder te spelen.",
+ end:"Stoppen",tts:"Voorlezen",del:"Wissen",streakRun:n=>`${n} op rij goed!`,
+ almost:"Bijna!",rightAns:"Het goede antwoord is:",because:"Want",trick:"Truc",trickFor:(a,b)=>`Zo reken je ${a} × ${b} uit: `,next:"Verder",
+ tricks:{
+  1:(n,r)=>["Keer 1",`Keer 1 is altijd hetzelfde getal: ${n} × 1 = ${n}.`],
+  10:(n,r)=>["Keer 10",`Zet er een nul achter: ${n} → ${r}.`],
+  2:(n,r)=>["Keer 2",`Tel het getal bij zichzelf op: ${n} + ${n} = ${r}.`],
+  5:(n,r)=>["Keer 5",`Reken keer 10 en neem de helft: ${n} × 10 = ${n*10}, de helft is ${r}.`],
+  9:(n,r)=>["Keer 9",`Reken keer 10 en haal er ${n} af: ${n*10} − ${n} = ${r}.`],
+  4:(n,r)=>["Keer 4",`Verdubbel twee keer: ${n} → ${n*2} → ${r}.`],
+  3:(n,r)=>["Keer 3",`Reken keer 2 en tel het getal er nog een keer bij: ${n*2} + ${n} = ${r}.`],
+  6:(n,r)=>["Keer 6",`Reken keer 5 en tel het getal er nog een keer bij: ${n*5} + ${n} = ${r}.`],
+  8:(n,r)=>["Keer 8",`Verdubbel drie keer: ${n} → ${n*2} → ${n*4} → ${r}.`],
+  7:()=>["Zeven keer zeven","7 × 7 = 49. Deze moet je gewoon onthouden. Zeg hem 3 keer hardop!"]},
+ sayMul:(a,b)=>`${a} keer ${b}`,sayDiv:(x,a)=>`${x} gedeeld door ${a}`,sayAns:(s,n)=>`${s} is ${n}`,
+ newRecord:"Nieuw record!",timeUp:"De tijd is om!",great:"Geweldig!",goodJob:"Goed gedaan!",
+ yourRecord:n=>`Jouw record: ${n}. `,longest:n=>`Langste reeks: ${n}`,
+ get15:"Haal 15 punten of verbeter je record",get8:"Haal 8 van de 10",getAll:"🏅 Je hebt ze allemaal! Haal je diploma",
+ again:"Nog een keer",menu:"Menu",starsAria:s=>`${s} van 3 sterren`,
+ myDiploma:"🏅 Mijn diploma",missing:"Nog te gaan:",
+ dTitle:"DIPLOMA",dMaster:"Tafelkampioen",dReceives:"uitgereikt aan",dFor:a=>`${a} in Knipkunst Tafels`,dDate:"datum",dSign:"handtekening ouder of leerkracht",
+ dFile:"diploma",dAlt:n=>`Tafelkampioen-diploma voor ${n}`,dPrint:"🖨️ Afdrukken",dShare:"📤 Bewaren of versturen",dSave:"💾 Afbeelding bewaren",
+ dNote:"Vraag een ouder of de juf of meester om het diploma af te drukken en te ondertekenen.",dShareTitle:"Tafelkampioen-diploma",
+ dHold:"Houd je vinger op het diploma om het in je foto's te bewaren en druk het dan af.",
+ mapTitle:"Kaart van de kampioen",
+ mapIntro:g=>`Een gouden vakje is een som die je uit je hoofd kent. Je hebt er al <b>${g} van de 100</b>. Rode vakjes komen vaker terug in het spel, zodat je ze kunt oefenen.`,
+ legend:["nog niet gehad","oefenen","bijna","goed","heel goed","kampioen"],
+ recTitle:"Mijn records",recTimed:"record tegen de klok",recStreak:"langste reeks",lastGames:"Laatste spellen",
+ noGames:"Speel je eerste ronde, dan verschijnen hier je scores.",pts:" ptn",beat:n=>`Verbeter je record: haal ${n} ${n===1?"punt":"punten"} tegen de klok!`,
+ fullVersion:"Volledige versie",unlockMore:"Ontgrendel deelsommen, gemengd en tegen de klok.",
+ trialOverUnlock:"De proefversie (7 dagen) is voorbij. Ontgrendel de app voor altijd: keersommen, deelsommen, gemengd en tegen de klok.",
+ oneFee:p=>`Eén keer ${p}, voor altijd.`,noAds:"Zonder reclame en zonder abonnement.",buyCode:p=>`Koop een code voor ${p}`,haveCode:"Heb je al een code?",codePh:"bijv. ABCD-EFGH-JKLM",
+ unlocked:"Klaar! Alles is ontgrendeld.",codeBad:"Deze code klopt niet. Controleer de letters en cijfers en probeer het opnieuw.",unlockBtn:"Ontgrendelen",
+ codeNote:"Je vult de code één keer in op elke telefoon. Geen account of internet nodig.",
+ forParent:"Voor ouders",gateText:"De volledige versie wordt door een volwassene gekocht. Vraag een ouder om de uitkomst in te vullen:",result:"Uitkomst",gateWrong:"Dat is niet de goede uitkomst.",
+ storeText:"Keersommen zijn gratis. De volledige versie ontgrendelt deelsommen, gemengd en tegen de klok.",oneFeeStore:"Eén keer betalen, voor altijd.",
+ buyFull:"Koop de volledige versie",buyFullFor:p=>`Koop de volledige versie voor ${p}`,restore:"Aankoop herstellen",
+ restoreNote:"De volledige versie al gekocht met hetzelfde Apple- of Google-account? Tik op „Aankoop herstellen”.",
+ connecting:"Verbinden met de winkel…",cancelled:"Aankoop geannuleerd.",buyFail:"Kopen is niet gelukt. Probeer het nog een keer.",
+ offline:"De winkel is nu niet bereikbaar. Controleer het internet en probeer het zo nog eens.",checking:"Aankopen controleren…",notFound:"Geen aankoop gevonden op dit account.",
+ thanks:"Bedankt!",paidTitle:"Volledige versie ontgrendeld",
+ paidText:"Dit is je code voor de volledige versie. Schrijf hem op of maak een schermafbeelding. Je hebt hem nodig op een tweede telefoon of na het wissen van je browser.",
+ copy:"Code kopiëren",copied:"Gekopieerd.",copyManual:"Selecteer de code en kopieer hem zelf.",play:"Spelen!",
+ installTitle:"Icoon op je scherm",installIntro:"Zet de app op je beginscherm, dan opent hij als een gewone app, ook zonder internet.",
+ ios:["Open deze pagina in <b>Safari</b>.","Tik op <b>☰</b> (drie streepjes) naast het adres onderaan het scherm en dan op <b>Deel</b>. Op oudere iPhones staat de deelknop (vierkantje met pijl) meteen onderaan.","Veeg het paneel omhoog en kies <b>Zet op beginscherm</b>. Zie je het niet? Tik onderaan op <b>Wijzig taken</b> en voeg het toe met het groene plusje.","Tik op <b>Voeg toe</b>. Het icoon verschijnt op je scherm."],
+ android:["Open deze pagina in <b>Chrome</b>.","Tik rechtsboven op <b>⋮</b> (drie puntjes).","Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.","Bevestig. Het icoon verschijnt op je scherm."],
+ installNote:"Dit hoeft niet. De app werkt ook gewoon in de browser, bewaar de pagina dan als bladwijzer.",gotIt:"Begrepen",
+ zoo:{zoo:"Mijn dierentuin",count:"dieren",pick:"Jouw dier",got:"Een nieuw dier in je dierentuin",hint:"dan komt er een nieuw dier in je dierentuin",intro:"Elk toprondje (8 van de 10 of een nieuw record tegen de klok) levert een nieuw dier op. Verzamel jij ze allemaal?",all:"voor de hele dierentuin",goal:"Verzamel alle 24 dieren en je krijgt een diploma om af te drukken!"},
+ space:{zoo:"Mijn melkweg",count:"ontdekkingen",pick:"Jouw teken",got:"Een nieuwe ontdekking in je melkweg",hint:"dan ontdek je iets nieuws in de ruimte",intro:"Elk toprondje (8 van de 10 of een nieuw record tegen de klok) ontdekt iets nieuws in de ruimte. Ontdek jij de hele melkweg?",all:"voor het ontdekken van de hele melkweg",goal:"Ontdek alle 24 objecten en je krijgt een diploma om af te drukken!"},
+ ranks:["Cadet","Piloot","Navigator","Kapitein","Commandant","Admiraal van de melkweg"],
+ zooN:["Kikker","Vos","Beer","Panda","Koala","Leeuw","Tijger","Konijn","Puppy","Poesje","Eenhoorn","Octopus","Uil","Pinguïn","Schildpad","Vlinder","Walvis","Giraf","Olifant","Egel","Lieveheersbeestje","Papegaai","Eekhoorn","Flamingo"],
+ spaceN:["Aarde","Maan","Zon","Saturnus","Ster","Komeet","Melkweg","Raket","Satelliet","Ufo","Astronaute","Telescoop","Nieuwe maan","Volle maan","Vallende ster","Nevel","Planetoïde","Zwart gat","Radiotelescoop","Atoom","Ruimtekristal","Olympus Mons","Astronaut","Halve maan"],
+ zooP:["Bravo!","Super!","Knap!","Kampioen!","Ga zo door!","Wauw!","Top!","Geweldig!"],
+ spaceP:["Strak!","Combo!","Raak!","Meesterlijk!","Level up!","Perfect!","Yes!","Raket!"],
+ divSym:":",
+ bTitle:"Bord 10×10",bSub:n=>`${n}/100 vakjes · vul de hele tafel in`,
+ bLblOk:(r,c,v)=>`${r} keer ${c} is ${v}`,bLblBad:(r,c,v)=>`${r} keer ${c}: fout, ingevuld ${v}`,bLblEmpty:(r,c)=>`${r} keer ${c}, leeg vakje`,
+ bEraseHint:"Tik op het doorgestreepte vakje dat je wilt uitgummen.",bFull:"De hele tafel is ingevuld!",bTap:"Tik op een leeg vakje en vul de uitkomst in.",
+ bEraser:"Gum",bReady:"klaar!",bNew:"Nieuw bord",
+ bNote:"Een goed antwoord blijft staan. Een fout wordt doorgestreept. Na 2 goede antwoorden op rij krijg je een gum en mag je één fout uitgummen.",
+ bRestart:"Opnieuw beginnen",bSure:"Weet je het zeker?",bClear:"Ja, maak het bord leeg",bUseEraser:"Pak de gum 🧽 om dit vakje uit te gummen.",
+ bNeed2:"Geef 2 keer op rij het goede antwoord, dan krijg je een gum om een fout uit te gummen.",bOops:(r,c,v)=>`Oeps, ${r} × ${c} is geen ${v}. Het vakje wordt doorgestreept.`,
+ bGot:"🧽 Je hebt een gum! Je mag één doorgestreept vakje uitgummen.",bMisses:n=>`Fouten onderweg: ${n}`,bSee:"Bekijk het bord"
+};
+I18N.it={
+ appName:"Tabelline di Carta",lang:"Lingua",
+ whoPlays:"Chi gioca oggi?",newPlayer:"+ Nuovo giocatore",savedNote:"I risultati restano su questo telefono. Senza account e senza pubblicità.",
+ back:"Indietro",newPlayerTitle:"Nuovo giocatore",name:"Nome",namePh:"es. Luca",look:"Stile",
+ styleKid:"Piccoli: animali, 6–9 anni",styleMaster:"Campioni: spazio, gradi, 10–12 anni",start:"Si parte!",
+ fullTag:"🔒 versione completa",hello:n=>`Ciao, ${n}!`,rank:"Grado",change:"Cambia",
+ mul:"Moltiplicazioni",div:"Divisioni",mix:"Miste",time:"A tempo",q10:"10 domande",mixSub:"× e : insieme",record:"Record",
+ map:"Mappa",mapSub:"dei campioni",records:"Record",streakSub:n=>`serie ${n}`,
+ exampleNote:"Questo è un giocatore di esempio con i risultati già inseriti. Aggiungi il tuo dalla schermata «Cambia».",
+ addHome:"📲 Aggiungi alla schermata Home",
+ unlockAll:"Sblocca tutto",unlockAllFor:p=>`Sblocca tutto per ${p}`,
+ trialNative:"Le moltiplicazioni sono gratis. Divisioni, miste e a tempo sono nella versione completa.",
+ trialLeft:d=>`Versione di prova: moltiplicazioni gratis ancora per ${d} ${d===1?"giorno":"giorni"}.`,
+ trialOver:"La versione di prova è finita. Inserisci un codice per continuare a giocare.",
+ end:"Fine",tts:"Lettura ad alta voce",del:"Cancella",streakRun:n=>`${n} di fila!`,
+ almost:"Quasi!",rightAns:"La risposta giusta è:",because:"Perché",trick:"Trucco",trickFor:(a,b)=>`Per calcolare ${a} × ${b}: `,next:"Avanti",
+ tricks:{
+  1:(n,r)=>["Per 1",`Per 1 dà sempre lo stesso numero: ${n} × 1 = ${n}.`],
+  10:(n,r)=>["Per 10",`Aggiungi uno zero alla fine: ${n} → ${r}.`],
+  2:(n,r)=>["Per 2",`Somma il numero a se stesso: ${n} + ${n} = ${r}.`],
+  5:(n,r)=>["Per 5",`Fai per 10 e prendi la metà: ${n} × 10 = ${n*10}, la metà è ${r}.`],
+  9:(n,r)=>["Per 9",`Fai per 10 e togli ${n}: ${n*10} − ${n} = ${r}.`],
+  4:(n,r)=>["Per 4",`Raddoppia due volte: ${n} → ${n*2} → ${r}.`],
+  3:(n,r)=>["Per 3",`Fai per 2 e aggiungi il numero ancora una volta: ${n*2} + ${n} = ${r}.`],
+  6:(n,r)=>["Per 6",`Fai per 5 e aggiungi il numero ancora una volta: ${n*5} + ${n} = ${r}.`],
+  8:(n,r)=>["Per 8",`Raddoppia tre volte: ${n} → ${n*2} → ${n*4} → ${r}.`],
+  7:()=>["Sette per sette","7 × 7 = 49. Questo va proprio imparato a memoria. Dillo ad alta voce 3 volte!"]},
+ sayMul:(a,b)=>`${a} per ${b}`,sayDiv:(x,a)=>`${x} diviso ${a}`,sayAns:(s,n)=>`${s} fa ${n}`,
+ newRecord:"Nuovo record!",timeUp:"Tempo scaduto!",great:"Fantastico!",goodJob:"Bel lavoro!",
+ yourRecord:n=>`Il tuo record: ${n}. `,longest:n=>`Serie più lunga: ${n}`,
+ get15:"Fai 15 punti o batti il tuo record",get8:"Fai 8 su 10",getAll:"🏅 Li hai tutti! Ritira il diploma",
+ again:"Ancora",menu:"Menu",starsAria:s=>`${s} stelle su 3`,
+ myDiploma:"🏅 Il mio diploma",missing:"Ne mancano ancora:",
+ dTitle:"DIPLOMA",dMaster:"Campione delle Tabelline",dReceives:"viene assegnato a",dFor:a=>`${a} in Tabelline di Carta`,dDate:"data",dSign:"firma del genitore o dell'insegnante",
+ dFile:"diploma",dAlt:n=>`Diploma di Campione delle Tabelline per ${n}`,dPrint:"🖨️ Stampa",dShare:"📤 Salva o invia",dSave:"💾 Salva immagine",
+ dNote:"Chiedi a un genitore o all'insegnante di stampare il diploma e firmarlo.",dShareTitle:"Diploma di Campione delle Tabelline",
+ dHold:"Tieni premuto il dito sul diploma per salvarlo nelle foto, poi stampalo.",
+ mapTitle:"Mappa dei campioni",
+ mapIntro:g=>`Una casella d'oro è un'operazione che sai a memoria. Ne hai già <b>${g} su 100</b>. Le caselle rosse tornano più spesso nel gioco, così puoi esercitarti.`,
+ legend:["non ancora","da ripassare","quasi","bene","molto bene","campione"],
+ recTitle:"I miei record",recTimed:"record a tempo",recStreak:"serie più lunga",lastGames:"Ultime partite",
+ noGames:"Gioca la prima partita e qui vedrai i tuoi risultati.",pts:" pt",beat:n=>`Batti il tuo record: fai ${n} ${n===1?"punto":"punti"} nel gioco a tempo!`,
+ fullVersion:"Versione completa",unlockMore:"Sblocca divisioni, miste e gioco a tempo.",
+ trialOverUnlock:"La versione di prova (7 giorni) è finita. Sblocca l'app per sempre: moltiplicazioni, divisioni, miste e gioco a tempo.",
+ oneFee:p=>`Un solo pagamento di ${p}, per sempre.`,noAds:"Senza pubblicità e senza abbonamento.",buyCode:p=>`Compra un codice a ${p}`,haveCode:"Hai già un codice?",codePh:"es. ABCD-EFGH-JKLM",
+ unlocked:"Fatto! Tutto sbloccato.",codeBad:"Questo codice non va bene. Controlla lettere e numeri e riprova.",unlockBtn:"Sblocca",
+ codeNote:"Il codice si inserisce una volta su ogni telefono. Non servono account né internet.",
+ forParent:"Per i genitori",gateText:"La versione completa la compra un adulto. Chiedi a un genitore di scrivere il risultato:",result:"Risultato",gateWrong:"Non è il risultato giusto.",
+ storeText:"Le moltiplicazioni sono gratis. La versione completa sblocca divisioni, miste e gioco a tempo.",oneFeeStore:"Un solo pagamento, per sempre.",
+ buyFull:"Compra la versione completa",buyFullFor:p=>`Compra la versione completa a ${p}`,restore:"Ripristina acquisto",
+ restoreNote:"Versione completa già comprata con lo stesso account Apple o Google? Tocca «Ripristina acquisto».",
+ connecting:"Collegamento allo store…",cancelled:"Acquisto annullato.",buyFail:"L'acquisto non è riuscito. Riprova.",
+ offline:"Lo store ora non è raggiungibile. Controlla internet e riprova tra poco.",checking:"Controllo acquisti…",notFound:"Nessun acquisto trovato su questo account.",
+ thanks:"Grazie!",paidTitle:"Versione completa sbloccata",
+ paidText:"Ecco il tuo codice per la versione completa. Scrivilo o fai uno screenshot. Ti servirà su un altro telefono o dopo aver cancellato i dati del browser.",
+ copy:"Copia codice",copied:"Copiato.",copyManual:"Seleziona il codice e copialo a mano.",play:"Gioca!",
+ installTitle:"Icona sullo schermo",installIntro:"Aggiungi l'app alla schermata Home: si aprirà come una normale app, anche senza internet.",
+ ios:["Apri questa pagina in <b>Safari</b>.","Tocca <b>☰</b> (tre linee) accanto all'indirizzo in basso, poi <b>Condividi</b>. Sugli iPhone più vecchi il tasto Condividi (quadrato con freccia) è subito in basso.","Scorri il pannello verso l'alto e scegli <b>Aggiungi alla schermata Home</b>. Non la vedi? Tocca in basso <b>Modifica azioni</b> e aggiungila con il più verde.","Tocca <b>Aggiungi</b>. L'icona apparirà sullo schermo."],
+ android:["Apri questa pagina in <b>Chrome</b>.","Tocca <b>⋮</b> (tre puntini) in alto a destra.","Scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.","Conferma. L'icona apparirà sullo schermo."],
+ installNote:"Non è obbligatorio. L'app funziona anche nel browser, basta salvare la pagina nei preferiti.",gotIt:"Ho capito",
+ zoo:{zoo:"Il mio zoo",count:"animali",pick:"Il tuo animale",got:"Un nuovo animale nel tuo zoo",hint:"e un nuovo animale arriverà nel tuo zoo",intro:"Ogni partita super (8 su 10 o un nuovo record a tempo) porta un nuovo animale. Riuscirai a collezionarli tutti?",all:"per aver completato tutto lo zoo",goal:"Colleziona tutti i 24 animali e riceverai un diploma da stampare!"},
+ space:{zoo:"La mia galassia",count:"scoperte",pick:"Il tuo simbolo",got:"Una nuova scoperta nella tua galassia",hint:"e scoprirai un nuovo oggetto nello spazio",intro:"Ogni partita super (8 su 10 o un nuovo record a tempo) ti fa scoprire un nuovo oggetto nello spazio. Scoprirai tutta la galassia?",all:"per aver scoperto tutta la galassia",goal:"Scopri tutti i 24 oggetti e riceverai un diploma da stampare!"},
+ ranks:["Cadetto","Pilota","Navigatore","Capitano","Comandante","Ammiraglio galattico"],
+ zooN:["Rana","Volpe","Orso","Panda","Koala","Leone","Tigre","Coniglio","Cagnolino","Gattino","Unicorno","Polpo","Gufo","Pinguino","Tartaruga","Farfalla","Balena","Giraffa","Elefante","Riccio","Coccinella","Pappagallo","Scoiattolo","Fenicottero"],
+ spaceN:["Terra","Luna","Sole","Saturno","Stella","Cometa","Via Lattea","Razzo","Satellite","UFO","Astronauta","Telescopio","Luna nuova","Luna piena","Stella cadente","Nebulosa","Asteroide","Buco nero","Radiotelescopio","Atomo","Cristallo spaziale","Olympus Mons","Cosmonauta","Mezza luna"],
+ zooP:["Bravo!","Super!","Grande!","Campione!","Continua così!","Wow!","Ottimo!","Fantastico!"],
+ spaceP:["Pulito!","Combo!","Centro!","Magistrale!","Level up!","Perfetto!","Sì!","Razzo!"],
+ divSym:":",
+ bTitle:"Tabella 10×10",bSub:n=>`${n}/100 caselle · completa tutta la tavola`,
+ bLblOk:(r,c,v)=>`${r} per ${c} fa ${v}`,bLblBad:(r,c,v)=>`${r} per ${c}: sbagliato, scritto ${v}`,bLblEmpty:(r,c)=>`${r} per ${c}, casella vuota`,
+ bEraseHint:"Tocca la casella barrata che vuoi cancellare.",bFull:"Tutta la tavola è completa!",bTap:"Tocca una casella vuota e scrivi il risultato.",
+ bEraser:"Gomma",bReady:"pronta!",bNew:"Nuova tabella",
+ bNote:"Una risposta giusta resta. Una sbagliata viene barrata. Con 2 risposte giuste di fila vinci una gomma per cancellare un errore.",
+ bRestart:"Ricomincia",bSure:"Sei sicuro?",bClear:"Sì, svuota la tabella",bUseEraser:"Usa la gomma 🧽 per cancellare questa casella.",
+ bNeed2:"Rispondi giusto 2 volte di fila e vincerai una gomma per cancellare un errore.",bOops:(r,c,v)=>`Ops, ${r} × ${c} non fa ${v}. La casella viene barrata.`,
+ bGot:"🧽 Hai una gomma! Puoi cancellare una casella barrata.",bMisses:n=>`Errori lungo la strada: ${n}`,bSee:"Guarda la tabella"
+};
+I18N.es={
+ appName:"Tablas de Papel Recortado",lang:"Idioma",
+ whoPlays:"¿Quién juega hoy?",newPlayer:"+ Nuevo jugador",savedNote:"Los resultados se guardan en este teléfono. Sin cuenta y sin anuncios.",
+ back:"Volver",newPlayerTitle:"Nuevo jugador",name:"Nombre",namePh:"p. ej. Hugo",look:"Estilo",
+ styleKid:"Peque: animales, 6–9 años",styleMaster:"Campeón: espacio, rangos, 10–12 años",start:"¡Vamos!",
+ fullTag:"🔒 versión completa",hello:n=>`¡Hola, ${n}!`,rank:"Rango",change:"Cambiar",
+ mul:"Multiplicar",div:"Dividir",mix:"Mezcla",time:"Contrarreloj",q10:"10 preguntas",mixSub:"× y : juntos",record:"Récord",
+ map:"Mapa",mapSub:"del campeón",records:"Récords",streakSub:n=>`racha ${n}`,
+ exampleNote:"Este es un jugador de ejemplo con resultados ya rellenados. Añade el tuyo en la pantalla «Cambiar».",
+ addHome:"📲 Añadir a pantalla de inicio",
+ unlockAll:"Desbloquear todo",unlockAllFor:p=>`Desbloquear todo por ${p}`,
+ trialNative:"Multiplicar es gratis. Dividir, mezcla y contrarreloj están en la versión completa.",
+ trialLeft:d=>`Versión de prueba: multiplicar gratis ${d===1?"un día más":`${d} días más`}.`,
+ trialOver:"La versión de prueba ha terminado. Escribe un código para seguir jugando.",
+ end:"Terminar",tts:"Leer en voz alta",del:"Borrar",streakRun:n=>`¡${n} seguidas!`,
+ almost:"¡Casi!",rightAns:"La respuesta correcta es:",because:"Porque",trick:"Truco",trickFor:(a,b)=>`Para calcular ${a} × ${b}: `,next:"Seguir",
+ tricks:{
+  1:(n,r)=>["Por 1",`Por 1 siempre da el mismo número: ${n} × 1 = ${n}.`],
+  10:(n,r)=>["Por 10",`Añade un cero al final: ${n} → ${r}.`],
+  2:(n,r)=>["Por 2",`Suma el número consigo mismo: ${n} + ${n} = ${r}.`],
+  5:(n,r)=>["Por 5",`Calcula por 10 y toma la mitad: ${n} × 10 = ${n*10}, la mitad es ${r}.`],
+  9:(n,r)=>["Por 9",`Calcula por 10 y resta ${n}: ${n*10} − ${n} = ${r}.`],
+  4:(n,r)=>["Por 4",`Duplica dos veces: ${n} → ${n*2} → ${r}.`],
+  3:(n,r)=>["Por 3",`Calcula por 2 y suma el número una vez más: ${n*2} + ${n} = ${r}.`],
+  6:(n,r)=>["Por 6",`Calcula por 5 y suma el número una vez más: ${n*5} + ${n} = ${r}.`],
+  8:(n,r)=>["Por 8",`Duplica tres veces: ${n} → ${n*2} → ${n*4} → ${r}.`],
+  7:()=>["Siete por siete","7 × 7 = 49. Este hay que aprenderlo de memoria. ¡Dilo en voz alta 3 veces!"]},
+ sayMul:(a,b)=>`${a} por ${b}`,sayDiv:(x,a)=>`${x} entre ${a}`,sayAns:(s,n)=>`${s} es ${n}`,
+ newRecord:"¡Nuevo récord!",timeUp:"¡Se acabó el tiempo!",great:"¡Estupendo!",goodJob:"¡Buen trabajo!",
+ yourRecord:n=>`Tu récord: ${n}. `,longest:n=>`Racha más larga: ${n}`,
+ get15:"Consigue 15 puntos o bate tu récord",get8:"Consigue 8 de 10",getAll:"🏅 ¡Los tienes todos! Recoge tu diploma",
+ again:"Otra vez",menu:"Menú",starsAria:s=>`${s} de 3 estrellas`,
+ myDiploma:"🏅 Mi diploma",missing:"Faltan todavía:",
+ dTitle:"DIPLOMA",dMaster:"Campeón de las Tablas",dReceives:"se otorga a",dFor:a=>`${a} en Tablas de Papel Recortado`,dDate:"fecha",dSign:"firma del padre, la madre o el docente",
+ dFile:"diploma",dAlt:n=>`Diploma de Campeón de las Tablas para ${n}`,dPrint:"🖨️ Imprimir",dShare:"📤 Guardar o enviar",dSave:"💾 Guardar imagen",
+ dNote:"Pide a tu madre, tu padre o tu docente que imprima el diploma y lo firme.",dShareTitle:"Diploma de Campeón de las Tablas",
+ dHold:"Mantén el dedo sobre el diploma para guardarlo en tus fotos y luego imprímelo.",
+ mapTitle:"Mapa del campeón",
+ mapIntro:g=>`Una casilla dorada es una operación que te sabes de memoria. Ya tienes <b>${g} de 100</b>. Las casillas rojas salen más a menudo en el juego para que las practiques.`,
+ legend:["todavía no","a practicar","casi","bien","muy bien","campeón"],
+ recTitle:"Mis récords",recTimed:"récord contrarreloj",recStreak:"racha más larga",lastGames:"Últimas partidas",
+ noGames:"Juega tu primera ronda y aquí aparecerán tus resultados.",pts:" ptos",beat:n=>`Bate tu récord: ¡consigue ${n} ${n===1?"punto":"puntos"} en contrarreloj!`,
+ fullVersion:"Versión completa",unlockMore:"Desbloquea dividir, mezcla y contrarreloj.",
+ trialOverUnlock:"La versión de prueba (7 días) ha terminado. Desbloquea la app para siempre: multiplicar, dividir, mezcla y contrarreloj.",
+ oneFee:p=>`Un solo pago de ${p}, para siempre.`,noAds:"Sin anuncios y sin suscripción.",buyCode:p=>`Comprar un código por ${p}`,haveCode:"¿Ya tienes un código?",codePh:"p. ej. ABCD-EFGH-JKLM",
+ unlocked:"¡Listo! Todo desbloqueado.",codeBad:"Este código no es válido. Revisa las letras y los números e inténtalo de nuevo.",unlockBtn:"Desbloquear",
+ codeNote:"El código se escribe una vez en cada teléfono. No necesitas cuenta ni internet.",
+ forParent:"Para adultos",gateText:"La versión completa la compra un adulto. Pide a tu madre o tu padre que escriba el resultado:",result:"Resultado",gateWrong:"Ese no es el resultado correcto.",
+ storeText:"Multiplicar es gratis. La versión completa desbloquea dividir, mezcla y contrarreloj.",oneFeeStore:"Un solo pago, para siempre.",
+ buyFull:"Comprar la versión completa",buyFullFor:p=>`Comprar la versión completa por ${p}`,restore:"Restaurar compra",
+ restoreNote:"¿Ya compraste la versión completa con la misma cuenta de Apple o Google? Toca «Restaurar compra».",
+ connecting:"Conectando con la tienda…",cancelled:"Compra cancelada.",buyFail:"No se pudo comprar. Inténtalo otra vez.",
+ offline:"La tienda no está disponible ahora. Revisa internet e inténtalo en un momento.",checking:"Comprobando compras…",notFound:"No se encontró ninguna compra en esta cuenta.",
+ thanks:"¡Gracias!",paidTitle:"Versión completa desbloqueada",
+ paidText:"Este es tu código de la versión completa. Apúntalo o haz una captura de pantalla. Lo necesitarás en otro teléfono o si borras los datos del navegador.",
+ copy:"Copiar código",copied:"Copiado.",copyManual:"Selecciona el código y cópialo a mano.",play:"¡Jugar!",
+ installTitle:"Icono en la pantalla",installIntro:"Añade la app a la pantalla de inicio y se abrirá como una app normal, incluso sin internet.",
+ ios:["Abre esta página en <b>Safari</b>.","Toca <b>☰</b> (tres rayas) junto a la dirección, abajo en la pantalla, y luego <b>Compartir</b>. En los iPhone más antiguos el botón Compartir (un cuadrado con una flecha) está directamente abajo.","Desliza el panel hacia arriba y elige <b>Añadir a pantalla de inicio</b>. ¿No lo ves? Toca abajo <b>Editar acciones</b> y añádelo con el más verde.","Toca <b>Añadir</b>. El icono aparecerá en la pantalla."],
+ android:["Abre esta página en <b>Chrome</b>.","Toca <b>⋮</b> (tres puntos) arriba a la derecha.","Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.","Confirma. El icono aparecerá en la pantalla."],
+ installNote:"No es obligatorio. La app también funciona en el navegador, basta con guardar la página en marcadores.",gotIt:"Entendido",
+ zoo:{zoo:"Mi zoo",count:"animales",pick:"Tu animal",got:"Un animal nuevo en tu zoo",hint:"y un animal nuevo llegará a tu zoo",intro:"Cada ronda genial (8 de 10 o un récord nuevo en contrarreloj) trae un animal nuevo. ¿Los coleccionarás todos?",all:"por completar todo el zoo",goal:"¡Colecciona los 24 animales y recibirás un diploma para imprimir!"},
+ space:{zoo:"Mi galaxia",count:"descubrimientos",pick:"Tu insignia",got:"Un descubrimiento nuevo en tu galaxia",hint:"y descubrirás un objeto nuevo en el espacio",intro:"Cada ronda genial (8 de 10 o un récord nuevo en contrarreloj) descubre un objeto nuevo en el espacio. ¿Descubrirás toda la galaxia?",all:"por descubrir toda la galaxia",goal:"¡Descubre los 24 objetos y recibirás un diploma para imprimir!"},
+ ranks:["Cadete","Piloto","Navegante","Capitán","Comandante","Almirante galáctico"],
+ zooN:["Rana","Zorro","Oso","Panda","Koala","León","Tigre","Conejo","Perrito","Gatito","Unicornio","Pulpo","Búho","Pingüino","Tortuga","Mariposa","Ballena","Jirafa","Elefante","Erizo","Mariquita","Loro","Ardilla","Flamenco"],
+ spaceN:["Tierra","Luna","Sol","Saturno","Estrella","Cometa","Vía Láctea","Cohete","Satélite","OVNI","Astronauta","Telescopio","Luna nueva","Luna llena","Estrella fugaz","Nebulosa","Asteroide","Agujero negro","Radiotelescopio","Átomo","Cristal cósmico","Olympus Mons","Cosmonauta","Cuarto de luna"],
+ zooP:["¡Bravo!","¡Súper!","¡Genial!","¡Campeón!","¡Sigue así!","¡Guau!","¡Estupendo!","¡Increíble!"],
+ spaceP:["¡Limpio!","¡Combo!","¡En el blanco!","¡Magistral!","¡Level up!","¡Perfecto!","¡Sí!","¡Cohete!"],
+ divSym:":",
+ bTitle:"Tablero 10×10",bSub:n=>`${n}/100 casillas · completa toda la tabla`,
+ bLblOk:(r,c,v)=>`${r} por ${c} es ${v}`,bLblBad:(r,c,v)=>`${r} por ${c}: error, escrito ${v}`,bLblEmpty:(r,c)=>`${r} por ${c}, casilla vacía`,
+ bEraseHint:"Toca la casilla tachada que quieres borrar.",bFull:"¡Toda la tabla está completa!",bTap:"Toca una casilla vacía y escribe el resultado.",
+ bEraser:"Goma",bReady:"¡lista!",bNew:"Tablero nuevo",
+ bNote:"Una respuesta correcta se queda. Una incorrecta se tacha. Con 2 respuestas correctas seguidas ganas una goma para borrar un error.",
+ bRestart:"Empezar de nuevo",bSure:"¿Seguro?",bClear:"Sí, vaciar el tablero",bUseEraser:"Usa la goma 🧽 para borrar esta casilla.",
+ bNeed2:"Responde bien 2 veces seguidas y ganarás una goma para borrar un error.",bOops:(r,c,v)=>`Uy, ${r} × ${c} no es ${v}. La casilla queda tachada.`,
+ bGot:"🧽 ¡Tienes una goma! Puedes borrar una casilla tachada.",bMisses:n=>`Errores por el camino: ${n}`,bSee:"Ver el tablero"
+};
+const LANG_LIST=Object.keys(I18N);
+let LG=(function(){
+  try{const q=new URLSearchParams(location.search).get("lang");if(q&&I18N[q]){localStorage.setItem(LANG_KEY,q);return q}
+    const s=localStorage.getItem(LANG_KEY);if(s&&I18N[s])return s}catch(e){}
+  for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""])){const c=String(l).slice(0,2).toLowerCase();if(I18N[c])return c}
+  return "en";
+})();
+let L=Object.assign({},I18N.pl,I18N[LG]);
+function setLang(lg){LG=lg;L=Object.assign({},I18N.pl,I18N[lg]);try{localStorage.setItem(LANG_KEY,lg)}catch(e){}applyLang()}
+function applyLang(){document.documentElement.lang=LG;document.title=L.appName}
+applyLang();
+
 const PALETTES=[["#e8293f","#ffc928","#2f6cf6","#fff"],["#ff4fa3","#22c58b","#ffc928","#fff"],["#7b3fe4","#ff7a1a","#22c58b","#fff"],["#2f6cf6","#ff4fa3","#ffc928","#fff"],["#ff7a1a","#7b3fe4","#e8293f","#fff"],["#22c58b","#e8293f","#2f6cf6","#fff"]];
-const ZOO_P=["Brawo!","Super!","Ekstra!","Mistrz!","Tak trzymaj!","Wow!","Świetnie!","Bomba!"];
 const SPACE_A=["🌍","🌙","☀️","🪐","⭐","☄️","🌌","🚀","🛰️","🛸","👩‍🚀","🔭","🌑","🌕","🌠","💫","🪨","🌀","📡","⚛️","💎","🌋","🧑‍🚀","🌗"];
-const SPACE_N=["Ziemia","Księżyc","Słońce","Saturn","Gwiazda","Kometa","Droga Mleczna","Rakieta","Satelita","UFO","Astronautka","Teleskop","Nów","Pełnia","Spadająca gwiazda","Mgławica","Asteroida","Czarna dziura","Radioteleskop","Atom","Kosmiczny kryształ","Olympus Mons","Astronauta","Kwadra Księżyca"];
-const SPACE_P=["Czysto!","Kombo!","Bez pudła!","Mistrzowsko!","Level up!","Perfekcyjnie!","Tak jest!","Rakieta!"];
-const TXT={maluch:{zoo:"Moje zoo",count:"zwierzątek",pick:"Twoje zwierzątko",got:"Nowe zwierzątko w Twoim zoo",hint:"a w zoo zamieszka nowe zwierzątko",intro:"Każda świetna runda (8 na 10 albo rekord na czas) przynosi nowe zwierzątko. Zbierzesz wszystkie?",all:"za zebranie całego zoo",goal:"Zbierz wszystkie 24 zwierzątka, a dostaniesz dyplom do wydruku!"},
- mistrz:{zoo:"Moja galaktyka",count:"odkryć",pick:"Twój znak",got:"Nowe odkrycie w Twojej galaktyce",hint:"a odkryjesz nowy obiekt w kosmosie",intro:"Każda świetna runda (8 na 10 albo rekord na czas) odkrywa nowy obiekt w kosmosie. Odkryjesz całą galaktykę?",all:"za odkrycie całej galaktyki",goal:"Odkryj wszystkie 24 obiekty, a dostaniesz dyplom do wydruku!"}};
-const RANKS=["Kadet","Pilot","Nawigator","Kapitan","Komandor","Admirał galaktyki"];
-let ANIMALS=ZOO_A,NAMES=ZOO_N,PRAISE=ZOO_P,T=TXT.maluch;
-function useSet(st){const m=st==="mistrz";ANIMALS=m?SPACE_A:ZOO_A;NAMES=m?SPACE_N:ZOO_N;PRAISE=m?SPACE_P:ZOO_P;T=TXT[m?"mistrz":"maluch"]}
+let ANIMALS=ZOO_A,NAMES=L.zooN,PRAISE=L.zooP,T=L.zoo;
+function useSet(st){const m=st==="mistrz";ANIMALS=m?SPACE_A:ZOO_A;NAMES=m?L.spaceN:L.zooN;PRAISE=m?L.spaceP:L.zooP;T=m?L.space:L.zoo}
 /* older kids: neon hexagon badge instead of folk rosette */
 function hexBadge(i){
   const p=PALETTES[i%PALETTES.length],h=(r,o)=>Array.from({length:6},(_,k)=>{const a=Math.PI/3*k+(o||0);return (50+Math.cos(a)*r).toFixed(1)+","+(50+Math.sin(a)*r).toFixed(1)}).join(" ");
@@ -232,8 +786,8 @@ const TRIAL_DAYS=7;                                       // ile dni działa wer
 /* Promocja: Międzynarodowy Dzień Tabliczki Mnożenia. Cała aplikacja za darmo 20–26 listopada 2026 (czas polski). */
 const PROMO_START=new Date("2026-11-20T00:00:00+01:00").getTime();
 const PROMO_END=new Date("2026-11-27T00:00:00+01:00").getTime();   // koniec: 26.11 o północy
-const promoOn=()=>!NATIVE&&Date.now()>=PROMO_START&&Date.now()<PROMO_END;
-const promoSoon=()=>!NATIVE&&Date.now()<PROMO_START&&PROMO_START-Date.now()<14*864e5;
+const promoOn=()=>!NATIVE&&LG==="pl"&&Date.now()>=PROMO_START&&Date.now()<PROMO_END;
+const promoSoon=()=>!NATIVE&&LG==="pl"&&Date.now()<PROMO_START&&PROMO_START-Date.now()<14*864e5;
 const SALT="wt-2026-ludowa";                              // ten sam napis musi być w generator.html
 function h32(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
 const ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -312,25 +866,28 @@ function pick(p){
 }
 function makeQ(p,kind){
   const [a,b]=pick(p);const k=kind==="mix"?(Math.random()<.5?"mul":"div"):kind;
-  return k==="mul"?{a,b,text:`${a} × ${b}`,ans:a*b,kind:"mul"}:{a,b,text:`${a*b} : ${a}`,ans:b,kind:"div"};
+  return k==="mul"?{a,b,text:`${a} × ${b}`,ans:a*b,kind:"mul"}:{a,b,text:`${a*b} ${L.divSym} ${a}`,ans:b,kind:"div"};
 }
 
 /* ---------- czytanie na głos (włącza się głośniczkiem w grze, osobno dla każdego gracza; domyślnie wyłączone) ---------- */
 const TTS_NATIVE=NATIVE&&window.Capacitor&&(Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech||(Capacitor.registerPlugin&&Capacitor.registerPlugin("TextToSpeech")));
 const TTS_WEB=!TTS_NATIVE&&"speechSynthesis" in window&&window.SpeechSynthesisUtterance;
 const canSpeak=()=>!!(TTS_NATIVE||TTS_WEB);
-let plVoice=null;
-function findVoice(){if(!TTS_WEB)return;const v=speechSynthesis.getVoices();plVoice=v.find(x=>/^pl/i.test(x.lang)&&x.localService)||v.find(x=>/^pl/i.test(x.lang))||null}
+let plVoice=null,voiceFor="";
+/* głos w języku aplikacji; jeśli telefon ma ten sam język z innym regionem (np. en-US, de-AT), bierzemy jego wariant */
+function speechLang(){const n=(navigator.languages||[navigator.language||""]).find(l=>String(l).slice(0,2).toLowerCase()===LG);return n&&n.length>2?n.replace("_","-"):VOICES[LG]}
+function findVoice(){if(!TTS_WEB)return;const v=speechSynthesis.getVoices(),sl=speechLang().toLowerCase(),pre=new RegExp("^"+LG,"i"),nl=x=>x.lang.replace("_","-").toLowerCase();
+  plVoice=v.find(x=>nl(x)===sl&&x.localService)||v.find(x=>nl(x)===sl)||v.find(x=>pre.test(x.lang)&&x.localService)||v.find(x=>pre.test(x.lang))||null;voiceFor=LG}
 if(TTS_WEB){findVoice();speechSynthesis.onvoiceschanged=findVoice}
 function say(text){
   const p=me();if(!p||!p.voice||!canSpeak())return;
   try{
-    if(TTS_NATIVE){TTS_NATIVE.stop().catch(()=>{}).then(()=>TTS_NATIVE.speak({text,lang:"pl-PL",rate:.9})).catch(()=>{});return}
-    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="pl-PL";u.rate=.9;if(plVoice)u.voice=plVoice;speechSynthesis.speak(u);
+    if(TTS_NATIVE){TTS_NATIVE.stop().catch(()=>{}).then(()=>TTS_NATIVE.speak({text,lang:speechLang(),rate:.9})).catch(()=>{});return}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(voiceFor!==LG)findVoice();u.lang=speechLang();u.rate=.9;if(plVoice)u.voice=plVoice;speechSynthesis.speak(u);
   }catch(e){}
 }
 function hush(){try{if(TTS_NATIVE)TTS_NATIVE.stop().catch(()=>{});else if(TTS_WEB)speechSynthesis.cancel()}catch(e){}}
-const spoken=q=>q.kind==="mul"?`${q.a} razy ${q.b}`:`${q.a*q.b} podzielić przez ${q.a}`;
+const spoken=q=>q.kind==="mul"?L.sayMul(q.a,q.b):L.sayDiv(q.a*q.b,q.a);
 
 /* ---------- views ---------- */
 const app=document.getElementById("app");
@@ -340,27 +897,34 @@ function setStyle(){const st=(me()&&me().style)||"maluch";document.body.dataset.
 
 function vProfiles(){
   document.body.dataset.style="maluch";useSet("maluch");
-  app.innerHTML=`<div class="top"><h1>Wycinankowa Tabliczka</h1></div>
+  app.innerHTML=`<div class="top"><h1>${L.appName}</h1><button class="who" id="lng" aria-label="${L.lang}: ${LANG_NAMES[LG]}"><span style="font-size:1.3rem;padding-left:6px">${LANG_FLAGS[LG]}</span><span>${LG.toUpperCase()}</span></button></div>
   <div class="scallop"></div><div class="sheet" style="margin-top:-1px">
-   <h2 style="font-size:1.5rem;margin-bottom:10px">Kto dziś gra?</h2>
-   <div class="profiles">${db.profiles.map(p=>`<button class="prof" data-id="${p.id}">${avatar(p)}<b>${esc(p.name)}</b><small>${p.zoo.length}/24 ${TXT[p.style==="mistrz"?"mistrz":"maluch"].count}</small></button>`).join("")}</div>
+   <h2 style="font-size:1.5rem;margin-bottom:10px">${L.whoPlays}</h2>
+   <div class="profiles">${db.profiles.map(p=>`<button class="prof" data-id="${p.id}">${avatar(p)}<b>${esc(p.name)}</b><small>${p.zoo.length}/24 ${(p.style==="mistrz"?L.space:L.zoo).count}</small></button>`).join("")}</div>
   </div>
-  <button class="big" id="add">+ Nowy gracz</button>
-  <p class="note">Wyniki zapisują się na tym telefonie. Bez konta i bez reklam.</p>`;
+  <button class="big" id="add">${L.newPlayer}</button>
+  <p class="note">${L.savedNote}</p>`;
+  app.querySelector("#lng").onclick=vLang;
   app.querySelectorAll(".prof").forEach(b=>b.onclick=()=>{db.current=b.dataset.id;save();vHome()});
   app.querySelector("#add").onclick=vNewProfile;
 }
 
+function vLang(){
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>🌐 ${L.lang}</h1></div>
+  <div class="profiles">${LANG_LIST.map(l=>`<button class="prof" data-l="${l}" aria-pressed="${l===LG}" lang="${l}" style="${l===LG?"box-shadow:0 0 0 4px var(--yellow),0 5px 0 var(--shadow)":""}"><span style="font-size:2rem">${LANG_FLAGS[l]}</span><b>${LANG_NAMES[l]}</b>${l===LG?"<span>✓</span>":""}</button>`).join("")}</div>`;
+  app.querySelector(".back").onclick=vProfiles;
+  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);vProfiles()});
+}
 function vNewProfile(){
   let animal=9,style="maluch";const PICK=[9,8,0,1,2,3,4,5,6,7,10,11,12,13,14,22];
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Nowy gracz</h1></div>
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.newPlayerTitle}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
-   <div><div class="label">Imię</div><input type="text" id="pname" maxlength="16" placeholder="np. Kuba" autocomplete="off"></div>
+   <div><div class="label">${L.name}</div><input type="text" id="pname" maxlength="16" placeholder="${L.namePh}" autocomplete="off"></div>
    <div><div class="label" id="anl">${T.pick}</div><div class="choices" id="an"></div></div>
-   <div><div class="label">Wygląd</div><div class="choices" id="st">
-     <button class="choice" aria-pressed="true" data-s="maluch">Maluch: zwierzątka, 6–9 lat</button>
-     <button class="choice" aria-pressed="false" data-s="mistrz">Mistrz: kosmos, rangi, 10–12 lat</button></div></div>
-   <button class="big" id="go">Zaczynamy!</button>
+   <div><div class="label">${L.look}</div><div class="choices" id="st">
+     <button class="choice" aria-pressed="true" data-s="maluch">${L.styleKid}</button>
+     <button class="choice" aria-pressed="false" data-s="mistrz">${L.styleMaster}</button></div></div>
+   <button class="big" id="go">${L.start}</button>
   </div>`;
   app.querySelector(".back").onclick=vProfiles;
   const drawPick=()=>{const list=style==="mistrz"?[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]:PICK;if(!list.includes(animal))animal=list[0];
@@ -373,35 +937,35 @@ function vNewProfile(){
     const p=blank(n,animal,style);db.profiles.push(p);db.current=p.id;save();vHome()};
 }
 
-function rank(p){let g=0;for(let r=1;r<=10;r++)for(let c=1;c<=10;c++)if(level(p,r,c)>=4)g++;return RANKS[Math.min(5,Math.floor(g/20))]}
-const lockTag=m=>canPlay(m)?"":"🔒 pełna wersja";
+function rank(p){let g=0;for(let r=1;r<=10;r++)for(let c=1;c<=10;c++)if(level(p,r,c)>=4)g++;return L.ranks[Math.min(5,Math.floor(g/20))]}
+const lockTag=m=>canPlay(m)?"":L.fullTag;
 function vHome(){
   const p=me();setStyle();
-  app.innerHTML=`<div class="top"><h1>Cześć, ${esc(p.name.replace("Przykład: ",""))}!${p.style==="mistrz"?`<br><span class="rank">Ranga: ${rank(p)}</span>`:""}</h1><button class="who" id="sw">${avatar(p,36)}<span>Zmień</span></button></div>
+  app.innerHTML=`<div class="top"><h1>${L.hello(esc(p.name.replace("Przykład: ","")))}${p.style==="mistrz"?`<br><span class="rank">${L.rank}: ${rank(p)}</span>`:""}</h1><button class="who" id="sw">${avatar(p,36)}<span>${L.change}</span></button></div>
   <div class="modes">
-   <button class="mode" data-m="mul" style="background:var(--red)"><span class="sym">×</span><b>Mnożenie</b><small>10 pytań</small></button>
-   <button class="mode" data-m="div" style="background:var(--blue)"><span class="sym">:</span><b>Dzielenie</b><small>${lockTag("div")||"10 pytań"}</small></button>
-   <button class="mode" data-m="mix" style="background:var(--violet)"><span class="sym">±</span><b>Mieszane</b><small>${lockTag("mix")||"× i : razem"}</small></button>
-   <button class="mode" data-m="time" style="background:var(--orange)"><span class="sym">60</span><b>Na czas</b><small>${lockTag("time")||"Rekord: "+p.bestTimed}</small></button>
-   <button class="mode wide" id="board" style="background:var(--mint)"><span class="sym">10×10</span><b>Plansza 10×10</b><small>${(p.board&&Object.values(p.board.cells).filter(x=>x.ok).length||0)}/100 pól · wypełnij całą tabliczkę</small></button>
+   <button class="mode" data-m="mul" style="background:var(--red)"><span class="sym">×</span><b>${L.mul}</b><small>${L.q10}</small></button>
+   <button class="mode" data-m="div" style="background:var(--blue)"><span class="sym">${L.divSym}</span><b>${L.div}</b><small>${lockTag("div")||L.q10}</small></button>
+   <button class="mode" data-m="mix" style="background:var(--violet)"><span class="sym">±</span><b>${L.mix}</b><small>${lockTag("mix")||L.mixSub}</small></button>
+   <button class="mode" data-m="time" style="background:var(--orange)"><span class="sym">60</span><b>${L.time}</b><small>${lockTag("time")||L.record+": "+p.bestTimed}</small></button>
+   <button class="mode wide" id="board" style="background:var(--mint)"><span class="sym">10×10</span><b>${L.bTitle}</b><small>${L.bSub(p.board&&Object.values(p.board.cells).filter(x=>x.ok).length||0)}</small></button>
   </div>
   <div class="extras">
    <button class="extra" id="zoo">${rosette(1,10)}${T.zoo}<small style="color:var(--muted)">${p.zoo.length}/24</small></button>
-   <button class="extra" id="map"><svg viewBox="0 0 46 46" aria-hidden="true">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${c*11+1}" y="${r*11+1}" width="9" height="9" rx="2" fill="${["#ff8a9a","#ffb36b","#ffe066","#5fdca8","#ffc928"][(r+c)%5]}"/>`).join("")).join("")}</svg>Mapa<small style="color:var(--muted)">mistrzostwa</small></button>
-   <button class="extra" id="rec"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M12 6h22v10a11 11 0 0 1-22 0z" fill="#ffc928"/><path d="M12 9H5a8 8 0 0 0 9 10M34 9h7a8 8 0 0 1-9 10" fill="none" stroke="#ff7a1a" stroke-width="3"/><rect x="19" y="27" width="8" height="7" fill="#ff7a1a"/><rect x="13" y="34" width="20" height="6" rx="2" fill="#e8293f"/></svg>Rekordy<small style="color:var(--muted)">seria ${p.bestStreak}</small></button>
+   <button class="extra" id="map"><svg viewBox="0 0 46 46" aria-hidden="true">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${c*11+1}" y="${r*11+1}" width="9" height="9" rx="2" fill="${["#ff8a9a","#ffb36b","#ffe066","#5fdca8","#ffc928"][(r+c)%5]}"/>`).join("")).join("")}</svg>${L.map}<small style="color:var(--muted)">${L.mapSub}</small></button>
+   <button class="extra" id="rec"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M12 6h22v10a11 11 0 0 1-22 0z" fill="#ffc928"/><path d="M12 9H5a8 8 0 0 0 9 10M34 9h7a8 8 0 0 1-9 10" fill="none" stroke="#ff7a1a" stroke-width="3"/><rect x="19" y="27" width="8" height="7" fill="#ff7a1a"/><rect x="13" y="34" width="20" height="6" rx="2" fill="#e8293f"/></svg>${L.records}<small style="color:var(--muted)">${L.streakSub(p.bestStreak)}</small></button>
   </div>
-  ${p.example?'<p class="note">To przykładowy gracz z wypełnionymi wynikami. Dodaj własnego na ekranie „Zmień”.</p>':""}`;
+  ${p.example?'<p class="note">${L.exampleNote}</p>':""}`;
   app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>play(b.dataset.m));
   app.querySelector("#sw").onclick=vProfiles;
-  if(!isStandalone()&&!NATIVE){const ib=document.createElement("button");ib.className="big alt";ib.textContent="📲 Dodaj do ekranu głównego";ib.onclick=install;app.appendChild(ib)}
+  if(!isStandalone()&&!NATIVE){const ib=document.createElement("button");ib.className="big alt";ib.textContent=L.addHome;ib.onclick=install;app.appendChild(ib)}
   if(!isFull()&&promoOn()){const b=document.createElement("div");b.className="promo";
     const dl=Math.max(1,Math.ceil((PROMO_END-Date.now())/864e5));
     b.innerHTML=`<b>🎉 Dzień Tabliczki Mnożenia!</b>Cała aplikacja za darmo do 26 listopada: dzielenie, mieszane i gra na czas. Zostało ${dl} ${dl===1?"dzień":"dni"}.`;
     app.querySelector(".modes").before(b);
     const u=document.createElement("button");u.className="big alt";u.textContent="Zostaw na zawsze za "+PRICE;u.onclick=vUnlock;app.appendChild(u);
-  }else if(!isFull()){const u=document.createElement("button");u.className="big";u.textContent=NATIVE?"Odblokuj wszystko":"Odblokuj wszystko za "+PRICE;u.onclick=vUnlock;app.appendChild(u);
+  }else if(!isFull()){const u=document.createElement("button");u.className="big";u.textContent=NATIVE?L.unlockAll:L.unlockAllFor(PRICE);u.onclick=vUnlock;app.appendChild(u);
     if(promoSoon()){const b=document.createElement("p");b.className="note";b.innerHTML="🎉 <b>20 listopada: Dzień Tabliczki Mnożenia.</b> Od 20 do 26 listopada cała aplikacja za darmo!";app.appendChild(b)}
-    const n=document.createElement("p");n.className="note";const d=daysLeft();n.textContent=NATIVE?"Mnożenie jest za darmo. Dzielenie, mieszane i gra na czas są w pełnej wersji.":d>0?`Wersja próbna: mnożenie za darmo jeszcze przez ${d} ${d===1?"dzień":"dni"}.`:"Wersja próbna się skończyła. Wpisz kod, żeby grać dalej.";app.appendChild(n)}
+    const n=document.createElement("p");n.className="note";const d=daysLeft();n.textContent=NATIVE?L.trialNative:d>0?L.trialLeft(d):L.trialOver;app.appendChild(n)}
   app.querySelector("#board").onclick=()=>canPlay("mul")?vBoard():vUnlock();app.querySelector("#zoo").onclick=vZoo;app.querySelector("#map").onclick=vMap;app.querySelector("#rec").onclick=vRecords;
 }
 
@@ -417,13 +981,13 @@ function play(mode){
 function next(){G.q=makeQ(me(),G.kind);G.input="";G.lock=false;vGame()}
 function vGame(){
   const timed=G.mode==="time";
-  app.innerHTML=`<div class="hud"><button class="back" aria-label="Zakończ">←</button>
+  app.innerHTML=`<div class="hud"><button class="back" aria-label="${L.end}">←</button>
    <div class="progress"><i id="bar" style="width:${timed?100:G.i/G.total*100}%"></i></div>
-   <span class="pill" id="tl">${timed?Math.max(0,Math.ceil((G.end-Date.now())/1000))+" s":(G.i+1)+"/10"}</span><span class="pill">★ ${G.ok}</span>${canSpeak()?`<button class="speak" id="spk" aria-pressed="${!!me().voice}" aria-label="Czytanie na głos">${me().voice?"🔊":"🔈"}</button>`:""}</div>
+   <span class="pill" id="tl">${timed?Math.max(0,Math.ceil((G.end-Date.now())/1000))+" s":(G.i+1)+"/10"}</span><span class="pill">★ ${G.ok}</span>${canSpeak()?`<button class="speak" id="spk" aria-pressed="${!!me().voice}" aria-label="${L.tts}">${me().voice?"🔊":"🔈"}</button>`:""}</div>
   <div class="sheet q" id="qcard"><div class="expr">${G.q.text} = <span class="ans" id="ans">${G.input||"?"}</span></div>
-   ${G.streak>=3?`<div style="color:var(--orange);font-weight:800;margin-top:6px">Seria: ${G.streak} z rzędu!</div>`:""}</div>
+   ${G.streak>=3?`<div style="color:var(--orange);font-weight:800;margin-top:6px">${L.streakRun(G.streak)}</div>`:""}</div>
   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join("")}
-   <button class="key del" data-k="del" aria-label="Usuń">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">OK</button></div>`;
+   <button class="key del" data-k="del" aria-label="${L.del}">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">OK</button></div>`;
   app.querySelector(".back").onclick=()=>{clearInterval(timer);hush();vHome()};
   app.querySelectorAll(".key").forEach(b=>b.onclick=()=>press(b.dataset.k));
   const spk=app.querySelector("#spk");
@@ -458,56 +1022,44 @@ function showPop(ms,cb){
 /* Sztuczka nauczycielki: prosty sposób, jak dojść do wyniku, dobrany do łatwiejszego z dwóch czynników. */
 function trick(a,b){
   const ord=[1,10,2,5,9,4,3,6,8];let k=ord.find(n=>n===a||n===b),n=k===a?b:a;
-  if(k===undefined)return{t:"Siedem siódemek",s:`7 × 7 = 49. Ten wynik trzeba po prostu zapamiętać. Powiedz go na głos 3 razy!`};
-  const r=n*k;
-  switch(k){
-    case 1:return{t:"Razy 1",s:`Razy 1 to zawsze ta sama liczba: ${n} × 1 = ${n}.`};
-    case 10:return{t:"Razy 10",s:`Dopisz zero na końcu: ${n} → ${r}.`};
-    case 2:return{t:"Razy 2",s:`Dodaj liczbę do siebie: ${n} + ${n} = ${r}.`};
-    case 5:return{t:"Razy 5",s:`Policz razy 10 i weź połowę: ${n} × 10 = ${n*10}, połowa to ${r}.`};
-    case 9:return{t:"Razy 9",s:`Policz razy 10 i odejmij ${n}: ${n*10} − ${n} = ${r}.`};
-    case 4:return{t:"Razy 4",s:`Podwój dwa razy: ${n} → ${n*2} → ${r}.`};
-    case 3:return{t:"Razy 3",s:`Policz razy 2 i dodaj jeszcze raz: ${n*2} + ${n} = ${r}.`};
-    case 6:return{t:"Razy 6",s:`Policz razy 5 i dodaj jeszcze raz: ${n*5} + ${n} = ${r}.`};
-    case 8:return{t:"Razy 8",s:`Podwój trzy razy: ${n} → ${n*2} → ${n*4} → ${r}.`};
-  }
+  if(k===undefined)k=7;
+  const [t,st]=L.tricks[k](n,n*k);return{t,s:st};
 }
 function vFamily(q){
   const prod=q.a*q.b,tr=trick(q.a,q.b),div=q.kind==="div";
   tr.s=tr.s.replace(/ ([=+−→×]) /g,"\u00a0$1\u00a0");
-  app.innerHTML=`<div class="top"><h1>Prawie!</h1></div>
+  app.innerHTML=`<div class="top"><h1>${L.almost}</h1></div>
   <div class="sheet family">
-   <p style="margin:0">Dobra odpowiedź to:</p>
+   <p style="margin:0">${L.rightAns}</p>
    <div class="fixed">${q.text} = <b>${q.ans}</b></div>
-   ${div?`<p class="because">Bo <b>${q.a} × ${q.b} = ${prod}</b></p>`:""}
-   <div class="trick"><div class="tt">💡 Sztuczka: ${tr.t}</div><div>${div?`Żeby policzyć ${q.a} × ${q.b}: `+tr.s[0].toLowerCase()+tr.s.slice(1):tr.s}</div></div>
-   <button class="big" id="go">Dalej</button>
+   ${div?`<p class="because">${L.because} <b>${q.a} × ${q.b} = ${prod}</b></p>`:""}
+   <div class="trick"><div class="tt">💡 ${L.trick}: ${tr.t}</div><div>${div?L.trickFor(q.a,q.b)+(/^\d/.test(tr.s)?tr.s:tr.s[0].toLowerCase()+tr.s.slice(1)):tr.s}</div></div>
+   <button class="big" id="go">${L.next}</button>
   </div>`;
   app.querySelector("#go").onclick=advance;
-  say(`${spoken(q)} to ${q.ans}`);
+  say(L.sayAns(spoken(q),q.ans));
   if(G.mode==="time")setTimeout(()=>{if(document.getElementById("go"))advance()},3200);
 }
 function finish(){
   if(G.done)return;G.done=true;clearInterval(timer);hush();const p=me(),timed=G.mode==="time";
-  const names={mul:"Mnożenie",div:"Dzielenie",mix:"Mieszane",time:"Na czas"};
   let record=false;
   if(timed&&G.ok>p.bestTimed){p.bestTimed=G.ok;record=true}
   if(G.best>p.bestStreak){p.bestStreak=G.best;if(!timed)record=true}
   const won=timed?(record||G.ok>=15):G.ok>=8;
   let newAnimal=null;
   if(won){const free=ANIMALS.map((_,i)=>i).filter(i=>!p.zoo.includes(i));if(free.length){newAnimal=free[Math.floor(Math.random()*free.length)];p.zoo.push(newAnimal)}}
-  const d=new Date();p.rounds.unshift({m:names[G.mode],s:G.ok,t:timed?0:10,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);save();
+  const d=new Date();p.rounds.unshift({k:G.mode,s:G.ok,t:timed?0:10,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);save();
   const stars=timed?Math.min(3,Math.floor(G.ok/8)):G.ok>=10?3:G.ok>=8?2:G.ok>=5?1:0;
   app.innerHTML=`<div class="sheet result">
-   ${record?'<div class="record">Nowy rekord!</div>':""}
-   <h2 style="font-size:1.6rem">${timed?"Koniec czasu!":G.ok>=8?"Wspaniale!":"Dobra robota!"}</h2>
+   ${record?`<div class="record">${L.newRecord}</div>`:""}
+   <h2 style="font-size:1.6rem">${timed?L.timeUp:G.ok>=8?L.great:L.goodJob}</h2>
    <div class="score">${G.ok}${timed?"":"/10"}</div>
-   <div style="font-size:2.2rem;letter-spacing:4px" aria-label="${stars} z 3 gwiazdek">${"★".repeat(stars)}<span style="opacity:.25">${"★".repeat(3-stars)}</span></div>
-   <p style="margin:0;color:var(--muted)">${timed?`Twój rekord: ${p.bestTimed}. `:""}Najdłuższa seria: ${G.best}</p>
-   ${newAnimal!==null?`<div class="rosette" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${NAMES[newAnimal]}!</p>`:`<p style="margin:0">${timed?"Zdobądź 15 punktów albo pobij rekord":"Zdobądź 8 na 10"}, ${T.hint}.</p>`}
+   <div style="font-size:2.2rem;letter-spacing:4px" aria-label="${L.starsAria(stars)}">${"★".repeat(stars)}<span style="opacity:.25">${"★".repeat(3-stars)}</span></div>
+   <p style="margin:0;color:var(--muted)">${timed?L.yourRecord(p.bestTimed):""}${L.longest(G.best)}</p>
+   ${newAnimal!==null?`<div class="rosette" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${NAMES[newAnimal]}!</p>`:`<p style="margin:0">${timed?L.get15:L.get8}, ${T.hint}.</p>`}
   </div>
-  ${newAnimal!==null&&p.zoo.length>=ANIMALS.length?`<button class="big diploma-btn" id="dip">🏅 Masz wszystkie! Odbierz dyplom</button>`:""}
-  <button class="big" id="again">Jeszcze raz</button><button class="big alt" id="home">Menu</button>`;
+  ${newAnimal!==null&&p.zoo.length>=ANIMALS.length?`<button class="big diploma-btn" id="dip">${L.getAll}</button>`:""}
+  <button class="big" id="again">${L.again}</button><button class="big alt" id="home">${L.menu}</button>`;
   app.querySelector("#again").onclick=()=>play(G.mode);app.querySelector("#home").onclick=vHome;
   if(app.querySelector("#dip"))app.querySelector("#dip").onclick=vDiploma;
   if(won||record)confetti();
@@ -516,9 +1068,9 @@ function finish(){
 /* ---------- zoo, map, records ---------- */
 function vZoo(){
   const p=me();
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>${T.zoo}</h1><span class="pill" style="color:#fff">${p.zoo.length}/24</span></div>
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${T.zoo}</h1><span class="pill" style="color:#fff">${p.zoo.length}/24</span></div>
   <div class="sheet"><p style="margin:0 0 12px">${T.intro}</p>
-  ${p.zoo.length>=ANIMALS.length?`<button class="big diploma-btn" id="dip" style="margin-bottom:12px">🏅 Mój dyplom</button>`:`<p class="goal">🏅 ${T.goal} Brakuje jeszcze: <b>${ANIMALS.length-p.zoo.length}</b>.</p>`}
+  ${p.zoo.length>=ANIMALS.length?`<button class="big diploma-btn" id="dip" style="margin-bottom:12px">${L.myDiploma}</button>`:`<p class="goal">🏅 ${T.goal} ${L.missing} <b>${ANIMALS.length-p.zoo.length}</b>.</p>`}
   <div class="zoo">${ANIMALS.map((a,i)=>p.zoo.includes(i)?`<div class="slot" title="${NAMES[i]}">${rosette(i,10)}<span>${a}</span></div>`:`<div class="slot locked"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--muted)" stroke-width="4" stroke-dasharray="8 8"/></svg><span>${a}</span></div>`).join("")}</div></div>`;
   app.querySelector(".back").onclick=vHome;
   if(app.querySelector("#dip"))app.querySelector("#dip").onclick=vDiploma;
@@ -541,38 +1093,38 @@ function diplomaCanvas(p){
   ros(230,230,95,0);ros(W-230,230,95,2);
   x.textAlign="center";x.textBaseline="middle";
   x.font=`70px ${D}`;x.fillText(ANIMALS[p.animal]||"⭐",230,234);x.fillText("🏅",W-230,234);
-  x.fillStyle="#e8293f";x.font=`800 150px ${D}`;x.fillText("DYPLOM",W/2,250);
-  x.fillStyle="#1d1b2e";x.font=`800 64px ${D}`;x.fillText("Mistrz Tabliczki",W/2,385);
-  x.font=`600 42px ${D}`;x.fillStyle="#555";x.fillText("otrzymuje",W/2,475);
+  x.fillStyle="#e8293f";x.font=`800 150px ${D}`;x.fillText(L.dTitle,W/2,250);
+  x.fillStyle="#1d1b2e";x.font=`800 64px ${D}`;x.fillText(L.dMaster,W/2,385);
+  x.font=`600 42px ${D}`;x.fillStyle="#555";x.fillText(L.dReceives,W/2,475);
   let name=p.name.replace("Przykład: ","").slice(0,24),fs=120;x.font=`800 ${fs}px ${D}`;
   while(x.measureText(name).width>W-520&&fs>50){fs-=6;x.font=`800 ${fs}px ${D}`}
   x.fillStyle="#2f6cf6";x.fillText(name,W/2,590);
-  x.fillStyle="#1d1b2e";x.font=`600 46px ${D}`;x.fillText(T.all+" w Wycinankowej Tabliczce",W/2,710);
+  x.fillStyle="#1d1b2e";x.font=`600 46px ${D}`;{let ln=L.dFor(T.all),f=46;x.font=`600 ${f}px ${D}`;while(x.measureText(ln).width>W-300&&f>28){f-=2;x.font=`600 ${f}px ${D}`}x.fillText(ln,W/2,710)}
   /* cała kolekcja w dwóch rzędach */
   x.font=`62px ${D}`;ANIMALS.forEach((a,i)=>{const row=i<12?0:1,col=i%12;x.fillText(a,W/2+(col-5.5)*104,815+row*92)});
   const d=new Date(),ds=String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
   x.font=`600 36px ${D}`;x.fillStyle="#1d1b2e";
   x.fillText(ds,430,1020);
   x.lineWidth=3;x.strokeStyle="#1d1b2e";[430,W-430].forEach(cx=>{x.beginPath();x.moveTo(cx-220,1050);x.lineTo(cx+220,1050);x.stroke()});
-  x.font=`600 30px ${D}`;x.fillStyle="#777";x.fillText("data",430,1085);x.fillText("podpis rodzica lub nauczyciela",W-430,1085);
+  x.font=`600 30px ${D}`;x.fillStyle="#777";x.fillText(L.dDate,430,1085);x.fillText(L.dSign,W-430,1085);
   return cv;
 }
 async function vDiploma(){
   const p=me();if(p.zoo.length<ANIMALS.length)return vZoo();
   try{await document.fonts.load('800 60px "Baloo 2"');await document.fonts.load('600 40px "Baloo 2"')}catch(e){}
-  const url=diplomaCanvas(p).toDataURL("image/png"),file="dyplom-"+p.name.replace(/[^\p{L}\p{N}]+/gu,"-").toLowerCase()+".png";
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Mój dyplom</h1></div>
-  <div class="sheet diploma"><img src="${url}" alt="Dyplom Mistrza Tabliczki dla ${esc(p.name)}"></div>
-  <button class="big" id="dshare">${NATIVE?"📤 Zapisz albo wyślij":"🖨️ Drukuj"}</button>
-  ${NATIVE?"":`<a class="big alt" id="dsave" href="${url}" download="${file}" style="display:block;text-align:center;text-decoration:none">💾 Zapisz obrazek</a>`}
-  <p class="note" id="dnote">Poproś rodzica albo nauczyciela, żeby wydrukował dyplom i się podpisał.</p>`;
+  const url=diplomaCanvas(p).toDataURL("image/png"),file=L.dFile+"-"+p.name.replace(/[^\p{L}\p{N}]+/gu,"-").toLowerCase()+".png";
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.myDiploma.replace("🏅 ","")}</h1></div>
+  <div class="sheet diploma"><img src="${url}" alt="${esc(L.dAlt(p.name))}"></div>
+  <button class="big" id="dshare">${NATIVE?L.dShare:L.dPrint}</button>
+  ${NATIVE?"":`<a class="big alt" id="dsave" href="${url}" download="${file}" style="display:block;text-align:center;text-decoration:none">${L.dSave}</a>`}
+  <p class="note" id="dnote">${L.dNote}</p>`;
   app.querySelector(".back").onclick=vZoo;
   confetti();
   app.querySelector("#dshare").onclick=async()=>{
     if(!NATIVE){window.print();return}
     try{const blob=await (await fetch(url)).blob(),f=new File([blob],file,{type:"image/png"});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Dyplom Mistrza Tabliczki"});return}}catch(e){if(e&&e.name==="AbortError")return}
-    app.querySelector("#dnote").textContent="Przytrzymaj palec na dyplomie, żeby go zapisać w zdjęciach, a potem wydrukuj.";
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:L.dShareTitle});return}}catch(e){if(e&&e.name==="AbortError")return}
+    app.querySelector("#dnote").textContent=L.dHold;
   };
 }
 function vMap(){
@@ -580,21 +1132,24 @@ function vMap(){
   for(let c=1;c<=10;c++)cells+=`<div class="h">${c}</div>`;
   for(let r=1;r<=10;r++){cells+=`<div class="h">${r}</div>`;for(let c=1;c<=10;c++)cells+=`<div class="lv${level(p,r,c)}">${r*c}</div>`}
   let gold=0;for(let r=1;r<=10;r++)for(let c=1;c<=10;c++)if(level(p,r,c)===5)gold++;
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Mapa mistrzostwa</h1></div>
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.mapTitle}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
-   <p style="margin:0">Złote pole to działanie, które znasz na pamięć. Masz już <b>${gold} ze 100</b>. Czerwone pola pojawiają się w grze częściej, żeby je poćwiczyć.</p>
+   <p style="margin:0">${L.mapIntro(gold)}</p>
    <div class="mapwrap"><div class="map">${cells}</div></div>
-   <div class="legend"><span><i class="lv0"></i>jeszcze nie było</span><span><i class="lv1"></i>do poćwiczenia</span><span><i class="lv2"></i>prawie</span><span><i class="lv3"></i>dobrze</span><span><i class="lv4"></i>bardzo dobrze</span><span><i class="lv5"></i>mistrz</span></div>
+   <div class="legend">${L.legend.map((t,i)=>`<span><i class="lv${i}"></i>${t}</span>`).join("")}</div>
   </div>`;
   app.querySelector(".back").onclick=vHome;
 }
+/* nazwa trybu w historii gier: nowe wpisy mają klucz trybu (k), starsze zapisane po polsku (m) */
+const PL_MODES={"Mnożenie":"mul","Dzielenie":"div","Mieszane":"mix","Na czas":"time","Plansza 10×10":"board"};
+function roundName(r){const k=r.k||PL_MODES[r.m];return k==="board"?L.bTitle:k&&L[k]?L[k]:(r.m||"")}
 function vRecords(){
   const p=me();
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Moje rekordy</h1></div>
-  <div class="stats"><div class="stat"><b>${p.bestTimed}</b>rekord na czas</div><div class="stat"><b>${p.bestStreak}</b>najdłuższa seria</div></div>
-  <div class="sheet"><h3 style="font-size:1.25rem;margin-bottom:6px">Ostatnie gry</h3>
-   ${p.rounds.length?`<ul class="hist">${p.rounds.slice(0,10).map(r=>`<li><span>${r.d} · ${r.m}</span><b>${r.s}${r.t?"/"+r.t:" pkt"}</b></li>`).join("")}</ul>`:'<p style="margin:0;color:var(--muted)">Zagraj pierwszą rundę, a tu pojawią się Twoje wyniki.</p>'}
-   <p style="margin:12px 0 0;font-weight:800;color:var(--pink)">Pobij swój rekord: zdobądź ${p.bestTimed+1} punktów w grze na czas!</p></div>`;
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.recTitle}</h1></div>
+  <div class="stats"><div class="stat"><b>${p.bestTimed}</b>${L.recTimed}</div><div class="stat"><b>${p.bestStreak}</b>${L.recStreak}</div></div>
+  <div class="sheet"><h3 style="font-size:1.25rem;margin-bottom:6px">${L.lastGames}</h3>
+   ${p.rounds.length?`<ul class="hist">${p.rounds.slice(0,10).map(r=>`<li><span>${r.d} · ${esc(roundName(r))}</span><b>${r.s}${r.t?"/"+r.t:L.pts}</b></li>`).join("")}</ul>`:`<p style="margin:0;color:var(--muted)">${L.noGames}</p>`}
+   <p style="margin:12px 0 0;font-weight:800;color:var(--pink)">${L.beat(p.bestTimed+1)}</p></div>`;
   app.querySelector(".back").onclick=vHome;
 }
 
@@ -617,20 +1172,20 @@ function drawBoard(){
   for(let r=1;r<=10;r++){g+=`<div class="h${sel&&sel[0]===r?" on":""}">${r}</div>`;
     for(let c=1;c<=10;c++){const x=cells[r+"x"+c],isSel=sel&&sel[0]===r&&sel[1]===c;
       const cls=isSel?"sel":x?(x.ok?"ok":"bad"):"";
-      const lab=x?(x.ok?`${r} razy ${c} równa się ${x.v}`:`${r} razy ${c}: błąd, wpisane ${x.v}`):`${r} razy ${c}, puste pole`;
+      const lab=x?(x.ok?L.bLblOk(r,c,x.v):L.bLblBad(r,c,x.v)):L.bLblEmpty(r,c);
       g+=`<button class="c ${cls}" data-r="${r}" data-c="${c}" aria-label="${lab}">${isSel?(B.input||"?"):x?x.v:""}</button>`}}
   const q=sel?`<span>${sel[0]} × ${sel[1]} = <span class="ans">${B.input||"?"}</span></span>`
-    :B.erase?`<small>Dotknij przekreślone pole, które chcesz zmazać.</small>`
-    :`<small>${good===100?"Cała tabliczka wypełniona!":"Dotknij puste pole i wpisz wynik."}</small>`;
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Plansza 10×10</h1></div>
+    :B.erase?`<small>${L.bEraseHint}</small>`
+    :`<small>${good===100?L.bFull:L.bTap}</small>`;
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.bTitle}</h1></div>
   <div class="bd-info"><span class="pill">✓ ${good}/100</span><span class="pill">✗ ${bad}</span>
-   <button class="eraser${has?" on":""}" id="er" aria-pressed="${B.erase}">🧽 Gumka ${has?"gotowa!":`${Math.min(bd.streak,2)}/2`}</button></div>
+   <button class="eraser${has?" on":""}" id="er" aria-pressed="${B.erase}">🧽 ${L.bEraser} ${has?L.bReady:`${Math.min(bd.streak,2)}/2`}</button></div>
   <div class="sheet board${B.erase?" erase":""}" id="bd">${g}</div>
   <div class="sheet bd-q" id="bq">${q}</div>
-  ${good===100?`<button class="big" id="new">Nowa plansza</button>`:
+  ${good===100?`<button class="big" id="new">${L.bNew}</button>`:
   `<div class="keys bkeys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join("")}
-   <button class="key del" data-k="del" aria-label="Usuń">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">OK</button></div>`}
-  <p class="note">Dobry wynik zostaje. Zły zostaje przekreślony. Za 2 dobre odpowiedzi z rzędu dostajesz gumkę i możesz zmazać jeden błąd.${good||bad?' <button id="clr" style="background:none;color:inherit;text-decoration:underline;font-weight:800;padding:0">Zacznij od nowa</button>':""}</p>`;
+   <button class="key del" data-k="del" aria-label="${L.del}">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">OK</button></div>`}
+  <p class="note">${L.bNote}${good||bad?` <button id="clr" style="background:none;color:inherit;text-decoration:underline;font-weight:800;padding:0">${L.bRestart}</button>`:""}</p>`;
   app.querySelector(".back").onclick=()=>{B=null;vHome()};
   app.querySelectorAll(".board .c").forEach(b=>b.onclick=()=>tapCell(+b.dataset.r,+b.dataset.c,b));
   app.querySelectorAll(".bkeys .key").forEach(b=>b.onclick=()=>bPress(b.dataset.k));
@@ -639,7 +1194,7 @@ function drawBoard(){
     if(!bad)return;
     B.erase=!B.erase;B.sel=null;B.input="";drawBoard()};
   const nw=app.querySelector("#new");if(nw)nw.onclick=()=>{p.board={cells:{},streak:0,miss:0};save();vBoard()};
-  const cl=app.querySelector("#clr");if(cl)cl.onclick=()=>{cl.outerHTML='<span>Na pewno? <button id="clr2" style="background:none;color:inherit;text-decoration:underline;font-weight:800;padding:0">Tak, wyczyść planszę</button></span>';
+  const cl=app.querySelector("#clr");if(cl)cl.onclick=()=>{cl.outerHTML=`<span>${L.bSure} <button id="clr2" style="background:none;color:inherit;text-decoration:underline;font-weight:800;padding:0">${L.bClear}</button></span>`;
     app.querySelector("#clr2").onclick=()=>{p.board={cells:{},streak:0,miss:0};save();vBoard()}};
 }
 function tapCell(r,c,el){
@@ -649,7 +1204,7 @@ function tapCell(r,c,el){
   if(x&&!x.ok){
     if(B.erase){delete bd.cells[r+"x"+c];bd.streak=0;B.erase=false;B.sel=[r,c];B.input="";save();drawBoard();return}
     el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400);
-    const q=app.querySelector("#bq");if(q)q.innerHTML=bd.streak>=2?"<small>Weź gumkę 🧽, żeby zmazać to pole.</small>":`<small>Odpowiedz dobrze 2 razy z rzędu, a dostaniesz gumkę do zmazania błędu.</small>`;
+    const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>${bd.streak>=2?L.bUseEraser:L.bNeed2}</small>`;
     return;
   }
   B.erase=false;B.sel=[r,c];B.input="";drawBoard();
@@ -672,23 +1227,23 @@ function bCheck(){
   B.sel=null;B.input="";save();
   const full=Object.values(bd.cells).filter(x=>x.ok).length===100;
   if(full)return bDone();
-  if(!good){drawBoard();const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>Ups, ${r} × ${c} to nie ${bd.cells[r+"x"+c].v}. Pole zostaje przekreślone.</small>`;return}
+  if(!good){drawBoard();const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>${L.bOops(r,c,bd.cells[r+"x"+c].v)}</small>`;return}
   const justGot=bd.streak===2;
   drawBoard();
-  if(justGot&&Object.values(bd.cells).some(x=>!x.ok)){const q=app.querySelector("#bq");if(q)q.innerHTML="<small>🧽 Masz gumkę! Możesz zmazać jedno przekreślone pole.</small>"}
+  if(justGot&&Object.values(bd.cells).some(x=>!x.ok)){const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>${L.bGot}</small>`}
 }
 function bDone(){
   const p=me(),bd=p.board;let newAnimal=null;
   const free=ANIMALS.map((_,i)=>i).filter(i=>!p.zoo.includes(i));if(free.length){newAnimal=free[Math.floor(Math.random()*free.length)];p.zoo.push(newAnimal)}
-  const d=new Date();p.rounds.unshift({m:"Plansza 10×10",s:100,t:100,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);
+  const d=new Date();p.rounds.unshift({k:"board",s:100,t:100,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);
   save();
   app.innerHTML=`<div class="sheet result">
-   <h2 style="font-size:1.6rem">Cała tabliczka wypełniona!</h2>
+   <h2 style="font-size:1.6rem">${L.bFull}</h2>
    <div class="score">100/100</div>
-   <p style="margin:0;color:var(--muted)">Pomyłek po drodze: ${bd.miss}</p>
+   <p style="margin:0;color:var(--muted)">${L.bMisses(bd.miss)}</p>
    ${newAnimal!==null?`<div class="rosette" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${NAMES[newAnimal]}!</p>`:""}
   </div>
-  <button class="big" id="see">Zobacz planszę</button><button class="big alt" id="home">Menu</button>`;
+  <button class="big" id="see">${L.bSee}</button><button class="big alt" id="home">${L.menu}</button>`;
   app.querySelector("#see").onclick=vBoard;app.querySelector("#home").onclick=vHome;
   confetti();
 }
@@ -705,21 +1260,21 @@ function confetti(){
 
 function vUnlock(){
   if(NATIVE)return parentGate(vStoreUnlock);
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Pełna wersja</h1></div>
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.fullVersion}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
-   <p style="margin:0;font-size:1.1rem">${promoOn()?"Do 26 listopada cała aplikacja jest za darmo z okazji Dnia Tabliczki Mnożenia. Kup kod, żeby zostawić ją na zawsze.":daysLeft()>0?"Odblokuj dzielenie, tryb mieszany i grę na czas.":"Wersja próbna (7 dni) się skończyła. Odblokuj aplikację na zawsze: mnożenie, dzielenie, tryb mieszany i grę na czas."} <b>Jedna opłata ${PRICE}, na zawsze.</b> Bez reklam i bez abonamentu.</p>
-   <a class="big" style="text-align:center;text-decoration:none;box-sizing:border-box" href="${SHOP_URL}" target="_blank" rel="noopener">Kup kod za ${PRICE}</a>
-   <div><div class="label">Masz już kod?</div><input type="text" id="code" maxlength="16" placeholder="np. ABCD-EFGH-JKLM" autocomplete="off" autocapitalize="characters"></div>
+   <p style="margin:0;font-size:1.1rem">${promoOn()?"Do 26 listopada cała aplikacja jest za darmo z okazji Dnia Tabliczki Mnożenia. Kup kod, żeby zostawić ją na zawsze.":daysLeft()>0?L.unlockMore:L.trialOverUnlock} <b>${L.oneFee(PRICE)}</b> ${L.noAds}</p>
+   <a class="big" style="text-align:center;text-decoration:none;box-sizing:border-box" href="${SHOP_URL}" target="_blank" rel="noopener">${L.buyCode(PRICE)}</a>
+   <div><div class="label">${L.haveCode}</div><input type="text" id="code" maxlength="16" placeholder="${L.codePh}" autocomplete="off" autocapitalize="characters"></div>
    <p id="msg" style="margin:0;min-height:1.4em;font-weight:800"></p>
-   <button class="big" id="use" style="background:var(--blue);color:#fff">Odblokuj</button>
-   <p style="margin:0;color:var(--muted);font-size:.9rem">Kod wpisujesz raz na każdym telefonie. Nie potrzebujesz konta ani internetu.</p>
+   <button class="big" id="use" style="background:var(--blue);color:#fff">${L.unlockBtn}</button>
+   <p style="margin:0;color:var(--muted);font-size:.9rem">${L.codeNote}</p>
   </div>`;
   app.querySelector(".back").onclick=()=>me()?vHome():vProfiles();
   track("ekran-kup","Otwarty ekran \"Pełna wersja\"",true);
   app.querySelector("a.big").onclick=()=>track("klik-kup","Kliknięcie \"Kup kod\" (przejście do płatności)",true);
   app.querySelector("#use").onclick=()=>{const c=app.querySelector("#code").value,m=app.querySelector("#msg");
-    if(validCode(c)){db.unlocked=c.toUpperCase();save();track("kod-wpisany","Odblokowanie kodem",true);m.style.color="var(--mint)";m.textContent="Gotowe! Wszystko odblokowane.";confetti();setTimeout(()=>me()?vHome():vProfiles(),1400)}
-    else{m.style.color="var(--red)";m.textContent="Ten kod nie pasuje. Sprawdź litery i cyfry i spróbuj jeszcze raz."}};
+    if(validCode(c)){db.unlocked=c.toUpperCase();save();track("kod-wpisany","Odblokowanie kodem",true);m.style.color="var(--mint)";m.textContent=L.unlocked;confetti();setTimeout(()=>me()?vHome():vProfiles(),1400)}
+    else{m.style.color="var(--red)";m.textContent=L.codeBad}};
 }
 /* ===== ZAKUP W SKLEPIE (tylko aplikacja z App Store / Google Play) =====
    Jeden produkt "pelna_wersja" typu Non-Consumable (jednorazowy, na zawsze).
@@ -748,55 +1303,55 @@ if(NATIVE)document.addEventListener("deviceready",initStore,false);
 /* Bramka dla rodzica: zakupy i przywracanie tylko po rozwiązaniu działania spoza tabliczki. */
 function parentGate(onPass){
   const a=[13,14,16,17,18,19,23,24,26,27,28,29][Math.floor(Math.random()*12)],b=12+Math.floor(Math.random()*8),back=()=>me()?vHome():vProfiles();
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Dla rodzica</h1></div>
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.forParent}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
-   <p style="margin:0;font-size:1.1rem">Pełną wersję kupuje dorosły. Poproś rodzica, żeby wpisał wynik działania:</p>
+   <p style="margin:0;font-size:1.1rem">${L.gateText}</p>
    <div class="score" style="font-size:2rem;text-align:center">${a} × ${b} = ?</div>
-   <input type="text" id="pg" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Wynik">
+   <input type="text" id="pg" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="${L.result}">
    <p id="pgm" style="margin:0;min-height:1.4em;font-weight:800;color:var(--red)"></p>
-   <button class="big" id="pgok" style="background:var(--blue);color:#fff">Dalej</button>
+   <button class="big" id="pgok" style="background:var(--blue);color:#fff">${L.next}</button>
   </div>`;
   app.querySelector(".back").onclick=back;
   app.querySelector("#pgok").onclick=()=>{
     if(parseInt(app.querySelector("#pg").value,10)===a*b)onPass();
-    else{app.querySelector("#pgm").textContent="To nie jest poprawny wynik.";setTimeout(back,1300)}};
+    else{app.querySelector("#pgm").textContent=L.gateWrong;setTimeout(back,1300)}};
 }
 function vStoreUnlock(){
   const back=()=>{afterUnlock=null;me()?vHome():vProfiles()};
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Pełna wersja</h1></div>
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.fullVersion}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
-   <p style="margin:0;font-size:1.1rem">Mnożenie jest za darmo. Pełna wersja odblokowuje dzielenie, tryb mieszany i grę na czas. <b>Jedna opłata, na zawsze.</b> Bez reklam i bez abonamentu.</p>
-   <button class="big" id="buy">Kup pełną wersję${storePrice?" za "+esc(storePrice):""}</button>
-   <button class="big alt" id="restore">Przywróć zakup</button>
+   <p style="margin:0;font-size:1.1rem">${L.storeText} <b>${L.oneFeeStore}</b> ${L.noAds}</p>
+   <button class="big" id="buy">${storePrice?L.buyFullFor(esc(storePrice)):L.buyFull}</button>
+   <button class="big alt" id="restore">${L.restore}</button>
    <p id="msg" style="margin:0;min-height:1.4em;font-weight:800"></p>
-   <p style="margin:0;color:var(--muted);font-size:.9rem">Pełna wersja kupiona wcześniej na tym samym koncie Apple lub Google? Stuknij „Przywróć zakup”.</p>
+   <p style="margin:0;color:var(--muted);font-size:.9rem">${L.restoreNote}</p>
   </div>`;
   const m=app.querySelector("#msg"),say=(t,c)=>{m.style.color=c||"var(--ink)";m.textContent=t};
-  const done=()=>{say("Gotowe! Wszystko odblokowane.","var(--mint)");confetti();setTimeout(back,1500)};
+  const done=()=>{say(L.unlocked,"var(--mint)");confetti();setTimeout(back,1500)};
   app.querySelector(".back").onclick=back;
   if(isFull())return done();
-  const S=storeApi(),offline=()=>say("Sklep jest teraz niedostępny. Sprawdź internet i spróbuj za chwilę.","var(--red)");
+  const S=storeApi(),offline=()=>say(L.offline,"var(--red)");
   app.querySelector("#buy").onclick=()=>{
     const p=S&&storeReady&&S.get(PRODUCT_ID),offer=p&&p.getOffer();if(!offer)return offline();
-    say("Łączę ze sklepem…");afterUnlock=done;
+    say(L.connecting);afterUnlock=done;
     S.order(offer).then(err=>{if(!err)return;afterUnlock=null;
-      say(err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?"Zakup anulowany.":"Nie udało się kupić. Spróbuj jeszcze raz.",err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?"":"var(--red)")})};
+      say(err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?L.cancelled:L.buyFail,err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?"":"var(--red)")})};
   app.querySelector("#restore").onclick=()=>{
     if(!S||!storeReady)return offline();
-    say("Sprawdzam zakupy…");afterUnlock=done;
-    S.restorePurchases().then(()=>setTimeout(()=>{checkOwned();if(!isFull()){afterUnlock=null;say("Nie znaleziono zakupu na tym koncie.","var(--red)")}},1500))};
+    say(L.checking);afterUnlock=done;
+    S.restorePurchases().then(()=>setTimeout(()=>{checkOwned();if(!isFull()){afterUnlock=null;say(L.notFound,"var(--red)")}},1500))};
 }
 /* Powrót ze Stripe: ?zaplacono={CHECKOUT_SESSION_ID} */
 function codeFrom(seed){let h=h32(seed),b="";for(let i=0;i<8;i++){b+=ABC[h%32];h=Math.floor(h/32)||h32(seed+i)}const c=b+sig(b);return c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8)}
 function vPaid(code){
   app.innerHTML=`<div class="sheet result">
-   <div class="record">Dziękujemy!</div>
-   <h2 style="font-size:1.6rem">Pełna wersja odblokowana</h2>
-   <p style="margin:0">Twój kod do pełnej wersji. Zapisz go albo zrób zdjęcie ekranu. Przyda się na drugim telefonie albo po wyczyszczeniu przeglądarki.</p>
+   <div class="record">${L.thanks}</div>
+   <h2 style="font-size:1.6rem">${L.paidTitle}</h2>
+   <p style="margin:0">${L.paidText}</p>
    <div class="score" style="font-size:1.9rem;letter-spacing:.06em;user-select:all">${code}</div>
-   <button class="big" id="cp">Kopiuj kod</button><p id="cpm" style="margin:0;min-height:1.2em"></p>
-  </div><button class="big alt" id="go">Graj!</button>`;
-  app.querySelector("#cp").onclick=()=>{const m=app.querySelector("#cpm");navigator.clipboard?navigator.clipboard.writeText(code).then(()=>m.textContent="Skopiowano.",()=>m.textContent="Zaznacz kod i skopiuj go ręcznie."):m.textContent="Zaznacz kod i skopiuj go ręcznie."};
+   <button class="big" id="cp">${L.copy}</button><p id="cpm" style="margin:0;min-height:1.2em"></p>
+  </div><button class="big alt" id="go">${L.play}</button>`;
+  app.querySelector("#cp").onclick=()=>{const m=app.querySelector("#cpm");navigator.clipboard?navigator.clipboard.writeText(code).then(()=>m.textContent=L.copied,()=>m.textContent=L.copyManual):m.textContent=L.copyManual};
   app.querySelector("#go").onclick=()=>me()?vHome():vProfiles();
   confetti();
 }
@@ -813,13 +1368,12 @@ function isStandalone(){return (window.matchMedia&&matchMedia("(display-mode: st
 function install(){
   if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null});return}
   const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  const steps=ios?[["1","Otwórz tę stronę w <b>Safari</b>."],["2","Stuknij <b>☰</b> (trzy kreski) obok adresu strony na dole ekranu, a potem <b>Udostępnij</b>. W starszych iPhone'ach przycisk Udostępnij (kwadrat ze strzałką) jest od razu na dole."],["3","Przesuń panel w górę i wybierz <b>Do ekranu początkowego</b>. Nie widzisz jej? Stuknij na dole <b>Edycja czynności</b> i dodaj ją zielonym plusem."],["4","Stuknij <b>Dodaj</b>. Ikona Tabliczki pojawi się na ekranie."]]
-   :[["1","Otwórz tę stronę w <b>Chrome</b>."],["2","Stuknij <b>⋮</b> (trzy kropki) w prawym górnym rogu."],["3","Wybierz <b>Zainstaluj aplikację</b> albo <b>Dodaj do ekranu głównego</b>."],["4","Potwierdź. Ikona Tabliczki pojawi się na ekranie."]];
-  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Ikona na ekranie</h1></div>
+  const steps=(ios?L.ios:L.android).map((t,i)=>[String(i+1),t]);
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.installTitle}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:14px">
-   <p style="margin:0;font-size:1.1rem">Dodaj Tabliczkę do ekranu głównego, a będzie się otwierać jak zwykła aplikacja, także bez internetu.</p>
+   <p style="margin:0;font-size:1.1rem">${L.installIntro}</p>
    ${steps.map(s=>`<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#1d1b2e;display:grid;place-items:center;font-family:var(--display);font-weight:800">${s[0]}</span><p style="margin:4px 0 0;font-size:1.05rem">${s[1]}</p></div>`).join("")}
-   <p style="margin:0;color:var(--muted);font-size:.95rem">To nie jest konieczne. Tabliczka działa też zwyczajnie w przeglądarce, wystarczy zapisać stronę w zakładkach.</p><button class="big" id="ok">Rozumiem</button></div>`;
+   <p style="margin:0;color:var(--muted);font-size:.95rem">${L.installNote}</p><button class="big" id="ok">${L.gotIt}</button></div>`;
   const back=()=>me()?vHome():vProfiles();app.querySelector(".back").onclick=back;app.querySelector("#ok").onclick=back;
 }
 if(!NATIVE&&"serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
