@@ -1,6 +1,6 @@
 {
   "appId": "pl.mrewers.tabliczka",
-  "appName": "Wycinankowa Tabliczka",
+  "appName": "Mattaboo",
   "webDir": "www",
   "backgroundColor": "#0f7b4a",
   "ios": { "contentInset": "never" },

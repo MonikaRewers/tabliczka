@@ -1,6 +1,6 @@
 {
-  "name": "Wycinankowa Tabliczka",
-  "short_name": "Tabliczka",
+  "name": "Mattaboo – tabliczka mnożenia",
+  "short_name": "Mattaboo",
   "description": "Nauka tabliczki mnożenia i dzielenia dla dzieci 6–12 lat.",
   "lang": "pl",
   "start_url": "./index.html",

@@ -8,10 +8,10 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tabliczka">
+<meta name="apple-mobile-web-app-title" content="Mattaboo">
 <meta name="author" content="2026@mrevers">
 <meta name="description" content="Nauka tabliczki mnożenia i dzielenia dla dzieci 6–12 lat.">
-<title>Wycinankowa Tabliczka</title>
+<title>Mattaboo – tabliczka mnożenia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chakra+Petch:wght@600;700&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -214,7 +214,7 @@ const LANG_FLAGS={pl:"🇵🇱",en:"🇬🇧",de:"🇩🇪",fr:"🇫🇷",nl:"�
 const VOICES={pl:"pl-PL",en:"en-GB",de:"de-DE",fr:"fr-FR",nl:"nl-NL",it:"it-IT",es:"es-ES"};
 const I18N={};
 I18N.pl={
- appName:"Wycinankowa Tabliczka",lang:"Język",
+ appName:"Mattaboo",appTitle:"Mattaboo – tabliczka mnożenia",lang:"Język",
  whoPlays:"Kto dziś gra?",newPlayer:"+ Nowy gracz",savedNote:"Wyniki zapisują się na tym telefonie. Bez konta i bez reklam.",
  back:"Wróć",newPlayerTitle:"Nowy gracz",name:"Imię",namePh:"np. Kuba",look:"Wygląd",
  styleKid:"Zoo",styleMaster:"Kosmos",start:"Zaczynamy!",
@@ -246,7 +246,7 @@ I18N.pl={
  get15:"Zdobądź 15 punktów albo pobij rekord",get8:"Zdobądź 8 na 10",getAll:"🏅 Masz wszystkie! Odbierz dyplom",
  again:"Jeszcze raz",menu:"Menu",starsAria:s=>`${s} z 3 gwiazdek`,
  myDiploma:"🏅 Mój dyplom",missing:"Brakuje jeszcze:",
- dTitle:"DYPLOM",dMaster:"Mistrz Tabliczki",dReceives:"otrzymuje",dFor:a=>`${a} w Wycinankowej Tabliczce`,dDate:"data",dSign:"podpis rodzica lub nauczyciela",
+ dTitle:"DYPLOM",dMaster:"Mistrz Tabliczki",dReceives:"otrzymuje",dFor:a=>`${a} w Mattaboo`,dDate:"data",dSign:"podpis rodzica lub nauczyciela",
  dFile:"dyplom",dAlt:n=>`Dyplom Mistrza Tabliczki dla ${n}`,dPrint:"🖨️ Drukuj",dShare:"📤 Zapisz albo wyślij",dSave:"💾 Zapisz obrazek",
  dNote:"Poproś rodzica albo nauczyciela, żeby wydrukował dyplom i się podpisał.",dShareTitle:"Dyplom Mistrza Tabliczki",
  dHold:"Przytrzymaj palec na dyplomie, żeby go zapisać w zdjęciach, a potem wydrukuj.",
@@ -292,7 +292,7 @@ I18N.pl={
  bGot:"🧽 Masz gumkę! Możesz zmazać jedno przekreślone pole.",bMisses:n=>`Pomyłek po drodze: ${n}`,bSee:"Zobacz planszę"
 };
 I18N.en={
- appName:"Paper-Cut Times Tables",lang:"Language",
+ appName:"Mattaboo",appTitle:"Mattaboo – Times Tables",lang:"Language",
  whoPlays:"Who's playing today?",newPlayer:"+ New player",savedNote:"Scores are saved on this phone. No account and no ads.",
  back:"Back",newPlayerTitle:"New player",name:"Name",namePh:"e.g. Jack",look:"Style",
  styleKid:"Zoo",styleMaster:"Space",start:"Let's go!",
@@ -324,7 +324,7 @@ I18N.en={
  get15:"Score 15 points or beat your best",get8:"Get 8 out of 10",getAll:"🏅 You've got them all! Get your certificate",
  again:"Play again",menu:"Menu",starsAria:s=>`${s} of 3 stars`,
  myDiploma:"🏅 My certificate",missing:"Still to go:",
- dTitle:"CERTIFICATE",dMaster:"Times Tables Champion",dReceives:"is awarded to",dFor:a=>`${a} in Paper-Cut Times Tables`,dDate:"date",dSign:"parent or teacher signature",
+ dTitle:"CERTIFICATE",dMaster:"Times Tables Champion",dReceives:"is awarded to",dFor:a=>`${a} in Mattaboo`,dDate:"date",dSign:"parent or teacher signature",
  dFile:"certificate",dAlt:n=>`Times Tables Champion certificate for ${n}`,dPrint:"🖨️ Print",dShare:"📤 Save or send",dSave:"💾 Save picture",
  dNote:"Ask a parent or teacher to print the certificate and sign it.",dShareTitle:"Times Tables Champion certificate",
  dHold:"Press and hold the certificate to save it to your photos, then print it.",
@@ -369,7 +369,7 @@ I18N.en={
  bGot:"🧽 You've got a rubber! You can rub out one crossed-out square.",bMisses:n=>`Mistakes along the way: ${n}`,bSee:"See the board"
 };
 I18N.de={
- appName:"Scherenschnitt-Einmaleins",lang:"Sprache",
+ appName:"Mattaboo",appTitle:"Mattaboo – Einmaleins",lang:"Sprache",
  whoPlays:"Wer spielt heute?",newPlayer:"+ Neuer Spieler",savedNote:"Die Ergebnisse bleiben auf diesem Handy. Ohne Konto und ohne Werbung.",
  back:"Zurück",newPlayerTitle:"Neuer Spieler",name:"Name",namePh:"z. B. Paul",look:"Aussehen",
  styleKid:"Zoo",styleMaster:"Weltraum",start:"Los geht's!",
@@ -401,7 +401,7 @@ I18N.de={
  get15:"Schaffe 15 Punkte oder einen neuen Rekord",get8:"Schaffe 8 von 10",getAll:"🏅 Du hast alle! Hol dir deine Urkunde",
  again:"Nochmal",menu:"Menü",starsAria:s=>`${s} von 3 Sternen`,
  myDiploma:"🏅 Meine Urkunde",missing:"Es fehlen noch:",
- dTitle:"URKUNDE",dMaster:"Einmaleins-Meister",dReceives:"verliehen an",dFor:a=>`${a} im Scherenschnitt-Einmaleins`,dDate:"Datum",dSign:"Unterschrift Eltern oder Lehrkraft",
+ dTitle:"URKUNDE",dMaster:"Einmaleins-Meister",dReceives:"verliehen an",dFor:a=>`${a} in Mattaboo`,dDate:"Datum",dSign:"Unterschrift Eltern oder Lehrkraft",
  dFile:"urkunde",dAlt:n=>`Einmaleins-Meister-Urkunde für ${n}`,dPrint:"🖨️ Drucken",dShare:"📤 Speichern oder senden",dSave:"💾 Bild speichern",
  dNote:"Bitte Eltern oder Lehrkraft, die Urkunde auszudrucken und zu unterschreiben.",dShareTitle:"Einmaleins-Meister-Urkunde",
  dHold:"Halte den Finger auf die Urkunde, um sie in den Fotos zu speichern, und drucke sie dann aus.",
@@ -446,7 +446,7 @@ I18N.de={
  bGot:"🧽 Du hast einen Radiergummi! Du kannst ein durchgestrichenes Feld wegradieren.",bMisses:n=>`Fehler unterwegs: ${n}`,bSee:"Tafel ansehen"
 };
 I18N.fr={
- appName:"Tables en papier découpé",lang:"Langue",
+ appName:"Mattaboo",appTitle:"Mattaboo – Apprends tes tables",lang:"Langue",
  whoPlays:"Qui joue aujourd'hui ?",newPlayer:"+ Nouveau joueur",savedNote:"Les résultats restent sur ce téléphone. Sans compte et sans publicité.",
  back:"Retour",newPlayerTitle:"Nouveau joueur",name:"Prénom",namePh:"ex. Léo",look:"Style",
  styleKid:"Zoo",styleMaster:"Espace",start:"C'est parti !",
@@ -478,7 +478,7 @@ I18N.fr={
  get15:"Marque 15 points ou bats ton record",get8:"Obtiens 8 sur 10",getAll:"🏅 Tu les as tous ! Reçois ton diplôme",
  again:"Rejouer",menu:"Menu",starsAria:s=>`${s} étoile${s>1?"s":""} sur 3`,
  myDiploma:"🏅 Mon diplôme",missing:"Il en manque encore :",
- dTitle:"DIPLÔME",dMaster:"Champion des tables",dReceives:"est décerné à",dFor:a=>`${a} dans Tables en papier découpé`,dDate:"date",dSign:"signature du parent ou de l'enseignant",
+ dTitle:"DIPLÔME",dMaster:"Champion des tables",dReceives:"est décerné à",dFor:a=>`${a} dans Mattaboo`,dDate:"date",dSign:"signature du parent ou de l'enseignant",
  dFile:"diplome",dAlt:n=>`Diplôme de champion des tables pour ${n}`,dPrint:"🖨️ Imprimer",dShare:"📤 Enregistrer ou envoyer",dSave:"💾 Enregistrer l'image",
  dNote:"Demande à un parent ou à ton enseignant d'imprimer le diplôme et de le signer.",dShareTitle:"Diplôme de champion des tables",
  dHold:"Appuie longuement sur le diplôme pour l'enregistrer dans tes photos, puis imprime-le.",
@@ -523,7 +523,7 @@ I18N.fr={
  bGot:"🧽 Tu as une gomme ! Tu peux effacer une case barrée.",bMisses:n=>`Erreurs en chemin : ${n}`,bSee:"Voir la grille"
 };
 I18N.nl={
- appName:"Knipkunst Tafels",lang:"Taal",
+ appName:"Mattaboo",appTitle:"Mattaboo – Tafels oefenen",lang:"Taal",
  whoPlays:"Wie speelt er vandaag?",newPlayer:"+ Nieuwe speler",savedNote:"De scores blijven op deze telefoon. Zonder account en zonder reclame.",
  back:"Terug",newPlayerTitle:"Nieuwe speler",name:"Naam",namePh:"bijv. Daan",look:"Uiterlijk",
  styleKid:"Dierentuin",styleMaster:"Ruimte",start:"We gaan!",
@@ -555,7 +555,7 @@ I18N.nl={
  get15:"Haal 15 punten of verbeter je record",get8:"Haal 8 van de 10",getAll:"🏅 Je hebt ze allemaal! Haal je diploma",
  again:"Nog een keer",menu:"Menu",starsAria:s=>`${s} van 3 sterren`,
  myDiploma:"🏅 Mijn diploma",missing:"Nog te gaan:",
- dTitle:"DIPLOMA",dMaster:"Tafelkampioen",dReceives:"uitgereikt aan",dFor:a=>`${a} in Knipkunst Tafels`,dDate:"datum",dSign:"handtekening ouder of leerkracht",
+ dTitle:"DIPLOMA",dMaster:"Tafelkampioen",dReceives:"uitgereikt aan",dFor:a=>`${a} in Mattaboo`,dDate:"datum",dSign:"handtekening ouder of leerkracht",
  dFile:"diploma",dAlt:n=>`Tafelkampioen-diploma voor ${n}`,dPrint:"🖨️ Afdrukken",dShare:"📤 Bewaren of versturen",dSave:"💾 Afbeelding bewaren",
  dNote:"Vraag een ouder of de juf of meester om het diploma af te drukken en te ondertekenen.",dShareTitle:"Tafelkampioen-diploma",
  dHold:"Houd je vinger op het diploma om het in je foto's te bewaren en druk het dan af.",
@@ -600,7 +600,7 @@ I18N.nl={
  bGot:"🧽 Je hebt een gum! Je mag één doorgestreept vakje uitgummen.",bMisses:n=>`Fouten onderweg: ${n}`,bSee:"Bekijk het bord"
 };
 I18N.it={
- appName:"Tabelline di Carta",lang:"Lingua",
+ appName:"Mattaboo",appTitle:"Mattaboo – Tabelline",lang:"Lingua",
  whoPlays:"Chi gioca oggi?",newPlayer:"+ Nuovo giocatore",savedNote:"I risultati restano su questo telefono. Senza account e senza pubblicità.",
  back:"Indietro",newPlayerTitle:"Nuovo giocatore",name:"Nome",namePh:"es. Luca",look:"Stile",
  styleKid:"Zoo",styleMaster:"Spazio",start:"Si parte!",
@@ -632,7 +632,7 @@ I18N.it={
  get15:"Fai 15 punti o batti il tuo record",get8:"Fai 8 su 10",getAll:"🏅 Li hai tutti! Ritira il diploma",
  again:"Ancora",menu:"Menu",starsAria:s=>`${s} stelle su 3`,
  myDiploma:"🏅 Il mio diploma",missing:"Ne mancano ancora:",
- dTitle:"DIPLOMA",dMaster:"Campione delle Tabelline",dReceives:"viene assegnato a",dFor:a=>`${a} in Tabelline di Carta`,dDate:"data",dSign:"firma del genitore o dell'insegnante",
+ dTitle:"DIPLOMA",dMaster:"Campione delle Tabelline",dReceives:"viene assegnato a",dFor:a=>`${a} in Mattaboo`,dDate:"data",dSign:"firma del genitore o dell'insegnante",
  dFile:"diploma",dAlt:n=>`Diploma di Campione delle Tabelline per ${n}`,dPrint:"🖨️ Stampa",dShare:"📤 Salva o invia",dSave:"💾 Salva immagine",
  dNote:"Chiedi a un genitore o all'insegnante di stampare il diploma e firmarlo.",dShareTitle:"Diploma di Campione delle Tabelline",
  dHold:"Tieni premuto il dito sul diploma per salvarlo nelle foto, poi stampalo.",
@@ -677,7 +677,7 @@ I18N.it={
  bGot:"🧽 Hai una gomma! Puoi cancellare una casella barrata.",bMisses:n=>`Errori lungo la strada: ${n}`,bSee:"Guarda la tabella"
 };
 I18N.es={
- appName:"Tablas de Papel Recortado",lang:"Idioma",
+ appName:"Mattaboo",appTitle:"Mattaboo – Aprende las tablas",lang:"Idioma",
  whoPlays:"¿Quién juega hoy?",newPlayer:"+ Nuevo jugador",savedNote:"Los resultados se guardan en este teléfono. Sin cuenta y sin anuncios.",
  back:"Volver",newPlayerTitle:"Nuevo jugador",name:"Nombre",namePh:"p. ej. Hugo",look:"Estilo",
  styleKid:"Zoo",styleMaster:"Espacio",start:"¡Vamos!",
@@ -709,7 +709,7 @@ I18N.es={
  get15:"Consigue 15 puntos o bate tu récord",get8:"Consigue 8 de 10",getAll:"🏅 ¡Los tienes todos! Recoge tu diploma",
  again:"Otra vez",menu:"Menú",starsAria:s=>`${s} de 3 estrellas`,
  myDiploma:"🏅 Mi diploma",missing:"Faltan todavía:",
- dTitle:"DIPLOMA",dMaster:"Campeón de las Tablas",dReceives:"se otorga a",dFor:a=>`${a} en Tablas de Papel Recortado`,dDate:"fecha",dSign:"firma del padre, la madre o el docente",
+ dTitle:"DIPLOMA",dMaster:"Campeón de las Tablas",dReceives:"se otorga a",dFor:a=>`${a} en Mattaboo`,dDate:"fecha",dSign:"firma del padre, la madre o el docente",
  dFile:"diploma",dAlt:n=>`Diploma de Campeón de las Tablas para ${n}`,dPrint:"🖨️ Imprimir",dShare:"📤 Guardar o enviar",dSave:"💾 Guardar imagen",
  dNote:"Pide a tu madre, tu padre o tu docente que imprima el diploma y lo firme.",dShareTitle:"Diploma de Campeón de las Tablas",
  dHold:"Mantén el dedo sobre el diploma para guardarlo en tus fotos y luego imprímelo.",
@@ -762,7 +762,7 @@ let LG=(function(){
 })();
 let L=Object.assign({},I18N.pl,I18N[LG]);
 function setLang(lg){LG=lg;L=Object.assign({},I18N.pl,I18N[lg]);try{localStorage.setItem(LANG_KEY,lg)}catch(e){}applyLang()}
-function applyLang(){document.documentElement.lang=LG;document.title=L.appName}
+function applyLang(){document.documentElement.lang=LG;document.title=L.appTitle}
 applyLang();
 
 const PALETTES=[["#e8293f","#ffc928","#2f6cf6","#fff"],["#ff4fa3","#22c58b","#ffc928","#fff"],["#7b3fe4","#ff7a1a","#22c58b","#fff"],["#2f6cf6","#ff4fa3","#ffc928","#fff"],["#ff7a1a","#7b3fe4","#e8293f","#fff"],["#22c58b","#e8293f","#2f6cf6","#fff"]];

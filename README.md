@@ -1,4 +1,4 @@
-# Wycinankowa Tabliczka
+# Mattaboo – tabliczka mnożenia
 
 Aplikacja do nauki tabliczki mnożenia i dzielenia dla dzieci 6–12 lat.
 
