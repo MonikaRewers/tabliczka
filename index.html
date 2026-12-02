@@ -154,6 +154,28 @@ input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:1.2rem;
 .promo b{display:block;font-family:var(--display);font-size:1.3rem}
 #sig{text-align:center;font-family:var(--body);font-weight:800;font-size:.8rem;letter-spacing:.06em;color:rgba(255,255,255,.7);padding:0 16px max(14px,env(safe-area-inset-bottom,0px))}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+/* plansza 10x10 */
+.mode.wide{grid-column:1/-1;min-height:96px}
+.mode.wide .sym{font-size:3.6rem;top:auto;bottom:-6px;right:8px}
+.bd-info{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#fff;font-weight:800}
+.board{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;font-variant-numeric:tabular-nums;padding:8px}
+.board .h{display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--muted);font-size:.95rem;aspect-ratio:1;border-radius:6px}
+.board .h.on{background:var(--yellow);color:#1d1b2e}
+.board .c{aspect-ratio:1;min-width:0;padding:0;border-radius:6px;background:rgba(127,127,160,.16);font-family:var(--display);font-weight:800;font-size:clamp(.7rem,3.3vw,1rem);position:relative;color:var(--ink);display:grid;place-items:center}
+.board .c.ok{background:#5fdca8;color:#003d26}
+.board .c.bad{background:rgba(232,41,63,.14);color:var(--red)}
+.board .c.bad::before,.board .c.bad::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:3px;margin-top:-1.5px;background:var(--red);opacity:.75;border-radius:3px;transform:rotate(45deg)}
+.board .c.bad::after{transform:rotate(-45deg)}
+.board .c.sel{background:var(--sheet);box-shadow:inset 0 0 0 3px var(--pink);color:var(--pink)}
+.board.erase .c.bad{animation:wob 1s ease-in-out infinite;box-shadow:inset 0 0 0 2px var(--orange)}
+@keyframes wob{50%{transform:scale(.88)}}
+.bd-q{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:800;font-size:2rem;padding:10px;text-align:center;min-height:52px}
+.bd-q .ans{display:inline-block;min-width:2.2ch;border-bottom:5px dashed var(--pink);color:var(--pink)}
+.bd-q small{font-family:var(--body);font-size:1rem;color:var(--muted)}
+.eraser{border-radius:999px;padding:6px 12px;background:rgba(0,0,0,.22);color:#fff;font-weight:800}
+.eraser.on{background:var(--yellow);color:#1d1b2e}
+.eraser[aria-pressed="true"]{background:var(--orange);color:#fff}
+.bkeys .key{height:50px;font-size:1.6rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .family .fixed{font-family:var(--display);font-weight:800;font-size:2.4rem;text-align:center;margin:4px 0}
 .family .fixed b{color:var(--pink)}
@@ -361,6 +383,7 @@ function vHome(){
    <button class="mode" data-m="div" style="background:var(--blue)"><span class="sym">:</span><b>Dzielenie</b><small>${lockTag("div")||"10 pytań"}</small></button>
    <button class="mode" data-m="mix" style="background:var(--violet)"><span class="sym">±</span><b>Mieszane</b><small>${lockTag("mix")||"× i : razem"}</small></button>
    <button class="mode" data-m="time" style="background:var(--orange)"><span class="sym">60</span><b>Na czas</b><small>${lockTag("time")||"Rekord: "+p.bestTimed}</small></button>
+   <button class="mode wide" id="board" style="background:var(--mint)"><span class="sym">10×10</span><b>Plansza 10×10</b><small>${(p.board&&Object.values(p.board.cells).filter(x=>x.ok).length||0)}/100 pól · wypełnij całą tabliczkę</small></button>
   </div>
   <div class="extras">
    <button class="extra" id="zoo">${rosette(1,10)}${T.zoo}<small style="color:var(--muted)">${p.zoo.length}/24</small></button>
@@ -379,7 +402,7 @@ function vHome(){
   }else if(!isFull()){const u=document.createElement("button");u.className="big";u.textContent=NATIVE?"Odblokuj wszystko":"Odblokuj wszystko za "+PRICE;u.onclick=vUnlock;app.appendChild(u);
     if(promoSoon()){const b=document.createElement("p");b.className="note";b.innerHTML="🎉 <b>20 listopada: Dzień Tabliczki Mnożenia.</b> Od 20 do 26 listopada cała aplikacja za darmo!";app.appendChild(b)}
     const n=document.createElement("p");n.className="note";const d=daysLeft();n.textContent=NATIVE?"Mnożenie jest za darmo. Dzielenie, mieszane i gra na czas są w pełnej wersji.":d>0?`Wersja próbna: mnożenie za darmo jeszcze przez ${d} ${d===1?"dzień":"dni"}.`:"Wersja próbna się skończyła. Wpisz kod, żeby grać dalej.";app.appendChild(n)}
-  app.querySelector("#zoo").onclick=vZoo;app.querySelector("#map").onclick=vMap;app.querySelector("#rec").onclick=vRecords;
+  app.querySelector("#board").onclick=()=>canPlay("mul")?vBoard():vUnlock();app.querySelector("#zoo").onclick=vZoo;app.querySelector("#map").onclick=vMap;app.querySelector("#rec").onclick=vRecords;
 }
 
 /* ---------- game ---------- */
@@ -574,6 +597,102 @@ function vRecords(){
    <p style="margin:12px 0 0;font-weight:800;color:var(--pink)">Pobij swój rekord: zdobądź ${p.bestTimed+1} punktów w grze na czas!</p></div>`;
   app.querySelector(".back").onclick=vHome;
 }
+
+/* ---------- plansza 10×10: dziecko samo wybiera pole i wpisuje wynik ----------
+   Dobry wynik zostaje na planszy. Zły zostaje przekreślony czerwonym krzyżykiem.
+   Po 2 dobrych odpowiedziach z rzędu dziecko dostaje gumkę: może zmazać jedno przekreślone pole i spróbować jeszcze raz.
+   Postęp zapisuje się w profilu gracza, więc planszę można kończyć na raty. */
+let B=null;
+function vBoard(){
+  const p=me();
+  if(!p.board)p.board={cells:{},streak:0,miss:0};
+  B={sel:null,input:"",erase:false,lock:false};
+  drawBoard();
+}
+function drawBoard(){
+  const p=me(),bd=p.board,cells=bd.cells,good=Object.values(cells).filter(x=>x.ok).length,bad=Object.values(cells).filter(x=>!x.ok).length;
+  const has=bd.streak>=2,sel=B.sel;
+  let g='<div></div>';
+  for(let c=1;c<=10;c++)g+=`<div class="h${sel&&sel[1]===c?" on":""}">${c}</div>`;
+  for(let r=1;r<=10;r++){g+=`<div class="h${sel&&sel[0]===r?" on":""}">${r}</div>`;
+    for(let c=1;c<=10;c++){const x=cells[r+"x"+c],isSel=sel&&sel[0]===r&&sel[1]===c;
+      const cls=isSel?"sel":x?(x.ok?"ok":"bad"):"";
+      const lab=x?(x.ok?`${r} razy ${c} równa się ${x.v}`:`${r} razy ${c}: błąd, wpisane ${x.v}`):`${r} razy ${c}, puste pole`;
+      g+=`<button class="c ${cls}" data-r="${r}" data-c="${c}" aria-label="${lab}">${isSel?(B.input||"?"):x?x.v:""}</button>`}}
+  const q=sel?`<span>${sel[0]} × ${sel[1]} = <span class="ans">${B.input||"?"}</span></span>`
+    :B.erase?`<small>Dotknij przekreślone pole, które chcesz zmazać.</small>`
+    :`<small>${good===100?"Cała tabliczka wypełniona!":"Dotknij puste pole i wpisz wynik."}</small>`;
+  app.innerHTML=`<div class="top"><button class="back" aria-label="Wróć">←</button><h1>Plansza 10×10</h1></div>
+  <div class="bd-info"><span class="pill">✓ ${good}/100</span><span class="pill">✗ ${bad}</span>
+   <button class="eraser${has?" on":""}" id="er" aria-pressed="${B.erase}">🧽 Gumka ${has?"gotowa!":`${Math.min(bd.streak,2)}/2`}</button></div>
+  <div class="sheet board${B.erase?" erase":""}" id="bd">${g}</div>
+  <div class="sheet bd-q" id="bq">${q}</div>
+  ${good===100?`<button class="big" id="new">Nowa plansza</button>`:
+  `<div class="keys bkeys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join("")}
+   <button class="key del" data-k="del" aria-label="Usuń">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">OK</button></div>`}
+  <p class="note">Dobry wynik zostaje. Zły zostaje przekreślony. Za 2 dobre odpowiedzi z rzędu dostajesz gumkę i możesz zmazać jeden błąd.${good||bad?' <button id="clr" style="background:none;color:inherit;text-decoration:underline;font-weight:800;padding:0">Zacznij od nowa</button>':""}</p>`;
+  app.querySelector(".back").onclick=()=>{B=null;vHome()};
+  app.querySelectorAll(".board .c").forEach(b=>b.onclick=()=>tapCell(+b.dataset.r,+b.dataset.c,b));
+  app.querySelectorAll(".bkeys .key").forEach(b=>b.onclick=()=>bPress(b.dataset.k));
+  app.querySelector("#er").onclick=()=>{
+    if(!has){app.querySelector("#er").classList.add("shake");setTimeout(()=>{const e=app.querySelector("#er");if(e)e.classList.remove("shake")},400);return}
+    if(!bad)return;
+    B.erase=!B.erase;B.sel=null;B.input="";drawBoard()};
+  const nw=app.querySelector("#new");if(nw)nw.onclick=()=>{p.board={cells:{},streak:0,miss:0};save();vBoard()};
+  const cl=app.querySelector("#clr");if(cl)cl.onclick=()=>{cl.outerHTML='<span>Na pewno? <button id="clr2" style="background:none;color:inherit;text-decoration:underline;font-weight:800;padding:0">Tak, wyczyść planszę</button></span>';
+    app.querySelector("#clr2").onclick=()=>{p.board={cells:{},streak:0,miss:0};save();vBoard()}};
+}
+function tapCell(r,c,el){
+  if(B.lock)return;
+  const bd=me().board,x=bd.cells[r+"x"+c];
+  if(x&&x.ok)return;
+  if(x&&!x.ok){
+    if(B.erase){delete bd.cells[r+"x"+c];bd.streak=0;B.erase=false;B.sel=[r,c];B.input="";save();drawBoard();return}
+    el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400);
+    const q=app.querySelector("#bq");if(q)q.innerHTML=bd.streak>=2?"<small>Weź gumkę 🧽, żeby zmazać to pole.</small>":`<small>Odpowiedz dobrze 2 razy z rzędu, a dostaniesz gumkę do zmazania błędu.</small>`;
+    return;
+  }
+  B.erase=false;B.sel=[r,c];B.input="";drawBoard();
+}
+function bPress(k){
+  if(!B||!B.sel||B.lock)return;
+  const [r,c]=B.sel,ans=r*c;
+  if(k==="del")B.input=B.input.slice(0,-1);
+  else if(k==="ok"){if(B.input)bCheck();return}
+  else if(B.input.length<3)B.input+=k;
+  const s=app.querySelector(".board .c.sel");if(s)s.textContent=B.input||"?";
+  const a=app.querySelector("#bq .ans");if(a)a.textContent=B.input||"?";
+  if(B.input.length>=String(ans).length&&+B.input===ans)bCheck();
+}
+function bCheck(){
+  const p=me(),bd=p.board,[r,c]=B.sel,good=+B.input===r*c,key=fk(r,c);
+  bd.cells[r+"x"+c]={v:+B.input,ok:good};
+  p.facts[key]=p.facts[key]||{c:0,w:0};p.facts[key][good?"c":"w"]++;
+  if(good)bd.streak++;else{bd.streak=0;bd.miss++}
+  B.sel=null;B.input="";save();
+  const full=Object.values(bd.cells).filter(x=>x.ok).length===100;
+  if(full)return bDone();
+  if(!good){drawBoard();const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>Ups, ${r} × ${c} to nie ${bd.cells[r+"x"+c].v}. Pole zostaje przekreślone.</small>`;return}
+  const justGot=bd.streak===2;
+  drawBoard();
+  if(justGot&&Object.values(bd.cells).some(x=>!x.ok)){const q=app.querySelector("#bq");if(q)q.innerHTML="<small>🧽 Masz gumkę! Możesz zmazać jedno przekreślone pole.</small>"}
+}
+function bDone(){
+  const p=me(),bd=p.board;let newAnimal=null;
+  const free=ANIMALS.map((_,i)=>i).filter(i=>!p.zoo.includes(i));if(free.length){newAnimal=free[Math.floor(Math.random()*free.length)];p.zoo.push(newAnimal)}
+  const d=new Date();p.rounds.unshift({m:"Plansza 10×10",s:100,t:100,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);
+  save();
+  app.innerHTML=`<div class="sheet result">
+   <h2 style="font-size:1.6rem">Cała tabliczka wypełniona!</h2>
+   <div class="score">100/100</div>
+   <p style="margin:0;color:var(--muted)">Pomyłek po drodze: ${bd.miss}</p>
+   ${newAnimal!==null?`<div class="rosette" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${NAMES[newAnimal]}!</p>`:""}
+  </div>
+  <button class="big" id="see">Zobacz planszę</button><button class="big alt" id="home">Menu</button>`;
+  app.querySelector("#see").onclick=vBoard;app.querySelector("#home").onclick=vHome;
+  confetti();
+}
+document.addEventListener("keydown",e=>{if(!B||!document.getElementById("bd"))return;if(/^[0-9]$/.test(e.key))bPress(e.key);else if(e.key==="Backspace")bPress("del");else if(e.key==="Enter")bPress("ok")});
 
 /* ---------- confetti: paper-cut circles ---------- */
 function confetti(){
