@@ -18,9 +18,13 @@ Wszystko poniżej można skopiować do formularzy sklepów. Obrazki są w tym sa
 | Strona wsparcia (Apple wymaga) | https://www.revers.com.pl |
 | E-mail kontaktowy | kontakt@revers.com.pl |
 
+## Nazwa (App Store do 30 znaków, Google Play „Tytuł” do 30 znaków)
+
+Mattaboo – tabliczka mnożenia
+
 ## Podtytuł (App Store, do 30 znaków)
 
-Tabliczka mnożenia i dzielenia
+Mnożenie i dzielenie do 100
 
 ## Krótki opis (Google Play, do 80 znaków)
 
@@ -28,39 +32,57 @@ Tabliczka mnożenia i dzielenia jako gra dla dzieci 6–12 lat. Bez reklam.
 
 ## Tekst promocyjny (App Store, do 170 znaków)
 
-Tabliczka mnożenia i dzielenia jako kolorowa gra. Mapa mistrzostwa pokazuje, co jeszcze ćwiczyć, a za dobre rundy dziecko zbiera zwierzątka. Bez reklam.
+Tabliczka mnożenia i dzielenia jako kolorowa gra. Sztuczki po błędzie, plansza 10×10, zoo do zebrania i dyplom do wydruku. Bez reklam i bez abonamentu.
 
-## Pełny opis (oba sklepy)
+## Pełny opis (oba sklepy, do 4000 znaków)
 
-Mattaboo by Revers to gra, z którą dziecko w wieku 6–12 lat uczy się tabliczki mnożenia i dzielenia do 100. Kolorowa, w stylu polskich wycinanek ludowych.
+Mattaboo by Revers to gra, z którą dziecko w wieku 6–12 lat uczy się tabliczki mnożenia i dzielenia do 100. Krótko, kolorowo i bez stresu: kilka minut dziennie wystarczy, żeby z każdym dniem znać na pamięć coraz więcej działań.
 
-CO JEST W ŚRODKU
-• Mnożenie: 10 pytań w rundzie, z dużymi przyciskami jak na kalkulatorze.
-• Dzielenie: te same działania od drugiej strony.
+CZTERY RODZAJE GRY
+• Mnożenie: 10 pytań w rundzie, duże przyciski jak na kalkulatorze.
+• Dzielenie: te same działania od drugiej strony, bo dzielenie to odwrotność mnożenia.
 • Tryb mieszany: mnożenie i dzielenie razem.
-• Gra na czas: ile poprawnych odpowiedzi w 60 sekund?
+• Gra na czas: ile dobrych odpowiedzi zdążysz dać w 60 sekund? Pobij swój rekord!
+
+PLANSZA 10×10
+Cała tabliczka na jednej planszy do samodzielnego wypełniania. Dziecko dotyka puste pole i wpisuje wynik. Dobra odpowiedź zostaje, a błędna zostaje przekreślona. Za dwie dobre odpowiedzi z rzędu dostaje gumkę i może zmazać jeden błąd. Tak uczy się na własnych pomyłkach, a nie boi się ich.
+
+SZTUCZKI PO BŁĘDZIE
+Po złej odpowiedzi Mattaboo nie tylko pokazuje dobry wynik. Podpowiada też prosty sposób, jak go policzyć, na przykład: „żeby policzyć 9 × 7, policz 10 × 7 i odejmij 7”. Dzięki temu dziecko rozumie, a nie tylko zapamiętuje.
 
 MAPA MISTRZOSTWA
-Cała tabliczka na jednej planszy. Złote pola to działania, które dziecko zna na pamięć, a czerwone trzeba jeszcze poćwiczyć. Takie działania pojawiają się w grze częściej, więc nauka idzie tam, gdzie jest najbardziej potrzebna.
+Wszystkie działania na jednej kolorowej mapie. Złote pola to te, które dziecko zna już na pamięć, a czerwone trzeba jeszcze poćwiczyć. Trudniejsze działania pojawiają się w grze częściej, więc nauka idzie tam, gdzie jest najbardziej potrzebna. Rodzic jednym spojrzeniem widzi postępy.
 
-NAGRODY
-Za każdą świetną rundę dziecko dostaje nowe zwierzątko do swojego zoo. Kto woli kosmos, wybiera wygląd „Kosmos”: rangi i galaktyka do odkrycia.
+NAGRODY I DYPLOM
+Za każdą świetną rundę (8 na 10 albo rekord w grze na czas) dziecko dostaje nowe zwierzątko do swojego zoo. Do zebrania są 24 zwierzątka. Kto zbierze wszystkie, dostaje imienny dyplom Mistrza Tabliczki do wydruku.
+
+DWA WYGLĄDY DO WYBORU
+• Zoo: wesołe zwierzątka w stylu polskich wycinanek ludowych.
+• Kosmos: ciemne niebo, rangi do zdobycia i galaktyka do odkrycia.
+
+CZYTANIE NA GŁOS
+Po dotknięciu głośniczka aplikacja czyta działanie na głos. To pomaga dzieciom, które dopiero uczą się czytać, i tym, które lepiej uczą się ze słuchu.
 
 KILKORO DZIECI NA JEDNYM TELEFONIE
-Każde dziecko ma swój profil, swoje wyniki i swoje nagrody.
+Każde dziecko ma swój profil z imieniem, swoje wyniki, swoje zoo i swoje rekordy. Rodzeństwo nie miesza sobie postępów.
+
+7 JĘZYKÓW
+Polski, angielski, niemiecki, francuski, holenderski, włoski i hiszpański. Mattaboo sam włącza język telefonu. Świetnie sprawdza się też u dzieci, które chodzą do szkoły za granicą.
 
 BEZPIECZNIE DLA DZIECI
 • Bez reklam i bez abonamentu.
-• Bez konta, bez logowania i bez zbierania danych. Wyniki zostają na telefonie.
-• Działa bez internetu.
-• Zakup jest chroniony bramką dla rodzica.
+• Bez konta, bez logowania i bez zbierania jakichkolwiek danych. Imiona i wyniki zostają tylko na telefonie.
+• Działa bez internetu, także w samochodzie i na wakacjach.
+• Zakup jest chroniony bramką dla rodzica, więc dziecko niczego nie kupi przypadkiem.
 
 ZA DARMO I W PEŁNEJ WERSJI
-Mnożenie jest za darmo, na zawsze. Jedna opłata odblokowuje dzielenie, tryb mieszany i grę na czas, bez abonamentu.
+Mnożenie i plansza 10×10 są za darmo, na zawsze. Jedna opłata odblokowuje dzielenie, tryb mieszany i grę na czas. Płacisz tylko raz, bez abonamentu i bez ukrytych kosztów. Zakup działa na wszystkich urządzeniach z tym samym kontem Apple lub Google.
 
-## Słowa kluczowe (App Store, do 100 znaków, po przecinku)
+Mattaboo powstał w Polsce, z myślą o dzieciach, rodzicach i nauczycielach. Masz pytanie albo pomysł? Napisz: kontakt@revers.com.pl
 
-tabliczka,mnożenie,dzielenie,matematyka,szkoła,nauka,dzieci,liczenie,klasa 2,klasa 3,gra edukacyjna
+## Słowa kluczowe (App Store, do 100 znaków, po przecinku, bez spacji po przecinku)
+
+mnożenie,dzielenie,matematyka,liczenie,szkoła,klasa 2,klasa 3,nauka,dzieci,gra edukacyjna,działania
 
 ## Zakup w aplikacji „Pełna wersja”
 
@@ -70,11 +92,11 @@ tabliczka,mnożenie,dzielenie,matematyka,szkoła,nauka,dzieci,liczenie,klasa 2,k
 | Typ | Apple: Non-Consumable (niekonsumpcyjny). Google: produkt jednorazowy (one-time product) |
 | Nazwa | Pełna wersja |
 | Opis | Odblokowuje dzielenie, tryb mieszany i grę na czas. Na zawsze. |
-| Cena | 9,99 zł (lub inna, którą wybierzesz) |
+| Cena | Apple: 19,99 zł (najbliższy próg cenowy). Google: 19,90 zł. Jednorazowo, dostęp na zawsze. |
 
 ## Uwagi dla recenzenta Apple (App Review Information → Notes)
 
-The app is a multiplication and division trainer for children aged 6–12. It collects no data, has no ads, no analytics and no external links. Multiplication is free. The non-consumable in-app purchase "pelna_wersja" unlocks division, mixed mode and the timed game. Purchases and "Restore purchase" are behind a parental gate: the parent must solve a two-digit multiplication (for example 23 × 17), which is beyond the 1–10 times table the app teaches. To reach the purchase screen, create a player and tap "Dzielenie" or "Odblokuj wszystko".
+The app is a multiplication and division trainer for children aged 6–12. It collects no data, has no ads, no analytics and no external links. Multiplication and the 10×10 board are free. The non-consumable in-app purchase "pelna_wersja" unlocks division, mixed mode and the timed game. Purchases and "Restore purchase" are behind a parental gate: the parent must solve a two-digit multiplication (for example 23 × 17), which is beyond the 1–10 times table the app teaches. To reach the purchase screen, create a player and tap "Dzielenie" or "Odblokuj wszystko".
 
 ## Odpowiedzi do formularzy o danych
 
