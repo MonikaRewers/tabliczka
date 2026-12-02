@@ -44,7 +44,7 @@ MAPA MISTRZOSTWA
 Cała tabliczka na jednej planszy. Złote pola to działania, które dziecko zna na pamięć, a czerwone trzeba jeszcze poćwiczyć. Takie działania pojawiają się w grze częściej, więc nauka idzie tam, gdzie jest najbardziej potrzebna.
 
 NAGRODY
-Za każdą świetną rundę dziecko dostaje nowe zwierzątko do swojego zoo. Starsze dzieci wybierają wygląd „Mistrz”: kosmos, rangi i galaktyka do zebrania.
+Za każdą świetną rundę dziecko dostaje nowe zwierzątko do swojego zoo. Kto woli kosmos, wybiera wygląd „Kosmos”: rangi i galaktyka do odkrycia.
 
 KILKORO DZIECI NA JEDNYM TELEFONIE
 Każde dziecko ma swój profil, swoje wyniki i swoje nagrody.

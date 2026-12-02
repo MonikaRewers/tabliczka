@@ -39,7 +39,7 @@ MAP OF MASTERY
 The whole times table on one board. Gold squares are sums the child knows by heart, red ones still need practice. Those come up more often in the game, so learning goes where it's needed most.
 
 REWARDS AND A CERTIFICATE
-Every great round brings a new animal for the child's zoo. Collect all 24 and you get a certificate to print and sign. Older children choose the "Master" style: space, ranks and a galaxy to discover.
+Every great round brings a new animal for the child's zoo. Collect all 24 and you get a certificate to print and sign. Prefer space? Choose the "Space" look, with ranks and a galaxy to discover.
 
 SEVERAL CHILDREN ON ONE PHONE
 Each child has their own profile, scores and rewards.
@@ -86,7 +86,7 @@ MEISTERKARTE
 Das ganze Einmaleins auf einer Tafel. Goldene Felder kann das Kind auswendig, rote muss es noch üben. Diese kommen im Spiel öfter dran, so wird genau dort geübt, wo es nötig ist.
 
 BELOHNUNGEN UND URKUNDE
-Jede tolle Runde bringt ein neues Tier in den Zoo. Wer alle 24 sammelt, bekommt eine Urkunde zum Ausdrucken und Unterschreiben. Ältere Kinder wählen den Stil „Meister“: Weltraum, Ränge und eine Galaxie zum Entdecken.
+Jede tolle Runde bringt ein neues Tier in den Zoo. Wer alle 24 sammelt, bekommt eine Urkunde zum Ausdrucken und Unterschreiben. Lieber Weltraum? Dann das Aussehen „Weltraum“ wählen, mit Rängen und einer Galaxie zum Entdecken.
 
 MEHRERE KINDER AUF EINEM HANDY
 Jedes Kind hat sein eigenes Profil, seine Ergebnisse und Belohnungen.
@@ -133,7 +133,7 @@ CARTE DES CHAMPIONS
 Toute la table sur une seule grille. Les cases dorées sont les calculs connus par cœur, les rouges sont à revoir. Elles reviennent plus souvent dans le jeu, pour s'entraîner là où c'est utile.
 
 RÉCOMPENSES ET DIPLÔME
-Chaque super partie apporte un nouvel animal dans le zoo de l'enfant. Avec les 24 animaux, il reçoit un diplôme à imprimer et à signer. Les plus grands choisissent le style « Champion » : espace, grades et une galaxie à découvrir.
+Chaque super partie apporte un nouvel animal dans le zoo de l'enfant. Avec les 24 animaux, il reçoit un diplôme à imprimer et à signer. Plutôt l'espace ? Choisis le style « Espace », avec des grades et une galaxie à découvrir.
 
 PLUSIEURS ENFANTS SUR UN TÉLÉPHONE
 Chaque enfant a son profil, ses résultats et ses récompenses.
@@ -180,7 +180,7 @@ KAART VAN DE KAMPIOEN
 Alle tafels op één bord. Gouden vakjes kent het kind uit het hoofd, rode moeten nog geoefend worden. Die komen vaker terug in het spel, zodat het oefenen gaat waar het nodig is.
 
 BELONINGEN EN DIPLOMA
-Elk toprondje levert een nieuw dier op voor de dierentuin van het kind. Wie alle 24 verzamelt, krijgt een diploma om af te drukken en te ondertekenen. Oudere kinderen kiezen de stijl „Kampioen”: ruimte, rangen en een melkweg om te ontdekken.
+Elk toprondje levert een nieuw dier op voor de dierentuin van het kind. Wie alle 24 verzamelt, krijgt een diploma om af te drukken en te ondertekenen. Liever de ruimte? Kies dan het uiterlijk „Ruimte”, met rangen en een melkweg om te ontdekken.
 
 MEERDERE KINDEREN OP ÉÉN TELEFOON
 Elk kind heeft een eigen profiel, eigen scores en eigen beloningen.
@@ -227,7 +227,7 @@ MAPPA DEI CAMPIONI
 Tutta la tavola pitagorica su un'unica tabella. Le caselle d'oro sono le operazioni che il bambino sa a memoria, quelle rosse vanno ancora ripassate. Tornano più spesso nel gioco, così si impara dove serve di più.
 
 PREMI E DIPLOMA
-Ogni partita super porta un nuovo animale nello zoo del bambino. Chi li raccoglie tutti e 24 riceve un diploma da stampare e firmare. I più grandi scelgono lo stile «Campioni»: spazio, gradi e una galassia da scoprire.
+Ogni partita super porta un nuovo animale nello zoo del bambino. Chi li raccoglie tutti e 24 riceve un diploma da stampare e firmare. Preferisci lo spazio? Scegli lo stile «Spazio», con gradi e una galassia da scoprire.
 
 PIÙ BAMBINI SU UN TELEFONO
 Ogni bambino ha il suo profilo, i suoi risultati e i suoi premi.
@@ -274,7 +274,7 @@ MAPA DEL CAMPEÓN
 Toda la tabla en un solo tablero. Las casillas doradas son las operaciones que el niño se sabe de memoria, las rojas aún hay que practicarlas. Esas salen más a menudo en el juego, así se practica donde más falta hace.
 
 PREMIOS Y DIPLOMA
-Cada ronda genial trae un animal nuevo al zoo del niño. Quien reúne los 24 recibe un diploma para imprimir y firmar. Los mayores eligen el estilo «Campeón»: espacio, rangos y una galaxia por descubrir.
+Cada ronda genial trae un animal nuevo al zoo del niño. Quien reúne los 24 recibe un diploma para imprimir y firmar. ¿Prefieres el espacio? Elige el estilo «Espacio», con rangos y una galaxia por descubrir.
 
 VARIOS NIÑOS EN UN TELÉFONO
 Cada niño tiene su perfil, sus resultados y sus premios.
