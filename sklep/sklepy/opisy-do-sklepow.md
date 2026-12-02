@@ -82,7 +82,7 @@ Mattaboo powstał w Polsce, z myślą o dzieciach, rodzicach i nauczycielach. Ma
 
 ## Słowa kluczowe (App Store, do 100 znaków, po przecinku, bez spacji po przecinku)
 
-mnożenie,dzielenie,matematyka,liczenie,szkoła,klasa,2,3,4,nauka,dzieci,gra,edukacyjna,działania,uczeń
+mnożenie,dzielenie,matematyka,liczenie,szkoła,klasa,2,3,4,nauka,dzieci,gra,edukacyjna,działania
 
 ## Zakup w aplikacji „Pełna wersja”
 
