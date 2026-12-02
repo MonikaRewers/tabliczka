@@ -51,7 +51,7 @@ npm install
    - **Team**: wybierz swoje konto Apple Developer,
    - kliknij **+ Capability** i dodaj **In-App Purchase**.
 3. W App Store Connect → **Aplikacje → +  → Nowa aplikacja**:
-   - Platforma iOS, nazwa „Tabbo – tabliczka mnożenia”, język polski,
+   - Platforma iOS, nazwa „Mattaboo – tabliczka mnożenia”, język polski,
    - Bundle ID: `pl.mrewers.tabliczka`, SKU: `tabliczka`.
 4. W nowej aplikacji → **Zakupy w aplikacji** (In-App Purchases) → **+**:
    - typ **Niekonsumpcyjny (Non-Consumable)**, identyfikator `pelna_wersja`, cena 9,99 zł,
@@ -72,7 +72,7 @@ npm install
 2. Menu **Build → Generate Signed App Bundle or APK → Android App Bundle → Next → Create new…**:
    - zapisz plik klucza w bezpiecznym miejscu (np. `tabliczka-klucz.jks` na pendrive i w chmurze), wymyśl hasło i **zapisz je**. Bez tego klucza nie wydasz już aktualizacji.
    - wybierz **release** i **Create**. Plik `.aab` będzie w `android/app/release/`.
-3. W Play Console → **Utwórz aplikację**: nazwa „Tabbo – tabliczka mnożenia”, język polski, Aplikacja, Bezpłatna.
+3. W Play Console → **Utwórz aplikację**: nazwa „Mattaboo – tabliczka mnożenia”, język polski, Aplikacja, Bezpłatna.
 4. **Testowanie → Test zamknięty → Utwórz wersję**, wgraj plik `.aab`. Dodaj listę testerów (adresy Gmail) i wyślij im link do testu. Od tej chwili liczy się 14 dni.
 5. Teraz (po wgraniu pliku) w **Zarabianie → Produkty → Produkty w aplikacji** utwórz produkt `pelna_wersja`, cena 9,99 zł, i go aktywuj.
 6. Uzupełnij w **Panelu → Konfiguracja aplikacji**: polityka prywatności, Bezpieczeństwo danych (nie zbieramy danych), Grupa docelowa (6–8 i 9–12), reklamy: nie, klasyfikacja treści. Odpowiedzi są w `sklepy/opisy-do-sklepow.md`.

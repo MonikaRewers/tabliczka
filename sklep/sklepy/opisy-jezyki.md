@@ -12,7 +12,7 @@ Limity znaków: nazwa i podtytuł do 30, krótki opis (Google) do 80, tekst prom
 
 ## English (en-GB / en-US)
 
-**Name:** Tabbo – Times Tables
+**Name:** Mattaboo – Times Tables
 **Subtitle (App Store):** Multiplication & division
 **Short description (Google Play):** Times tables and division as a game for kids aged 6–12. No ads.
 **Promotional text (App Store):** Times tables and division as a colourful game. The mastery map shows what to practise next, and great rounds win animals for the zoo. No ads.
@@ -21,7 +21,7 @@ Limity znaków: nazwa i podtytuł do 30, krótki opis (Google) do 80, tekst prom
 
 **Full description:**
 
-Tabbo by Revers is a game that helps children aged 6–12 learn multiplication and division up to 100. Colourful, in the style of Polish folk paper-cuts.
+Mattaboo by Revers is a game that helps children aged 6–12 learn multiplication and division up to 100. Colourful, in the style of Polish folk paper-cuts.
 
 WHAT'S INSIDE
 • Multiplying: 10 questions a round, with big calculator-style buttons.
@@ -59,7 +59,7 @@ Seven languages: English, German, French, Dutch, Italian, Spanish and Polish. Th
 
 ## Deutsch (de-DE)
 
-**Name:** Tabbo – Einmaleins
+**Name:** Mattaboo – Einmaleins
 **Untertitel (App Store):** Einmaleins und Teilen üben
 **Kurzbeschreibung (Google Play):** Das Einmaleins und Teilen als Spiel für Kinder von 6 bis 12. Ohne Werbung.
 **Werbetext (App Store):** Das Einmaleins und Teilen als buntes Spiel. Die Meisterkarte zeigt, was noch zu üben ist, und für gute Runden gibt es Tiere für den Zoo. Ohne Werbung.
@@ -68,7 +68,7 @@ Seven languages: English, German, French, Dutch, Italian, Spanish and Polish. Th
 
 **Beschreibung:**
 
-Tabbo by Revers ist ein Spiel, mit dem Kinder von 6 bis 12 Jahren das Einmaleins und das Teilen bis 100 lernen. Bunt, im Stil polnischer Volks-Scherenschnitte.
+Mattaboo by Revers ist ein Spiel, mit dem Kinder von 6 bis 12 Jahren das Einmaleins und das Teilen bis 100 lernen. Bunt, im Stil polnischer Volks-Scherenschnitte.
 
 WAS STECKT DRIN
 • Malnehmen: 10 Aufgaben pro Runde, mit großen Tasten wie auf dem Taschenrechner.
@@ -106,7 +106,7 @@ Sieben Sprachen: Deutsch, Englisch, Französisch, Niederländisch, Italienisch, 
 
 ## Français (fr-FR)
 
-**Nom :** Tabbo – Apprendre les tables
+**Nom :** Mattaboo – Apprends tes tables
 **Sous-titre (App Store) :** Multiplication et division
 **Description courte (Google Play) :** Tables de multiplication et division en jeu pour les 6–12 ans. Sans pub.
 **Texte promotionnel (App Store) :** Les tables de multiplication et la division en jeu coloré. La carte des champions montre quoi revoir, et chaque belle partie fait gagner un animal. Sans pub.
@@ -115,7 +115,7 @@ Sieben Sprachen: Deutsch, Englisch, Französisch, Niederländisch, Italienisch, 
 
 **Description complète :**
 
-Tabbo by Revers est un jeu qui aide les enfants de 6 à 12 ans à apprendre les tables de multiplication et la division jusqu'à 100. Coloré, dans le style des papiers découpés traditionnels polonais.
+Mattaboo by Revers est un jeu qui aide les enfants de 6 à 12 ans à apprendre les tables de multiplication et la division jusqu'à 100. Coloré, dans le style des papiers découpés traditionnels polonais.
 
 CE QU'IL Y A DEDANS
 • Multiplication : 10 questions par partie, avec de grands boutons comme sur une calculatrice.
@@ -153,7 +153,7 @@ Sept langues : français, anglais, allemand, néerlandais, italien, espagnol et 
 
 ## Nederlands (nl-NL)
 
-**Naam:** Tabbo – Tafels oefenen
+**Naam:** Mattaboo – Tafels oefenen
 **Ondertitel (App Store):** Tafels en deelsommen oefenen
 **Korte beschrijving (Google Play):** Tafels en deelsommen als spel voor kinderen van 6–12 jaar. Zonder reclame.
 **Promotietekst (App Store):** De tafels en deelsommen als kleurrijk spel. De kampioenskaart laat zien wat je nog moet oefenen, en goede rondjes leveren dieren op. Zonder reclame.
@@ -162,7 +162,7 @@ Sept langues : français, anglais, allemand, néerlandais, italien, espagnol et 
 
 **Beschrijving:**
 
-Tabbo by Revers is een spel waarmee kinderen van 6 tot 12 jaar de tafels van vermenigvuldiging en deelsommen tot 100 leren. Kleurrijk, in de stijl van Poolse volkskunst-knipwerk.
+Mattaboo by Revers is een spel waarmee kinderen van 6 tot 12 jaar de tafels van vermenigvuldiging en deelsommen tot 100 leren. Kleurrijk, in de stijl van Poolse volkskunst-knipwerk.
 
 WAT ZIT ERIN
 • Keersommen: 10 vragen per ronde, met grote knoppen zoals op een rekenmachine.
@@ -200,7 +200,7 @@ Zeven talen: Nederlands, Engels, Duits, Frans, Italiaans, Spaans en Pools. De ap
 
 ## Italiano (it-IT)
 
-**Nome:** Tabbo – Tabelline
+**Nome:** Mattaboo – Tabelline
 **Sottotitolo (App Store):** Tabelline e divisioni
 **Descrizione breve (Google Play):** Tabelline e divisioni in un gioco per bambini da 6 a 12 anni. Senza pubblicità.
 **Testo promozionale (App Store):** Tabelline e divisioni in un gioco colorato. La mappa dei campioni mostra cosa ripassare e ogni partita super regala un animale per lo zoo. Senza pubblicità.
@@ -209,7 +209,7 @@ Zeven talen: Nederlands, Engels, Duits, Frans, Italiaans, Spaans en Pools. De ap
 
 **Descrizione completa:**
 
-Tabbo by Revers è un gioco che aiuta i bambini dai 6 ai 12 anni a imparare le tabelline e le divisioni fino a 100. Colorato, nello stile della carta ritagliata popolare polacca.
+Mattaboo by Revers è un gioco che aiuta i bambini dai 6 ai 12 anni a imparare le tabelline e le divisioni fino a 100. Colorato, nello stile della carta ritagliata popolare polacca.
 
 COSA C'È DENTRO
 • Moltiplicazioni: 10 domande a partita, con grandi tasti come su una calcolatrice.
@@ -247,7 +247,7 @@ Sette lingue: italiano, inglese, tedesco, francese, olandese, spagnolo e polacco
 
 ## Español (es-ES)
 
-**Nombre:** Tabbo – Tablas de multiplicar
+**Nombre:** Mattaboo – Aprende las tablas
 **Subtítulo (App Store):** Multiplicar y dividir jugando
 **Descripción breve (Google Play):** Las tablas de multiplicar y dividir jugando, niños de 6 a 12 años. Sin anuncios.
 **Texto promocional (App Store):** Las tablas de multiplicar y la división en un juego de colores. El mapa del campeón muestra qué practicar y cada buena ronda trae un animal al zoo. Sin anuncios.
@@ -256,7 +256,7 @@ Sette lingue: italiano, inglese, tedesco, francese, olandese, spagnolo e polacco
 
 **Descripción completa:**
 
-Tabbo by Revers es un juego con el que niños y niñas de 6 a 12 años aprenden las tablas de multiplicar y la división hasta 100. De colores, al estilo del papel recortado popular polaco.
+Mattaboo by Revers es un juego con el que niños y niñas de 6 a 12 años aprenden las tablas de multiplicar y la división hasta 100. De colores, al estilo del papel recortado popular polaco.
 
 QUÉ HAY DENTRO
 • Multiplicar: 10 preguntas por ronda, con botones grandes como en una calculadora.
