@@ -21,7 +21,7 @@ Limity znaków: nazwa i podtytuł do 30, krótki opis (Google) do 80, tekst prom
 
 **Full description:**
 
-Tabbo is a game that helps children aged 6–12 learn multiplication and division up to 100. Colourful, in the style of Polish folk paper-cuts.
+Tabbo by Revers is a game that helps children aged 6–12 learn multiplication and division up to 100. Colourful, in the style of Polish folk paper-cuts.
 
 WHAT'S INSIDE
 • Multiplying: 10 questions a round, with big calculator-style buttons.
@@ -68,7 +68,7 @@ Seven languages: English, German, French, Dutch, Italian, Spanish and Polish. Th
 
 **Beschreibung:**
 
-Tabbo ist ein Spiel, mit dem Kinder von 6 bis 12 Jahren das Einmaleins und das Teilen bis 100 lernen. Bunt, im Stil polnischer Volks-Scherenschnitte.
+Tabbo by Revers ist ein Spiel, mit dem Kinder von 6 bis 12 Jahren das Einmaleins und das Teilen bis 100 lernen. Bunt, im Stil polnischer Volks-Scherenschnitte.
 
 WAS STECKT DRIN
 • Malnehmen: 10 Aufgaben pro Runde, mit großen Tasten wie auf dem Taschenrechner.
@@ -115,7 +115,7 @@ Sieben Sprachen: Deutsch, Englisch, Französisch, Niederländisch, Italienisch, 
 
 **Description complète :**
 
-Tabbo est un jeu qui aide les enfants de 6 à 12 ans à apprendre les tables de multiplication et la division jusqu'à 100. Coloré, dans le style des papiers découpés traditionnels polonais.
+Tabbo by Revers est un jeu qui aide les enfants de 6 à 12 ans à apprendre les tables de multiplication et la division jusqu'à 100. Coloré, dans le style des papiers découpés traditionnels polonais.
 
 CE QU'IL Y A DEDANS
 • Multiplication : 10 questions par partie, avec de grands boutons comme sur une calculatrice.
@@ -162,7 +162,7 @@ Sept langues : français, anglais, allemand, néerlandais, italien, espagnol et 
 
 **Beschrijving:**
 
-Tabbo is een spel waarmee kinderen van 6 tot 12 jaar de tafels van vermenigvuldiging en deelsommen tot 100 leren. Kleurrijk, in de stijl van Poolse volkskunst-knipwerk.
+Tabbo by Revers is een spel waarmee kinderen van 6 tot 12 jaar de tafels van vermenigvuldiging en deelsommen tot 100 leren. Kleurrijk, in de stijl van Poolse volkskunst-knipwerk.
 
 WAT ZIT ERIN
 • Keersommen: 10 vragen per ronde, met grote knoppen zoals op een rekenmachine.
@@ -209,7 +209,7 @@ Zeven talen: Nederlands, Engels, Duits, Frans, Italiaans, Spaans en Pools. De ap
 
 **Descrizione completa:**
 
-Tabbo è un gioco che aiuta i bambini dai 6 ai 12 anni a imparare le tabelline e le divisioni fino a 100. Colorato, nello stile della carta ritagliata popolare polacca.
+Tabbo by Revers è un gioco che aiuta i bambini dai 6 ai 12 anni a imparare le tabelline e le divisioni fino a 100. Colorato, nello stile della carta ritagliata popolare polacca.
 
 COSA C'È DENTRO
 • Moltiplicazioni: 10 domande a partita, con grandi tasti come su una calcolatrice.
@@ -256,7 +256,7 @@ Sette lingue: italiano, inglese, tedesco, francese, olandese, spagnolo e polacco
 
 **Descripción completa:**
 
-Tabbo es un juego con el que niños y niñas de 6 a 12 años aprenden las tablas de multiplicar y la división hasta 100. De colores, al estilo del papel recortado popular polaco.
+Tabbo by Revers es un juego con el que niños y niñas de 6 a 12 años aprenden las tablas de multiplicar y la división hasta 100. De colores, al estilo del papel recortado popular polaco.
 
 QUÉ HAY DENTRO
 • Multiplicar: 10 preguntas por ronda, con botones grandes como en una calculadora.

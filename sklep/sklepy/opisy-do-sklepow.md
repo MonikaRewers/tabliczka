@@ -32,7 +32,7 @@ Tabliczka mnożenia i dzielenia jako kolorowa gra. Mapa mistrzostwa pokazuje, co
 
 ## Pełny opis (oba sklepy)
 
-Tabbo to gra, z którą dziecko w wieku 6–12 lat uczy się tabliczki mnożenia i dzielenia do 100. Kolorowa, w stylu polskich wycinanek ludowych.
+Tabbo by Revers to gra, z którą dziecko w wieku 6–12 lat uczy się tabliczki mnożenia i dzielenia do 100. Kolorowa, w stylu polskich wycinanek ludowych.
 
 CO JEST W ŚRODKU
 • Mnożenie: 10 pytań w rundzie, z dużymi przyciskami jak na kalkulatorze.
