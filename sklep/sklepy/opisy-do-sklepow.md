@@ -99,3 +99,7 @@ The app is a multiplication and division trainer for children aged 6–12. It co
 | `google-grafika-1024x500.png` | Grafika główna (Feature graphic) w Google Play |
 
 Ikona 1024 × 1024 dla Apple jest już wbudowana w projekt Xcode.
+
+## Inne języki
+
+Teksty po angielsku, niemiecku, francusku, holendersku, włosku i hiszpańsku są w pliku `opisy-jezyki.md`.
