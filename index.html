@@ -1001,7 +1001,6 @@ function press(k){
   else if(k==="ok"){if(G.input)check();return}
   else if(G.input.length<3)G.input+=k;
   const a=document.getElementById("ans");if(a)a.textContent=G.input||"?";
-  if(G.input.length>=String(G.q.ans).length&&+G.input===G.q.ans)check();
 }
 document.addEventListener("keydown",e=>{if(!G||!document.getElementById("qcard"))return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("del");else if(e.key==="Enter")press("ok")});
 
@@ -1211,13 +1210,11 @@ function tapCell(r,c,el){
 }
 function bPress(k){
   if(!B||!B.sel||B.lock)return;
-  const [r,c]=B.sel,ans=r*c;
   if(k==="del")B.input=B.input.slice(0,-1);
   else if(k==="ok"){if(B.input)bCheck();return}
   else if(B.input.length<3)B.input+=k;
   const s=app.querySelector(".board .c.sel");if(s)s.textContent=B.input||"?";
   const a=app.querySelector("#bq .ans");if(a)a.textContent=B.input||"?";
-  if(B.input.length>=String(ans).length&&+B.input===ans)bCheck();
 }
 function bCheck(){
   const p=me(),bd=p.board,[r,c]=B.sel,good=+B.input===r*c,key=fk(r,c);
