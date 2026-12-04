@@ -823,7 +823,11 @@ const isNew=!db.firstRun;
 if(!db.firstRun){db.firstRun=Date.now();save()}
 const isFull=()=>!!db.unlocked;
 const daysLeft=()=>Math.max(0,TRIAL_DAYS-Math.floor((Date.now()-db.firstRun)/864e5));
-const canPlay=m=>isFull()||promoOn()||(FREE_MODES.includes(m)&&(NATIVE||daysLeft()>0));
+/* Wersja próbna w aplikacji ze sklepu: włączona = 5 dni jak w przeglądarce, wyłączona = mnożenie za darmo na zawsze. */
+const STORE_TRIAL={android:true,ios:false};
+const storeTrial=()=>NATIVE&&!!STORE_TRIAL[window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()];
+const freeForever=()=>NATIVE&&!storeTrial();
+const canPlay=m=>isFull()||promoOn()||(FREE_MODES.includes(m)&&(freeForever()||daysLeft()>0));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 
 /* ===== LICZNIK WEJŚĆ (GoatCounter) =====
@@ -965,7 +969,7 @@ function vHome(){
     const u=document.createElement("button");u.className="big alt";u.textContent="Zostaw na zawsze za "+PRICE;u.onclick=vUnlock;app.appendChild(u);
   }else if(!isFull()){const u=document.createElement("button");u.className="big";u.textContent=NATIVE?L.unlockAll:L.unlockAllFor(PRICE);u.onclick=vUnlock;app.appendChild(u);
     if(promoSoon()){const b=document.createElement("p");b.className="note";b.innerHTML="🎉 <b>20 listopada: Dzień Tabliczki Mnożenia.</b> Od 20 do 26 listopada cała aplikacja za darmo!";app.appendChild(b)}
-    const n=document.createElement("p");n.className="note";const d=daysLeft();n.textContent=NATIVE?L.trialNative:d>0?L.trialLeft(d):L.trialOver;app.appendChild(n)}
+    const n=document.createElement("p");n.className="note";const d=daysLeft();n.textContent=freeForever()?L.trialNative:d>0?L.trialLeft(d):NATIVE?L.trialOverUnlock:L.trialOver;app.appendChild(n)}
   app.querySelector("#board").onclick=()=>canPlay("mul")?vBoard():vUnlock();app.querySelector("#zoo").onclick=vZoo;app.querySelector("#map").onclick=vMap;app.querySelector("#rec").onclick=vRecords;
 }
 
@@ -1317,7 +1321,7 @@ function vStoreUnlock(){
   const back=()=>{afterUnlock=null;me()?vHome():vProfiles()};
   app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.fullVersion}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
-   <p style="margin:0;font-size:1.1rem">${L.storeText} <b>${L.oneFeeStore}</b> ${L.noAds}</p>
+   <p style="margin:0;font-size:1.1rem">${freeForever()?L.storeText:daysLeft()>0?L.unlockMore:L.trialOverUnlock} <b>${L.oneFeeStore}</b> ${L.noAds}</p>
    <button class="big" id="buy">${storePrice?L.buyFullFor(esc(storePrice)):L.buyFull}</button>
    <button class="big alt" id="restore">${L.restore}</button>
    <p id="msg" style="margin:0;min-height:1.4em;font-weight:800"></p>

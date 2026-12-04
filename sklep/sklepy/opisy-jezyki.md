@@ -50,8 +50,8 @@ SAFE FOR CHILDREN
 • Works offline.
 • Purchases are protected by a parental gate.
 
-FREE AND FULL VERSION
-Multiplying is free, for ever. One payment unlocks dividing, mixed mode and beat the clock, with no subscription.
+5 DAYS FREE, THEN ONE PAYMENT
+Try multiplying free for 5 days. One payment unlocks the whole app for good: multiplying, dividing, mixed mode and beat the clock, with no subscription.
 
 Seven languages: English, German, French, Dutch, Italian, Spanish and Polish. The app picks the phone's language automatically.
 
@@ -98,7 +98,7 @@ SICHER FÜR KINDER
 • Käufe sind durch eine Elternsperre geschützt.
 
 KOSTENLOS UND VOLLVERSION
-Malnehmen ist kostenlos, für immer. Eine einmalige Zahlung schaltet Teilen, Gemischt und Gegen die Uhr frei, ohne Abo.
+Malnehmen 5 Tage kostenlos testen. Eine einmalige Zahlung schaltet die ganze App für immer frei: Malnehmen, Teilen, Gemischt und Gegen die Uhr, ohne Abo.
 
 Sieben Sprachen: Deutsch, Englisch, Französisch, Niederländisch, Italienisch, Spanisch und Polnisch. Die App nimmt automatisch die Sprache des Handys.
 
@@ -145,7 +145,7 @@ SÛR POUR LES ENFANTS
 • Les achats sont protégés par un contrôle parental.
 
 GRATUIT ET VERSION COMPLÈTE
-La multiplication est gratuite, pour toujours. Un seul paiement débloque la division, le mélange et le chrono, sans abonnement.
+Essaie la multiplication gratuitement pendant 5 jours. Un seul paiement débloque toute l'application pour toujours : multiplication, division, mélange et chrono, sans abonnement.
 
 Sept langues : français, anglais, allemand, néerlandais, italien, espagnol et polonais. L'application choisit automatiquement la langue du téléphone.
 
@@ -192,7 +192,7 @@ VEILIG VOOR KINDEREN
 • Aankopen zijn beveiligd met een ouderslot.
 
 GRATIS EN VOLLEDIGE VERSIE
-Keersommen zijn gratis, voor altijd. Eén betaling ontgrendelt deelsommen, gemengd en tegen de klok, zonder abonnement.
+Probeer keersommen 5 dagen gratis. Eén betaling ontgrendelt de hele app voor altijd: keersommen, deelsommen, gemengd en tegen de klok, zonder abonnement.
 
 Zeven talen: Nederlands, Engels, Duits, Frans, Italiaans, Spaans en Pools. De app kiest automatisch de taal van de telefoon.
 
@@ -239,7 +239,7 @@ SICURO PER I BAMBINI
 • Gli acquisti sono protetti da un controllo per i genitori.
 
 GRATIS E VERSIONE COMPLETA
-Le moltiplicazioni sono gratis, per sempre. Un solo pagamento sblocca divisioni, miste e gioco a tempo, senza abbonamento.
+Prova le moltiplicazioni gratis per 5 giorni. Un solo pagamento sblocca tutta l'app per sempre: moltiplicazioni, divisioni, miste e gioco a tempo, senza abbonamento.
 
 Sette lingue: italiano, inglese, tedesco, francese, olandese, spagnolo e polacco. L'app sceglie da sola la lingua del telefono.
 
@@ -286,6 +286,6 @@ SEGURO PARA NIÑOS
 • Las compras están protegidas por un control parental.
 
 GRATIS Y VERSIÓN COMPLETA
-Multiplicar es gratis, para siempre. Un solo pago desbloquea dividir, mezcla y contrarreloj, sin suscripción.
+Prueba multiplicar gratis durante 5 días. Un solo pago desbloquea toda la app para siempre: multiplicar, dividir, mezcla y contrarreloj, sin suscripción.
 
 Siete idiomas: español, inglés, alemán, francés, neerlandés, italiano y polaco. La app elige automáticamente el idioma del teléfono.
