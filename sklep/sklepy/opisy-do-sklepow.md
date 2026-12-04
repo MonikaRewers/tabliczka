@@ -55,8 +55,8 @@ BEZPIECZNIE DLA DZIECI
 • Działa bez internetu.
 • Zakup jest chroniony bramką dla rodzica.
 
-ZA DARMO I W PEŁNEJ WERSJI
-Mnożenie jest za darmo, na zawsze. Jedna opłata odblokowuje dzielenie, tryb mieszany i grę na czas, bez abonamentu.
+5 DNI ZA DARMO, POTEM JEDNA OPŁATA
+Mnożenie można wypróbować za darmo przez 5 dni. Jedna opłata odblokowuje całą aplikację na zawsze: mnożenie, dzielenie, tryb mieszany i grę na czas, bez abonamentu.
 
 ## Słowa kluczowe (App Store, do 100 znaków, po przecinku)
 
@@ -69,8 +69,8 @@ tabliczka,mnożenie,dzielenie,matematyka,szkoła,nauka,dzieci,liczenie,klasa 2,k
 | Identyfikator produktu | `pelna_wersja` (dokładnie tak, małymi literami, z podkreślnikiem) |
 | Typ | Apple: Non-Consumable (niekonsumpcyjny). Google: produkt jednorazowy (one-time product) |
 | Nazwa | Pełna wersja |
-| Opis | Odblokowuje dzielenie, tryb mieszany i grę na czas. Na zawsze. |
-| Cena | 9,99 zł (lub inna, którą wybierzesz) |
+| Opis | Odblokowuje całą aplikację na zawsze: mnożenie, dzielenie, tryb mieszany i grę na czas. |
+| Cena | Apple: 19,99 zł (najbliższy próg cenowy). Google: 19,90 zł. Jednorazowo, dostęp na zawsze. To cena na start; później można ją podnieść w App Store Connect i Google Play Console bez nowej wersji aplikacji. |
 
 ## Uwagi dla recenzenta Apple (App Review Information → Notes)
 
