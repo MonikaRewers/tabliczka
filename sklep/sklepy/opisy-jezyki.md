@@ -17,7 +17,7 @@ Limity znaków: nazwa i podtytuł do 30, krótki opis (Google) do 80, tekst prom
 **Short description (Google Play):** Times tables and division as a game for kids aged 6–12. No ads.
 **Promotional text (App Store):** Times tables and division as a colourful game. The mastery map shows what to practise next, and great rounds win animals for the zoo. No ads.
 **Keywords (App Store):** times tables,multiplication,division,maths,math,school,kids,learning,year 3,grade 3,educational game
-**In-app purchase:** Full version. Unlocks dividing, mixed mode and beat the clock. For ever.
+**In-app purchase:** Full version. Unlocks the whole game: multiplying, dividing, mixed mode, beat the clock and the 10×10 board. For ever.
 
 **Full description:**
 
@@ -50,8 +50,8 @@ SAFE FOR CHILDREN
 • Works offline.
 • Purchases are protected by a parental gate.
 
-FREE AND FULL VERSION
-Multiplying is free, for ever. One payment unlocks dividing, mixed mode and beat the clock, with no subscription.
+5 DAYS FREE, THEN ONE PAYMENT
+Try the whole game free for 5 days. Then one payment unlocks everything for ever, with no subscription.
 
 Seven languages: English, German, French, Dutch, Italian, Spanish and Polish. The app picks the phone's language automatically.
 
@@ -64,7 +64,7 @@ Seven languages: English, German, French, Dutch, Italian, Spanish and Polish. Th
 **Kurzbeschreibung (Google Play):** Das Einmaleins und Teilen als Spiel für Kinder von 6 bis 12. Ohne Werbung.
 **Werbetext (App Store):** Das Einmaleins und Teilen als buntes Spiel. Die Meisterkarte zeigt, was noch zu üben ist, und für gute Runden gibt es Tiere für den Zoo. Ohne Werbung.
 **Schlüsselwörter (App Store):** einmaleins,malnehmen,multiplikation,division,teilen,mathe,grundschule,kinder,lernen,klasse 2
-**In-App-Kauf:** Vollversion. Schaltet Teilen, Gemischt und Gegen die Uhr frei. Für immer.
+**In-App-Kauf:** Vollversion. Schaltet das ganze Spiel frei: Malnehmen, Teilen, Gemischt, Gegen die Uhr und das 10×10-Brett. Für immer.
 
 **Beschreibung:**
 
@@ -97,8 +97,8 @@ SICHER FÜR KINDER
 • Funktioniert ohne Internet.
 • Käufe sind durch eine Elternsperre geschützt.
 
-KOSTENLOS UND VOLLVERSION
-Malnehmen ist kostenlos, für immer. Eine einmalige Zahlung schaltet Teilen, Gemischt und Gegen die Uhr frei, ohne Abo.
+5 TAGE GRATIS, DANN EINMAL ZAHLEN
+Teste das ganze Spiel 5 Tage kostenlos. Danach schaltet eine einmalige Zahlung alles für immer frei, ohne Abo.
 
 Sieben Sprachen: Deutsch, Englisch, Französisch, Niederländisch, Italienisch, Spanisch und Polnisch. Die App nimmt automatisch die Sprache des Handys.
 
@@ -111,7 +111,7 @@ Sieben Sprachen: Deutsch, Englisch, Französisch, Niederländisch, Italienisch, 
 **Description courte (Google Play) :** Tables de multiplication et division en jeu pour les 6–12 ans. Sans pub.
 **Texte promotionnel (App Store) :** Les tables de multiplication et la division en jeu coloré. La carte des champions montre quoi revoir, et chaque belle partie fait gagner un animal. Sans pub.
 **Mots-clés (App Store) :** tables,multiplication,division,maths,calcul,école,CE1,CE2,enfants,apprendre,jeu éducatif
-**Achat intégré :** Version complète. Débloque la division, le mélange et le chrono. Pour toujours.
+**Achat intégré :** Version complète. Débloque tout le jeu : multiplication, division, mélange, chrono et grille 10×10. Pour toujours.
 
 **Description complète :**
 
@@ -144,8 +144,8 @@ SÛR POUR LES ENFANTS
 • Fonctionne sans internet.
 • Les achats sont protégés par un contrôle parental.
 
-GRATUIT ET VERSION COMPLÈTE
-La multiplication est gratuite, pour toujours. Un seul paiement débloque la division, le mélange et le chrono, sans abonnement.
+5 JOURS GRATUITS, PUIS UN SEUL PAIEMENT
+Essaie tout le jeu gratuitement pendant 5 jours. Ensuite, un seul paiement débloque tout pour toujours, sans abonnement.
 
 Sept langues : français, anglais, allemand, néerlandais, italien, espagnol et polonais. L'application choisit automatiquement la langue du téléphone.
 
@@ -158,7 +158,7 @@ Sept langues : français, anglais, allemand, néerlandais, italien, espagnol et 
 **Korte beschrijving (Google Play):** Tafels en deelsommen als spel voor kinderen van 6–12 jaar. Zonder reclame.
 **Promotietekst (App Store):** De tafels en deelsommen als kleurrijk spel. De kampioenskaart laat zien wat je nog moet oefenen, en goede rondjes leveren dieren op. Zonder reclame.
 **Trefwoorden (App Store):** tafels,keersommen,deelsommen,rekenen,school,groep 4,groep 5,kinderen,leren,tafeldiploma
-**In-app-aankoop:** Volledige versie. Ontgrendelt deelsommen, gemengd en tegen de klok. Voor altijd.
+**In-app-aankoop:** Volledige versie. Ontgrendelt het hele spel: keersommen, deelsommen, gemengd, tegen de klok en het 10×10-bord. Voor altijd.
 
 **Beschrijving:**
 
@@ -191,8 +191,8 @@ VEILIG VOOR KINDEREN
 • Werkt zonder internet.
 • Aankopen zijn beveiligd met een ouderslot.
 
-GRATIS EN VOLLEDIGE VERSIE
-Keersommen zijn gratis, voor altijd. Eén betaling ontgrendelt deelsommen, gemengd en tegen de klok, zonder abonnement.
+5 DAGEN GRATIS, DAN ÉÉN BETALING
+Probeer het hele spel 5 dagen gratis. Daarna ontgrendelt één betaling alles voor altijd, zonder abonnement.
 
 Zeven talen: Nederlands, Engels, Duits, Frans, Italiaans, Spaans en Pools. De app kiest automatisch de taal van de telefoon.
 
@@ -205,7 +205,7 @@ Zeven talen: Nederlands, Engels, Duits, Frans, Italiaans, Spaans en Pools. De ap
 **Descrizione breve (Google Play):** Tabelline e divisioni in un gioco per bambini da 6 a 12 anni. Senza pubblicità.
 **Testo promozionale (App Store):** Tabelline e divisioni in un gioco colorato. La mappa dei campioni mostra cosa ripassare e ogni partita super regala un animale per lo zoo. Senza pubblicità.
 **Parole chiave (App Store):** tabelline,moltiplicazioni,divisioni,matematica,scuola,primaria,bambini,imparare,gioco educativo
-**Acquisto in-app:** Versione completa. Sblocca divisioni, miste e gioco a tempo. Per sempre.
+**Acquisto in-app:** Versione completa. Sblocca tutto il gioco: moltiplicazioni, divisioni, miste, gioco a tempo e tabella 10×10. Per sempre.
 
 **Descrizione completa:**
 
@@ -238,8 +238,8 @@ SICURO PER I BAMBINI
 • Funziona senza internet.
 • Gli acquisti sono protetti da un controllo per i genitori.
 
-GRATIS E VERSIONE COMPLETA
-Le moltiplicazioni sono gratis, per sempre. Un solo pagamento sblocca divisioni, miste e gioco a tempo, senza abbonamento.
+5 GIORNI GRATIS, POI UN SOLO PAGAMENTO
+Prova tutto il gioco gratis per 5 giorni. Poi un solo pagamento sblocca tutto per sempre, senza abbonamento.
 
 Sette lingue: italiano, inglese, tedesco, francese, olandese, spagnolo e polacco. L'app sceglie da sola la lingua del telefono.
 
@@ -252,7 +252,7 @@ Sette lingue: italiano, inglese, tedesco, francese, olandese, spagnolo e polacco
 **Descripción breve (Google Play):** Las tablas de multiplicar y dividir jugando, niños de 6 a 12 años. Sin anuncios.
 **Texto promocional (App Store):** Las tablas de multiplicar y la división en un juego de colores. El mapa del campeón muestra qué practicar y cada buena ronda trae un animal al zoo. Sin anuncios.
 **Palabras clave (App Store):** tablas,multiplicar,dividir,matemáticas,colegio,primaria,niños,aprender,juego educativo
-**Compra integrada:** Versión completa. Desbloquea dividir, mezcla y contrarreloj. Para siempre.
+**Compra integrada:** Versión completa. Desbloquea todo el juego: multiplicar, dividir, mezcla, contrarreloj y tablero 10×10. Para siempre.
 
 **Descripción completa:**
 
@@ -285,7 +285,7 @@ SEGURO PARA NIÑOS
 • Funciona sin internet.
 • Las compras están protegidas por un control parental.
 
-GRATIS Y VERSIÓN COMPLETA
-Multiplicar es gratis, para siempre. Un solo pago desbloquea dividir, mezcla y contrarreloj, sin suscripción.
+5 DÍAS GRATIS, LUEGO UN SOLO PAGO
+Prueba todo el juego gratis durante 5 días. Después, un solo pago lo desbloquea todo para siempre, sin suscripción.
 
 Siete idiomas: español, inglés, alemán, francés, neerlandés, italiano y polaco. La app elige automáticamente el idioma del teléfono.
