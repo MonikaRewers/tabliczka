@@ -76,7 +76,7 @@ BEZPIECZNIE DLA DZIECI
 • Zakup jest chroniony bramką dla rodzica, więc dziecko niczego nie kupi przypadkiem.
 
 ZA DARMO I W PEŁNEJ WERSJI
-Mnożenie i plansza 10×10 są za darmo, na zawsze. Jedna opłata odblokowuje dzielenie, tryb mieszany i grę na czas. Płacisz tylko raz, bez abonamentu i bez ukrytych kosztów. Zakup działa na wszystkich urządzeniach z tym samym kontem Apple lub Google.
+Mnożenie i plansza 10×10 są za darmo, na zawsze. Całą resztę można wypróbować za darmo przez 5 dni. Jedna opłata odblokowuje dzielenie, tryb mieszany i grę na czas. Płacisz tylko raz, bez abonamentu i bez ukrytych kosztów. Zakup działa na wszystkich urządzeniach z tym samym kontem Apple lub Google.
 
 Mattaboo powstał w Polsce, z myślą o dzieciach, rodzicach i nauczycielach. Masz pytanie albo pomysł? Napisz: kontakt@revers.com.pl
 
@@ -94,9 +94,22 @@ mnożenie,dzielenie,matematyka,liczenie,szkoła,klasa,2,3,4,nauka,dzieci,gra,edu
 | Opis | Odblokowuje dzielenie, tryb mieszany i grę na czas. Na zawsze. |
 | Cena | Apple: 19,99 zł (najbliższy próg cenowy). Google: 19,90 zł. Jednorazowo, dostęp na zawsze. |
 
+## Zakup „5 dni za darmo” (tylko Apple)
+
+Na iPhonie próba 5 dni to darmowy zakup. Dzięki temu po usunięciu i ponownym zainstalowaniu aplikacji próba nie zaczyna się od nowa. Na Androidzie nie trzeba nic zakładać, aplikacja liczy 5 dni sama.
+
+| Pole | Wartość |
+|---|---|
+| Identyfikator produktu | `proba_5_dni` (dokładnie tak) |
+| Typ | Apple: Non-Consumable (niekonsumpcyjny) |
+| Nazwa referencyjna | 5-day trial |
+| Nazwa wyświetlana | 5 dni za darmo |
+| Opis | Wypróbuj dzielenie, tryb mieszany i grę na czas przez 5 dni. |
+| Cena | 0 zł (Free / bezpłatny) |
+
 ## Uwagi dla recenzenta Apple (App Review Information → Notes)
 
-The app is a multiplication and division trainer for children aged 6–12. It collects no data, has no ads, no analytics and no external links. Multiplication and the 10×10 board are free. The non-consumable in-app purchase "pelna_wersja" unlocks division, mixed mode and the timed game. Purchases and "Restore purchase" are behind a parental gate: the parent must solve a two-digit multiplication (for example 23 × 17), which is beyond the 1–10 times table the app teaches. To reach the purchase screen, create a player and tap "Dzielenie" or "Odblokuj wszystko".
+The app is a multiplication and division trainer for children aged 6–12. It collects no data, has no ads, no analytics and no external links. Multiplication and the 10×10 board are free. The non-consumable in-app purchase "pelna_wersja" unlocks division, mixed mode and the timed game. The free non-consumable "proba_5_dni" starts a 5-day free trial of these modes (it is free so the trial cannot be restarted by reinstalling the app). Purchases, the trial and "Restore purchase" are behind a parental gate: the parent must solve a two-digit multiplication (for example 23 × 17), which is beyond the 1–10 times table the app teaches. To reach the purchase screen, create a player and tap "Dzielenie" or "Odblokuj wszystko".
 
 ## Odpowiedzi do formularzy o danych
 
