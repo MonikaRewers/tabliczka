@@ -224,8 +224,8 @@ I18N.pl={
  exampleNote:"To przykładowy gracz z wypełnionymi wynikami. Dodaj własnego na ekranie „Zmień”.",
  addHome:"📲 Dodaj do ekranu głównego",
  unlockAll:"Odblokuj wszystko",unlockAllFor:p=>`Odblokuj wszystko za ${p}`,
- trialNative:"Mnożenie jest za darmo. Dzielenie, mieszane i gra na czas są w pełnej wersji.",
- trialTry:"Wypróbuj pełną wersję: 5 dni za darmo",trialOn:d=>`Pełna wersja na próbę: zostało ${d} ${d===1?"dzień":"dni"}.`,trialEnded:"Próba pełnej wersji się skończyła. Mnożenie i plansza zostają za darmo.",trialStarted:"Pełna wersja na próbę jest włączona na 5 dni. Baw się dobrze!",trialInfo:"Po 5 dniach aplikacja sama wraca do wersji darmowej. Nic nie płacisz.",
+ trialNative:"Wypróbuj całą grę przez 5 dni za darmo albo kup pełną wersję raz, na zawsze.",
+ trialTry:"Wypróbuj: 5 dni za darmo",trialOn:d=>`Pełna wersja na próbę: zostało ${d} ${d===1?"dzień":"dni"}.`,trialEnded:"Próba się skończyła. Żeby grać dalej, kup pełną wersję (raz, na zawsze).",trialStarted:"Pełna wersja na próbę jest włączona na 5 dni. Baw się dobrze!",trialInfo:"Po 5 dniach gra się zatrzyma. Nic nie płacisz, dopóki sam nie kupisz pełnej wersji.",
  trialLeft:d=>`Wersja próbna: mnożenie za darmo jeszcze przez ${d} ${d===1?"dzień":"dni"}.`,
  trialOver:"Wersja próbna się skończyła. Wpisz kod, żeby grać dalej.",
  end:"Zakończ",tts:"Czytanie na głos",del:"Usuń",streakRun:n=>`Seria: ${n} z rzędu!`,
@@ -262,7 +262,7 @@ I18N.pl={
  unlocked:"Gotowe! Wszystko odblokowane.",codeBad:"Ten kod nie pasuje. Sprawdź litery i cyfry i spróbuj jeszcze raz.",unlockBtn:"Odblokuj",
  codeNote:"Kod wpisujesz raz na każdym telefonie. Nie potrzebujesz konta ani internetu.",
  forParent:"Dla rodzica",gateText:"Pełną wersję kupuje dorosły. Poproś rodzica, żeby wpisał wynik działania:",result:"Wynik",gateWrong:"To nie jest poprawny wynik.",
- storeText:"Mnożenie jest za darmo. Pełna wersja odblokowuje dzielenie, tryb mieszany i grę na czas.",oneFeeStore:"Jedna opłata, na zawsze.",
+ storeText:"Pełna wersja otwiera całą grę: mnożenie, dzielenie, tryb mieszany, grę na czas i planszę 10×10.",oneFeeStore:"Jedna opłata, na zawsze.",
  buyFull:"Kup pełną wersję",buyFullFor:p=>`Kup pełną wersję za ${p}`,restore:"Przywróć zakup",
  restoreNote:"Pełna wersja kupiona wcześniej na tym samym koncie Apple lub Google? Stuknij „Przywróć zakup”.",
  connecting:"Łączę ze sklepem…",cancelled:"Zakup anulowany.",buyFail:"Nie udało się kupić. Spróbuj jeszcze raz.",
@@ -303,8 +303,8 @@ I18N.en={
  exampleNote:"This is a sample player with scores filled in. Add your own on the “Switch” screen.",
  addHome:"📲 Add to Home Screen",
  unlockAll:"Unlock everything",unlockAllFor:p=>`Unlock everything for ${p}`,
- trialNative:"Multiplying is free. Dividing, mixed and beat the clock are in the full version.",
- trialTry:"Try the full version: 5 days free",trialOn:d=>`Full version trial: ${d} ${d===1?"day":"days"} left.`,trialEnded:"The full version trial has ended. Multiplying and the board stay free.",trialStarted:"The full version trial is on for 5 days. Have fun!",trialInfo:"After 5 days the app goes back to the free version by itself. You pay nothing.",
+ trialNative:"Try the whole game free for 5 days, or buy the full version once, forever.",
+ trialTry:"Try it: 5 days free",trialOn:d=>`Full version trial: ${d} ${d===1?"day":"days"} left.`,trialEnded:"The trial has ended. To keep playing, buy the full version (once, forever).",trialStarted:"The full version trial is on for 5 days. Have fun!",trialInfo:"After 5 days the game stops. You pay nothing unless you buy the full version yourself.",
  trialLeft:d=>`Free trial: multiplying is free for ${d} more ${d===1?"day":"days"}.`,
  trialOver:"The free trial has ended. Enter a code to keep playing.",
  end:"Finish",tts:"Read aloud",del:"Delete",streakRun:n=>`${n} in a row!`,
@@ -341,7 +341,7 @@ I18N.en={
  unlocked:"Done! Everything is unlocked.",codeBad:"That code doesn't match. Check the letters and numbers and try again.",unlockBtn:"Unlock",
  codeNote:"Enter the code once on each phone. No account or internet needed.",
  forParent:"For grown-ups",gateText:"The full version is bought by an adult. Ask a parent to type in the answer:",result:"Answer",gateWrong:"That's not the right answer.",
- storeText:"Multiplying is free. The full version unlocks dividing, mixed mode and beat the clock.",oneFeeStore:"One payment, for ever.",
+ storeText:"The full version opens the whole game: multiplying, dividing, mixed, beat the clock and the 10×10 board.",oneFeeStore:"One payment, for ever.",
  buyFull:"Buy the full version",buyFullFor:p=>`Buy the full version for ${p}`,restore:"Restore purchase",
  restoreNote:"Bought the full version before on the same Apple or Google account? Tap “Restore purchase”.",
  connecting:"Connecting to the store…",cancelled:"Purchase cancelled.",buyFail:"The purchase didn't work. Please try again.",
@@ -381,8 +381,8 @@ I18N.de={
  exampleNote:"Das ist ein Beispielspieler mit ausgefüllten Ergebnissen. Lege deinen eigenen unter „Wechseln“ an.",
  addHome:"📲 Zum Home-Bildschirm",
  unlockAll:"Alles freischalten",unlockAllFor:p=>`Alles freischalten für ${p}`,
- trialNative:"Malnehmen ist kostenlos. Teilen, Gemischt und Gegen die Uhr gibt es in der Vollversion.",
- trialTry:"Vollversion testen: 5 Tage gratis",trialOn:d=>`Testphase der Vollversion: noch ${d} ${d===1?"Tag":"Tage"}.`,trialEnded:"Die Testphase ist vorbei. Malnehmen und das Spielbrett bleiben kostenlos.",trialStarted:"Die Vollversion ist 5 Tage lang zum Testen freigeschaltet. Viel Spaß!",trialInfo:"Nach 5 Tagen wechselt die App von selbst zur kostenlosen Version. Du zahlst nichts.",
+ trialNative:"Teste das ganze Spiel 5 Tage gratis oder kaufe die Vollversion einmal, für immer.",
+ trialTry:"Testen: 5 Tage gratis",trialOn:d=>`Testphase der Vollversion: noch ${d} ${d===1?"Tag":"Tage"}.`,trialEnded:"Die Testphase ist vorbei. Um weiterzuspielen, kaufe die Vollversion (einmal, für immer).",trialStarted:"Die Vollversion ist 5 Tage lang zum Testen freigeschaltet. Viel Spaß!",trialInfo:"Nach 5 Tagen stoppt das Spiel. Du zahlst nichts, solange du die Vollversion nicht selbst kaufst.",
  trialLeft:d=>`Testversion: Malnehmen noch ${d} ${d===1?"Tag":"Tage"} kostenlos.`,
  trialOver:"Die Testversion ist abgelaufen. Gib einen Code ein, um weiterzuspielen.",
  end:"Beenden",tts:"Vorlesen",del:"Löschen",streakRun:n=>`${n} richtig hintereinander!`,
@@ -419,7 +419,7 @@ I18N.de={
  unlocked:"Fertig! Alles ist freigeschaltet.",codeBad:"Dieser Code passt nicht. Prüfe Buchstaben und Zahlen und versuche es noch einmal.",unlockBtn:"Freischalten",
  codeNote:"Den Code gibst du auf jedem Handy einmal ein. Du brauchst kein Konto und kein Internet.",
  forParent:"Für Eltern",gateText:"Die Vollversion kauft ein Erwachsener. Bitte deine Eltern, das Ergebnis einzugeben:",result:"Ergebnis",gateWrong:"Das ist nicht das richtige Ergebnis.",
- storeText:"Malnehmen ist kostenlos. Die Vollversion schaltet Teilen, Gemischt und Gegen die Uhr frei.",oneFeeStore:"Einmal zahlen, für immer.",
+ storeText:"Die Vollversion öffnet das ganze Spiel: Malnehmen, Teilen, Gemischt, Gegen die Uhr und das 10×10-Brett.",oneFeeStore:"Einmal zahlen, für immer.",
  buyFull:"Vollversion kaufen",buyFullFor:p=>`Vollversion kaufen für ${p}`,restore:"Kauf wiederherstellen",
  restoreNote:"Vollversion schon mit demselben Apple- oder Google-Konto gekauft? Tippe auf „Kauf wiederherstellen“.",
  connecting:"Verbinde mit dem Store…",cancelled:"Kauf abgebrochen.",buyFail:"Der Kauf hat nicht geklappt. Versuche es noch einmal.",
@@ -459,8 +459,8 @@ I18N.fr={
  exampleNote:"Voici un joueur d'exemple avec des résultats déjà remplis. Ajoute le tien avec « Changer ».",
  addHome:"📲 Ajouter à l'écran d'accueil",
  unlockAll:"Tout débloquer",unlockAllFor:p=>`Tout débloquer pour ${p}`,
- trialNative:"La multiplication est gratuite. La division, le mélange et le chrono sont dans la version complète.",
- trialTry:"Essaie la version complète : 5 jours gratuits",trialOn:d=>`Essai de la version complète : encore ${d} ${d===1?"jour":"jours"}.`,trialEnded:"L\'essai de la version complète est terminé. La multiplication et la grille restent gratuites.",trialStarted:"La version complète est activée à l\'essai pour 5 jours. Amuse-toi bien !",trialInfo:"Après 5 jours, l\'application revient seule à la version gratuite. Tu ne paies rien.",
+ trialNative:"Essaie tout le jeu gratuitement pendant 5 jours, ou achète la version complète une fois pour toujours.",
+ trialTry:"Essayer : 5 jours gratuits",trialOn:d=>`Essai de la version complète : encore ${d} ${d===1?"jour":"jours"}.`,trialEnded:"L\'essai est terminé. Pour continuer à jouer, achète la version complète (une fois, pour toujours).",trialStarted:"La version complète est activée à l\'essai pour 5 jours. Amuse-toi bien !",trialInfo:"Après 5 jours, le jeu s\'arrête. Tu ne paies rien tant que tu n\'achètes pas toi-même la version complète.",
  trialLeft:d=>`Version d'essai : multiplication gratuite encore ${d} jour${d===1?"":"s"}.`,
  trialOver:"La version d'essai est terminée. Entre un code pour continuer à jouer.",
  end:"Terminer",tts:"Lecture à voix haute",del:"Effacer",streakRun:n=>`${n} d'affilée !`,
@@ -497,7 +497,7 @@ I18N.fr={
  unlocked:"C'est fait ! Tout est débloqué.",codeBad:"Ce code ne correspond pas. Vérifie les lettres et les chiffres et réessaie.",unlockBtn:"Débloquer",
  codeNote:"Tu entres le code une seule fois sur chaque téléphone. Pas besoin de compte ni d'internet.",
  forParent:"Pour les parents",gateText:"La version complète est achetée par un adulte. Demande à un parent d'écrire le résultat :",result:"Résultat",gateWrong:"Ce n'est pas le bon résultat.",
- storeText:"La multiplication est gratuite. La version complète débloque la division, le mélange et le chrono.",oneFeeStore:"Un seul paiement, pour toujours.",
+ storeText:"La version complète ouvre tout le jeu : multiplication, division, mélange, chrono et la grille 10×10.",oneFeeStore:"Un seul paiement, pour toujours.",
  buyFull:"Acheter la version complète",buyFullFor:p=>`Acheter la version complète pour ${p}`,restore:"Restaurer l'achat",
  restoreNote:"Version complète déjà achetée avec le même compte Apple ou Google ? Touche « Restaurer l'achat ».",
  connecting:"Connexion à la boutique…",cancelled:"Achat annulé.",buyFail:"L'achat n'a pas fonctionné. Réessaie.",
@@ -537,8 +537,8 @@ I18N.nl={
  exampleNote:"Dit is een voorbeeldspeler met ingevulde scores. Maak je eigen speler via „Wissel”.",
  addHome:"📲 Zet op beginscherm",
  unlockAll:"Alles ontgrendelen",unlockAllFor:p=>`Alles ontgrendelen voor ${p}`,
- trialNative:"Keersommen zijn gratis. Deelsommen, gemengd en tegen de klok zitten in de volledige versie.",
- trialTry:"Probeer de volledige versie: 5 dagen gratis",trialOn:d=>`Proefversie: nog ${d} ${d===1?"dag":"dagen"}.`,trialEnded:"De proefperiode is voorbij. Keersommen en het bord blijven gratis.",trialStarted:"De volledige versie staat 5 dagen aan om te proberen. Veel plezier!",trialInfo:"Na 5 dagen gaat de app vanzelf terug naar de gratis versie. Je betaalt niets.",
+ trialNative:"Probeer het hele spel 5 dagen gratis, of koop de volledige versie één keer, voor altijd.",
+ trialTry:"Proberen: 5 dagen gratis",trialOn:d=>`Proefversie: nog ${d} ${d===1?"dag":"dagen"}.`,trialEnded:"De proefperiode is voorbij. Koop de volledige versie om verder te spelen (één keer, voor altijd).",trialStarted:"De volledige versie staat 5 dagen aan om te proberen. Veel plezier!",trialInfo:"Na 5 dagen stopt het spel. Je betaalt niets, tenzij je zelf de volledige versie koopt.",
  trialLeft:d=>`Proefversie: keersommen nog ${d} ${d===1?"dag":"dagen"} gratis.`,
  trialOver:"De proefversie is voorbij. Vul een code in om verder te spelen.",
  end:"Stoppen",tts:"Voorlezen",del:"Wissen",streakRun:n=>`${n} op rij goed!`,
@@ -575,7 +575,7 @@ I18N.nl={
  unlocked:"Klaar! Alles is ontgrendeld.",codeBad:"Deze code klopt niet. Controleer de letters en cijfers en probeer het opnieuw.",unlockBtn:"Ontgrendelen",
  codeNote:"Je vult de code één keer in op elke telefoon. Geen account of internet nodig.",
  forParent:"Voor ouders",gateText:"De volledige versie wordt door een volwassene gekocht. Vraag een ouder om de uitkomst in te vullen:",result:"Uitkomst",gateWrong:"Dat is niet de goede uitkomst.",
- storeText:"Keersommen zijn gratis. De volledige versie ontgrendelt deelsommen, gemengd en tegen de klok.",oneFeeStore:"Eén keer betalen, voor altijd.",
+ storeText:"De volledige versie opent het hele spel: keersommen, deelsommen, gemengd, tegen de klok en het 10×10-bord.",oneFeeStore:"Eén keer betalen, voor altijd.",
  buyFull:"Koop de volledige versie",buyFullFor:p=>`Koop de volledige versie voor ${p}`,restore:"Aankoop herstellen",
  restoreNote:"De volledige versie al gekocht met hetzelfde Apple- of Google-account? Tik op „Aankoop herstellen”.",
  connecting:"Verbinden met de winkel…",cancelled:"Aankoop geannuleerd.",buyFail:"Kopen is niet gelukt. Probeer het nog een keer.",
@@ -615,8 +615,8 @@ I18N.it={
  exampleNote:"Questo è un giocatore di esempio con i risultati già inseriti. Aggiungi il tuo dalla schermata «Cambia».",
  addHome:"📲 Aggiungi alla schermata Home",
  unlockAll:"Sblocca tutto",unlockAllFor:p=>`Sblocca tutto per ${p}`,
- trialNative:"Le moltiplicazioni sono gratis. Divisioni, miste e a tempo sono nella versione completa.",
- trialTry:"Prova la versione completa: 5 giorni gratis",trialOn:d=>`Prova della versione completa: ancora ${d} ${d===1?"giorno":"giorni"}.`,trialEnded:"La prova della versione completa è finita. Moltiplicazioni e tabellone restano gratis.",trialStarted:"La versione completa è attiva in prova per 5 giorni. Buon divertimento!",trialInfo:"Dopo 5 giorni l\'app torna da sola alla versione gratuita. Non paghi nulla.",
+ trialNative:"Prova tutto il gioco gratis per 5 giorni, oppure compra la versione completa una volta, per sempre.",
+ trialTry:"Prova: 5 giorni gratis",trialOn:d=>`Prova della versione completa: ancora ${d} ${d===1?"giorno":"giorni"}.`,trialEnded:"La prova è finita. Per continuare a giocare, compra la versione completa (una volta, per sempre).",trialStarted:"La versione completa è attiva in prova per 5 giorni. Buon divertimento!",trialInfo:"Dopo 5 giorni il gioco si ferma. Non paghi nulla finché non compri tu la versione completa.",
  trialLeft:d=>`Versione di prova: moltiplicazioni gratis ancora per ${d} ${d===1?"giorno":"giorni"}.`,
  trialOver:"La versione di prova è finita. Inserisci un codice per continuare a giocare.",
  end:"Fine",tts:"Lettura ad alta voce",del:"Cancella",streakRun:n=>`${n} di fila!`,
@@ -653,7 +653,7 @@ I18N.it={
  unlocked:"Fatto! Tutto sbloccato.",codeBad:"Questo codice non va bene. Controlla lettere e numeri e riprova.",unlockBtn:"Sblocca",
  codeNote:"Il codice si inserisce una volta su ogni telefono. Non servono account né internet.",
  forParent:"Per i genitori",gateText:"La versione completa la compra un adulto. Chiedi a un genitore di scrivere il risultato:",result:"Risultato",gateWrong:"Non è il risultato giusto.",
- storeText:"Le moltiplicazioni sono gratis. La versione completa sblocca divisioni, miste e gioco a tempo.",oneFeeStore:"Un solo pagamento, per sempre.",
+ storeText:"La versione completa apre tutto il gioco: moltiplicazioni, divisioni, misto, contro il tempo e la tabella 10×10.",oneFeeStore:"Un solo pagamento, per sempre.",
  buyFull:"Compra la versione completa",buyFullFor:p=>`Compra la versione completa a ${p}`,restore:"Ripristina acquisto",
  restoreNote:"Versione completa già comprata con lo stesso account Apple o Google? Tocca «Ripristina acquisto».",
  connecting:"Collegamento allo store…",cancelled:"Acquisto annullato.",buyFail:"L'acquisto non è riuscito. Riprova.",
@@ -693,8 +693,8 @@ I18N.es={
  exampleNote:"Este es un jugador de ejemplo con resultados ya rellenados. Añade el tuyo en la pantalla «Cambiar».",
  addHome:"📲 Añadir a pantalla de inicio",
  unlockAll:"Desbloquear todo",unlockAllFor:p=>`Desbloquear todo por ${p}`,
- trialNative:"Multiplicar es gratis. Dividir, mezcla y contrarreloj están en la versión completa.",
- trialTry:"Prueba la versión completa: 5 días gratis",trialOn:d=>`Prueba de la versión completa: quedan ${d} ${d===1?"día":"días"}.`,trialEnded:"La prueba de la versión completa ha terminado. Multiplicar y el tablero siguen gratis.",trialStarted:"La versión completa está activada de prueba durante 5 días. ¡Que te diviertas!",trialInfo:"Después de 5 días la app vuelve sola a la versión gratuita. No pagas nada.",
+ trialNative:"Prueba todo el juego gratis durante 5 días o compra la versión completa una vez, para siempre.",
+ trialTry:"Pruébalo: 5 días gratis",trialOn:d=>`Prueba de la versión completa: quedan ${d} ${d===1?"día":"días"}.`,trialEnded:"La prueba ha terminado. Para seguir jugando, compra la versión completa (una vez, para siempre).",trialStarted:"La versión completa está activada de prueba durante 5 días. ¡Que te diviertas!",trialInfo:"Después de 5 días el juego se detiene. No pagas nada a menos que compres tú la versión completa.",
  trialLeft:d=>`Versión de prueba: multiplicar gratis ${d===1?"un día más":`${d} días más`}.`,
  trialOver:"La versión de prueba ha terminado. Escribe un código para seguir jugando.",
  end:"Terminar",tts:"Leer en voz alta",del:"Borrar",streakRun:n=>`¡${n} seguidas!`,
@@ -731,7 +731,7 @@ I18N.es={
  unlocked:"¡Listo! Todo desbloqueado.",codeBad:"Este código no es válido. Revisa las letras y los números e inténtalo de nuevo.",unlockBtn:"Desbloquear",
  codeNote:"El código se escribe una vez en cada teléfono. No necesitas cuenta ni internet.",
  forParent:"Para adultos",gateText:"La versión completa la compra un adulto. Pide a tu madre o tu padre que escriba el resultado:",result:"Resultado",gateWrong:"Ese no es el resultado correcto.",
- storeText:"Multiplicar es gratis. La versión completa desbloquea dividir, mezcla y contrarreloj.",oneFeeStore:"Un solo pago, para siempre.",
+ storeText:"La versión completa abre todo el juego: multiplicar, dividir, mixto, contra reloj y el tablero 10×10.",oneFeeStore:"Un solo pago, para siempre.",
  buyFull:"Comprar la versión completa",buyFullFor:p=>`Comprar la versión completa por ${p}`,restore:"Restaurar compra",
  restoreNote:"¿Ya compraste la versión completa con la misma cuenta de Apple o Google? Toca «Restaurar compra».",
  connecting:"Conectando con la tienda…",cancelled:"Compra cancelada.",buyFail:"No se pudo comprar. Inténtalo otra vez.",
@@ -836,7 +836,7 @@ const NATIVE_TRIAL_DAYS=5,TRIAL_ID="proba_5_dni";
 const trialUsed=()=>!!db.trialStart;
 const trialDaysLeft=()=>db.trialStart?Math.max(0,Math.ceil((db.trialStart+NATIVE_TRIAL_DAYS*864e5-Date.now())/864e5)):0;
 const trialOn=()=>NATIVE&&trialDaysLeft()>0;
-const canPlay=m=>isFull()||promoOn()||trialOn()||(FREE_MODES.includes(m)&&(NATIVE||daysLeft()>0));
+const canPlay=m=>isFull()||promoOn()||trialOn()||(!NATIVE&&FREE_MODES.includes(m)&&daysLeft()>0);   // aplikacja: po 5 dniach nic nie jest za darmo
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 
 /* ===== LICZNIK WEJŚĆ (GoatCounter) =====
@@ -956,11 +956,11 @@ function vHome(){
   const p=me();setStyle();
   app.innerHTML=`<div class="top"><h1>${L.hello(esc(p.name.replace("Przykład: ","")))}${p.style==="mistrz"?`<br><span class="rank">${L.rank}: ${rank(p)}</span>`:""}</h1><button class="who" id="sw">${avatar(p,36)}<span>${L.change}</span></button></div>
   <div class="modes">
-   <button class="mode" data-m="mul" style="background:var(--red)"><span class="sym">×</span><b>${L.mul}</b><small>${L.q10}</small></button>
+   <button class="mode" data-m="mul" style="background:var(--red)"><span class="sym">×</span><b>${L.mul}</b><small>${lockTag("mul")||L.q10}</small></button>
    <button class="mode" data-m="div" style="background:var(--blue)"><span class="sym">${L.divSym}</span><b>${L.div}</b><small>${lockTag("div")||L.q10}</small></button>
    <button class="mode" data-m="mix" style="background:var(--violet)"><span class="sym">±</span><b>${L.mix}</b><small>${lockTag("mix")||L.mixSub}</small></button>
    <button class="mode" data-m="time" style="background:var(--orange)"><span class="sym">60</span><b>${L.time}</b><small>${lockTag("time")||L.record+": "+p.bestTimed}</small></button>
-   <button class="mode wide" id="board" style="background:var(--mint)"><span class="sym">10×10</span><b>${L.bTitle}</b><small>${L.bSub(p.board&&Object.values(p.board.cells).filter(x=>x.ok).length||0)}</small></button>
+   <button class="mode wide" id="board" style="background:var(--mint)"><span class="sym">10×10</span><b>${L.bTitle}</b><small>${lockTag("mul")||L.bSub(p.board&&Object.values(p.board.cells).filter(x=>x.ok).length||0)}</small></button>
   </div>
   <div class="extras">
    <button class="extra" id="zoo">${rosette(1,10)}${T.zoo}<small style="color:var(--muted)">${p.zoo.length}/24</small></button>

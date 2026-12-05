@@ -3,7 +3,7 @@
 Ten folder to gotowa aplikacja na iPhone'a i Androida, zbudowana z tej samej Tabliczki co strona www.
 W wersji ze sklepu:
 
-- mnożenie jest za darmo na zawsze, a resztę można wypróbować przez 5 dni (na iPhonie przez darmowy zakup `proba_5_dni`, na Androidzie liczone na telefonie),
+- całą grę można wypróbować za darmo przez 5 dni (na iPhonie przez darmowy zakup `proba_5_dni`, na Androidzie liczone na telefonie), potem wszystko jest w pełnej wersji,
 - pełną wersję kupuje się w sklepie Apple albo Google, a nie kodem ani przez Stripe,
 - przed zakupem jest bramka dla rodzica (działanie typu 23 × 17),
 - nie ma licznika wejść ani żadnych połączeń z internetem poza sklepem,
