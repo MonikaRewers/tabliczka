@@ -3,7 +3,7 @@
 Ten folder to gotowa aplikacja na iPhone'a i Androida, zbudowana z tej samej Tabliczki co strona www.
 W wersji ze sklepu:
 
-- mnożenie jest za darmo na zawsze (bez 7 dni próby, bo Apple źle widzi własne wersje próbne),
+- mnożenie jest za darmo na zawsze, a resztę można wypróbować przez 5 dni (na iPhonie przez darmowy zakup `proba_5_dni`, na Androidzie liczone na telefonie),
 - pełną wersję kupuje się w sklepie Apple albo Google, a nie kodem ani przez Stripe,
 - przed zakupem jest bramka dla rodzica (działanie typu 23 × 17),
 - nie ma licznika wejść ani żadnych połączeń z internetem poza sklepem,
@@ -54,14 +54,15 @@ npm install
    - Platforma iOS, nazwa „Mattaboo – tabliczka mnożenia”, język polski,
    - Bundle ID: `pl.mrewers.tabliczka`, SKU: `tabliczka`.
 4. W nowej aplikacji → **Zakupy w aplikacji** (In-App Purchases) → **+**:
-   - typ **Niekonsumpcyjny (Non-Consumable)**, identyfikator `pelna_wersja`, cena 9,99 zł,
+   - typ **Niekonsumpcyjny (Non-Consumable)**, identyfikator `pelna_wersja`, cena 19,99 zł (Apple) albo 19,90 zł (Google),
    - nazwa i opis z pliku `sklepy/opisy-do-sklepow.md`, zrzut ekranu ekranu zakupu (zrób go na telefonie).
+   - drugi zakup: też **Niekonsumpcyjny**, identyfikator `proba_5_dni`, cena **0 zł (bezpłatny)**, nazwa „5 dni za darmo” (dane w tym samym pliku).
 5. W Xcode: u góry wybierz urządzenie **Any iOS Device**, potem menu **Product → Archive**. Po chwili kliknij **Distribute App → App Store Connect → Upload**.
 6. Po ok. 15 minutach wersja pojawi się w **TestFlight**. Zainstaluj ją na swoim iPhonie i sprawdź zakup (w TestFlight zakup jest darmowy, testowy).
 7. W App Store Connect uzupełnij kartę aplikacji tekstami i zrzutami z folderu `sklepy/`:
    - **Prywatność aplikacji**: „Nie zbieramy danych”,
    - **Kategoria**: Edukacja, zaznacz **Dla dzieci → 6–8 lat**,
-   - przy wersji dodaj zakup `pelna_wersja` i kliknij **Dodaj do recenzji**.
+   - przy wersji dodaj zakupy `pelna_wersja` i `proba_5_dni` i kliknij **Dodaj do recenzji**.
 8. Recenzja trwa zwykle 1–3 dni.
 
 ---
@@ -74,7 +75,7 @@ npm install
    - wybierz **release** i **Create**. Plik `.aab` będzie w `android/app/release/`.
 3. W Play Console → **Utwórz aplikację**: nazwa „Mattaboo – tabliczka mnożenia”, język polski, Aplikacja, Bezpłatna.
 4. **Testowanie → Test zamknięty → Utwórz wersję**, wgraj plik `.aab`. Dodaj listę testerów (adresy Gmail) i wyślij im link do testu. Od tej chwili liczy się 14 dni.
-5. Teraz (po wgraniu pliku) w **Zarabianie → Produkty → Produkty w aplikacji** utwórz produkt `pelna_wersja`, cena 9,99 zł, i go aktywuj.
+5. Teraz (po wgraniu pliku) w **Zarabianie → Produkty → Produkty w aplikacji** utwórz produkt `pelna_wersja`, cena 19,99 zł (Apple) albo 19,90 zł (Google), i go aktywuj.
 6. Uzupełnij w **Panelu → Konfiguracja aplikacji**: polityka prywatności, Bezpieczeństwo danych (nie zbieramy danych), Grupa docelowa (6–8 i 9–12), reklamy: nie, klasyfikacja treści. Odpowiedzi są w `sklepy/opisy-do-sklepow.md`.
 7. **Główna karta sklepu**: opis, ikona `sklepy/google-ikona-512.png`, grafika `sklepy/google-grafika-1024x500.png`, zrzuty `sklepy/zrzuty/android-*.png`.
 8. Po 14 dniach testu kliknij **Złóż wniosek o dostęp do wersji produkcyjnej** i odpowiedz na kilka pytań o test. Potem wydaj wersję produkcyjną.
