@@ -836,7 +836,8 @@ const NATIVE_TRIAL_DAYS=5;
 const trialUsed=()=>!!db.trialStart;
 const trialDaysLeft=()=>db.trialStart?Math.max(0,Math.ceil((db.trialStart+NATIVE_TRIAL_DAYS*864e5-Date.now())/864e5)):0;
 const trialOn=()=>NATIVE&&trialDaysLeft()>0;
-if(NATIVE&&!db.trialStart){db.trialStart=Date.now();save()}
+/* build 3 mógł zapisać zastępczą datę 1 (próba z zakupu bez daty): taką próbę zaczynamy od nowa */
+if(NATIVE&&(!db.trialStart||db.trialStart<1e12)){db.trialStart=Date.now();save()}
 const canPlay=m=>isFull()||promoOn()||trialOn()||(!NATIVE&&FREE_MODES.includes(m)&&daysLeft()>0);   // aplikacja: po 5 dniach nic nie jest za darmo
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 
