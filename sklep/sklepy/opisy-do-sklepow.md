@@ -91,7 +91,9 @@ mnożenie,dzielenie,matematyka,liczenie,szkoła,klasa,2,3,4,nauka,dzieci,gra,edu
 | Identyfikator produktu | `pelna_wersja` (dokładnie tak, małymi literami, z podkreślnikiem) |
 | Typ | Apple: Non-Consumable (niekonsumpcyjny). Google: produkt jednorazowy (one-time product) |
 | Nazwa | Pełna wersja |
-| Opis | Odblokowuje całą grę: mnożenie, dzielenie, tryb mieszany, grę na czas i planszę 10×10. Na zawsze. |
+| Opis (Apple: do 55 znaków) | Cała gra odblokowana na zawsze, bez abonamentu. |
+| Opis po angielsku | The whole game unlocked for ever, no subscription. |
+| Opis Google (dłuższy) | Odblokowuje całą grę: mnożenie, dzielenie, tryb mieszany, grę na czas i planszę 10×10. Na zawsze. |
 | Cena | Apple: 19,99 zł (najbliższy próg cenowy). Google: 19,90 zł. Jednorazowo, dostęp na zawsze. |
 
 ## Zakup „5 dni za darmo” (tylko Apple)
@@ -105,6 +107,7 @@ Na iPhonie próba 5 dni to darmowy zakup. Dzięki temu po usunięciu i ponownym 
 | Nazwa referencyjna | 5-day trial |
 | Nazwa wyświetlana | 5 dni za darmo |
 | Opis | Wypróbuj całą grę przez 5 dni za darmo. |
+| Opis po angielsku | Try the whole game free for 5 days. |
 | Cena | 0 zł (Free / bezpłatny) |
 
 ## Uwagi dla recenzenta Apple (App Review Information → Notes)
