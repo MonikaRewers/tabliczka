@@ -75,8 +75,8 @@ BEZPIECZNIE DLA DZIECI
 • Działa bez internetu, także w samochodzie i na wakacjach.
 • Zakup jest chroniony bramką dla rodzica, więc dziecko niczego nie kupi przypadkiem.
 
-ZA DARMO I W PEŁNEJ WERSJI
-Mnożenie i plansza 10×10 są za darmo, na zawsze. Całą resztę można wypróbować za darmo przez 5 dni. Jedna opłata odblokowuje dzielenie, tryb mieszany i grę na czas. Płacisz tylko raz, bez abonamentu i bez ukrytych kosztów. Zakup działa na wszystkich urządzeniach z tym samym kontem Apple lub Google.
+5 DNI ZA DARMO, POTEM JEDNA OPŁATA
+Całą grę można wypróbować za darmo przez 5 dni. Potem jedna opłata odblokowuje wszystko na zawsze: mnożenie, dzielenie, tryb mieszany, grę na czas i planszę 10×10. Płacisz tylko raz, bez abonamentu i bez ukrytych kosztów. Zakup działa na wszystkich urządzeniach z tym samym kontem Apple lub Google.
 
 Mattaboo powstał w Polsce, z myślą o dzieciach, rodzicach i nauczycielach. Masz pytanie albo pomysł? Napisz: kontakt@revers.com.pl
 
@@ -91,7 +91,9 @@ mnożenie,dzielenie,matematyka,liczenie,szkoła,klasa,2,3,4,nauka,dzieci,gra,edu
 | Identyfikator produktu | `pelna_wersja` (dokładnie tak, małymi literami, z podkreślnikiem) |
 | Typ | Apple: Non-Consumable (niekonsumpcyjny). Google: produkt jednorazowy (one-time product) |
 | Nazwa | Pełna wersja |
-| Opis | Odblokowuje dzielenie, tryb mieszany i grę na czas. Na zawsze. |
+| Opis (Apple: do 55 znaków) | Cała gra odblokowana na zawsze, bez abonamentu. |
+| Opis po angielsku | The whole game unlocked for ever, no subscription. |
+| Opis Google (dłuższy) | Odblokowuje całą grę: mnożenie, dzielenie, tryb mieszany, grę na czas i planszę 10×10. Na zawsze. |
 | Cena | Apple: 19,99 zł (najbliższy próg cenowy). Google: 19,90 zł. Jednorazowo, dostęp na zawsze. |
 
 ## Zakup „5 dni za darmo” (tylko Apple)
@@ -104,12 +106,13 @@ Na iPhonie próba 5 dni to darmowy zakup. Dzięki temu po usunięciu i ponownym 
 | Typ | Apple: Non-Consumable (niekonsumpcyjny) |
 | Nazwa referencyjna | 5-day trial |
 | Nazwa wyświetlana | 5 dni za darmo |
-| Opis | Wypróbuj dzielenie, tryb mieszany i grę na czas przez 5 dni. |
+| Opis | Wypróbuj całą grę przez 5 dni za darmo. |
+| Opis po angielsku | Try the whole game free for 5 days. |
 | Cena | 0 zł (Free / bezpłatny) |
 
 ## Uwagi dla recenzenta Apple (App Review Information → Notes)
 
-The app is a multiplication and division trainer for children aged 6–12. It collects no data, has no ads, no analytics and no external links. Multiplication and the 10×10 board are free. The non-consumable in-app purchase "pelna_wersja" unlocks division, mixed mode and the timed game. The free non-consumable "proba_5_dni" starts a 5-day free trial of these modes (it is free so the trial cannot be restarted by reinstalling the app). Purchases, the trial and "Restore purchase" are behind a parental gate: the parent must solve a two-digit multiplication (for example 23 × 17), which is beyond the 1–10 times table the app teaches. To reach the purchase screen, create a player and tap "Dzielenie" or "Odblokuj wszystko".
+The app is a multiplication and division trainer for children aged 6–12. It collects no data, has no ads, no analytics and no external links. The free non-consumable in-app purchase "proba_5_dni" starts a 5-day free trial of the whole app (it is an in-app purchase so the trial cannot be restarted by reinstalling the app). After the trial, the non-consumable "pelna_wersja" unlocks all game modes for good; the zoo, mastery map and records stay viewable. Purchases, the trial and "Restore purchase" are behind a parental gate: the parent must solve a two-digit multiplication (for example 23 × 17), which is beyond the 1–10 times table the app teaches. To reach the purchase screen, create a player and tap "Wypróbuj: 5 dni za darmo", or tap any game mode after the trial.
 
 ## Odpowiedzi do formularzy o danych
 
