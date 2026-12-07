@@ -96,23 +96,13 @@ mnożenie,dzielenie,matematyka,liczenie,szkoła,klasa,2,3,4,nauka,dzieci,gra,edu
 | Opis Google (dłuższy) | Odblokowuje całą grę: mnożenie, dzielenie, tryb mieszany, grę na czas i planszę 10×10. Na zawsze. |
 | Cena | Apple: 19,99 zł (najbliższy próg cenowy). Google: 19,90 zł. Jednorazowo, dostęp na zawsze. |
 
-## Zakup „5 dni za darmo” (tylko Apple)
+## Próba 5 dni
 
-Na iPhonie próba 5 dni to darmowy zakup. Dzięki temu po usunięciu i ponownym zainstalowaniu aplikacji próba nie zaczyna się od nowa. Na Androidzie nie trzeba nic zakładać, aplikacja liczy 5 dni sama.
-
-| Pole | Wartość |
-|---|---|
-| Identyfikator produktu | `proba_5_dni` (dokładnie tak) |
-| Typ | Apple: Non-Consumable (niekonsumpcyjny) |
-| Nazwa referencyjna | 5-day trial |
-| Nazwa wyświetlana | 5 dni za darmo |
-| Opis | Wypróbuj całą grę przez 5 dni za darmo. |
-| Opis po angielsku | Try the whole game free for 5 days. |
-| Cena | 0 zł (Free / bezpłatny) |
+Próba startuje sama przy pierwszym uruchomieniu aplikacji, na iPhonie i na Androidzie. Nie trzeba zakładać żadnego produktu w sklepie. (Zakup `proba_5_dni` w App Store Connect nie jest już używany: usuń go z wysyłki do recenzji.)
 
 ## Uwagi dla recenzenta Apple (App Review Information → Notes)
 
-The app is a multiplication and division trainer for children aged 6–12. It collects no data, has no ads, no analytics and no external links. The free non-consumable in-app purchase "proba_5_dni" starts a 5-day free trial of the whole app (it is an in-app purchase so the trial cannot be restarted by reinstalling the app). After the trial, the non-consumable "pelna_wersja" unlocks all game modes for good; the zoo, mastery map and records stay viewable. Purchases, the trial and "Restore purchase" are behind a parental gate: the parent must solve a two-digit multiplication (for example 23 × 17), which is beyond the 1–10 times table the app teaches. To reach the purchase screen, create a player and tap "Wypróbuj: 5 dni za darmo", or tap any game mode after the trial.
+The app is a multiplication and division trainer for children aged 6–12. It collects no data, has no ads, no analytics and no external links. Every mode is open for a 5-day free trial that starts automatically on first launch (no purchase needed). After the trial, the non-consumable in-app purchase "pelna_wersja" unlocks all game modes for good; the zoo, mastery map and records stay viewable. The purchase and "Restore purchase" are behind a parental gate: the parent must solve a two-digit multiplication (for example 23 × 17), which is beyond the 1–10 times table the app teaches. To reach the purchase screen, create a player and tap "Odblokuj wszystko" on the home screen.
 
 ## Odpowiedzi do formularzy o danych
 

@@ -830,12 +830,13 @@ const isNew=!db.firstRun;
 if(!db.firstRun){db.firstRun=Date.now();save()}
 const isFull=()=>!!db.unlocked;
 const daysLeft=()=>Math.max(0,TRIAL_DAYS-Math.floor((Date.now()-db.firstRun)/864e5));
-/* Aplikacja ze sklepu: 5 dni pełnej wersji na próbę. iPhone: darmowy zakup "proba_5_dni" (data z App Store, więc
-   ponowna instalacja nie zaczyna próby od nowa). Android: data zapisana na telefonie. */
-const NATIVE_TRIAL_DAYS=5,TRIAL_ID="proba_5_dni";
+/* Aplikacja ze sklepu: 5 dni pełnej wersji na próbę. Próba startuje sama przy pierwszym uruchomieniu
+   (data zapisana na telefonie), bez zakupu i bez bramki dla rodzica. */
+const NATIVE_TRIAL_DAYS=5;
 const trialUsed=()=>!!db.trialStart;
 const trialDaysLeft=()=>db.trialStart?Math.max(0,Math.ceil((db.trialStart+NATIVE_TRIAL_DAYS*864e5-Date.now())/864e5)):0;
 const trialOn=()=>NATIVE&&trialDaysLeft()>0;
+if(NATIVE&&!db.trialStart){db.trialStart=Date.now();save()}
 const canPlay=m=>isFull()||promoOn()||trialOn()||(!NATIVE&&FREE_MODES.includes(m)&&daysLeft()>0);   // aplikacja: po 5 dniach nic nie jest za darmo
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 
@@ -1297,44 +1298,28 @@ function initStore(){
   const S=storeApi();if(!S)return;
   const P=CdvPurchase.Platform,platform=Capacitor.getPlatform()==="ios"?P.APPLE_APPSTORE:P.GOOGLE_PLAY;
   const reg=[{id:PRODUCT_ID,type:CdvPurchase.ProductType.NON_CONSUMABLE,platform}];
-  if(platform===P.APPLE_APPSTORE)reg.push({id:TRIAL_ID,type:CdvPurchase.ProductType.NON_CONSUMABLE,platform});
   S.register(reg);
   S.when()
     .productUpdated(p=>{if(p.id===PRODUCT_ID&&p.pricing)storePrice=p.pricing.price;checkOwned()})
     .approved(t=>t.verify())
     .verified(r=>r.finish())
-    .finished(t=>{if(afterTrial&&t&&(t.products||[]).some(p=>p.id===TRIAL_ID)){const f=afterTrial;afterTrial=null;if(!db.trialStart){db.trialStart=(t.purchaseDate&&new Date(t.purchaseDate).getTime())||Date.now();save()}f()}checkOwned()})
+    .finished(()=>checkOwned())
     .receiptUpdated(()=>checkOwned());
   S.initialize([platform]).then(()=>{storeReady=true;checkOwned()});
 }
-/* Data rozpoczęcia próby z transakcji App Store. Bez daty (np. stary zakup bez szczegółów) próba liczy się jako zużyta. */
-function trialFromStore(){
-  const S=storeApi();if(!S||db.trialStart||!S.owned(TRIAL_ID))return;
-  let t=0;try{(S.localTransactions||[]).forEach(x=>{if((x.products||[]).some(p=>p.id===TRIAL_ID)&&x.purchaseDate){const v=new Date(x.purchaseDate).getTime();if(v&&(!t||v<t))t=v}})}catch(e){}
-  db.trialStart=t||1;save();if(document.querySelector(".modes"))vHome();
-}
 function checkOwned(){
-  trialFromStore();
   const S=storeApi();if(!S||db.unlocked||!S.owned(PRODUCT_ID))return;
   db.unlocked="sklep";save();
   if(afterUnlock){const f=afterUnlock;afterUnlock=null;f()}else if(document.querySelector(".modes"))vHome();
 }
 if(NATIVE)document.addEventListener("deviceready",initStore,false);
-/* Start próby: na iPhonie przez darmowy zakup w App Store, na Androidzie od razu. */
+/* Start próby (zapas: próba i tak startuje sama przy pierwszym uruchomieniu). */
 function startTrial(){
   const back=()=>me()?vHome():vProfiles();
-  const begin=()=>{if(!db.trialStart){db.trialStart=Date.now();save()}
-    app.innerHTML=`<div class="sheet result"><div class="record">🎁</div><h2 style="font-size:1.5rem">${L.trialStarted}</h2><p style="margin:0">${L.trialInfo}</p></div><button class="big" id="go">${L.next}</button>`;
-    app.querySelector("#go").onclick=back;confetti()};
-  if(Capacitor.getPlatform()!=="ios")return begin();
-  const S=storeApi(),p=S&&storeReady&&S.get(TRIAL_ID),offer=p&&p.getOffer();
-  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.fullVersion}</h1></div><div class="sheet"><p id="msg" style="margin:0;font-weight:800">${offer?L.connecting:L.offline}</p></div>`;
-  app.querySelector(".back").onclick=()=>{afterTrial=null;back()};
-  if(!offer)return;
-  afterTrial=begin;
-  S.order(offer).then(err=>{if(!err)return;afterTrial=null;const m=app.querySelector("#msg");if(m)m.textContent=err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?L.cancelled:L.buyFail});
+  if(!db.trialStart){db.trialStart=Date.now();save()}
+  app.innerHTML=`<div class="sheet result"><div class="record">🎁</div><h2 style="font-size:1.5rem">${L.trialStarted}</h2><p style="margin:0">${L.trialInfo}</p></div><button class="big" id="go">${L.next}</button>`;
+  app.querySelector("#go").onclick=back;confetti();
 }
-let afterTrial=null;
 /* Bramka dla rodzica: zakupy i przywracanie tylko po rozwiązaniu działania spoza tabliczki. */
 function parentGate(onPass){
   const a=[13,14,16,17,18,19,23,24,26,27,28,29][Math.floor(Math.random()*12)],b=12+Math.floor(Math.random()*8),back=()=>me()?vHome():vProfiles();

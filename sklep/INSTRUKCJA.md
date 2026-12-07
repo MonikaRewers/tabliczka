@@ -3,7 +3,7 @@
 Ten folder to gotowa aplikacja na iPhone'a i Androida, zbudowana z tej samej Tabliczki co strona www.
 W wersji ze sklepu:
 
-- całą grę można wypróbować za darmo przez 5 dni (na iPhonie przez darmowy zakup `proba_5_dni`, na Androidzie liczone na telefonie), potem wszystko jest w pełnej wersji,
+- przez pierwsze 5 dni cała gra jest otwarta (próba startuje sama), potem wszystko jest w pełnej wersji,
 - pełną wersję kupuje się w sklepie Apple albo Google, a nie kodem ani przez Stripe,
 - przed zakupem jest bramka dla rodzica (działanie typu 23 × 17),
 - nie ma licznika wejść ani żadnych połączeń z internetem poza sklepem,
@@ -56,13 +56,12 @@ npm install
 4. W nowej aplikacji → **Zakupy w aplikacji** (In-App Purchases) → **+**:
    - typ **Niekonsumpcyjny (Non-Consumable)**, identyfikator `pelna_wersja`, cena 19,99 zł (Apple) albo 19,90 zł (Google),
    - nazwa i opis z pliku `sklepy/opisy-do-sklepow.md`, zrzut ekranu ekranu zakupu (zrób go na telefonie).
-   - drugi zakup: też **Niekonsumpcyjny**, identyfikator `proba_5_dni`, cena **0 zł (bezpłatny)**, nazwa „5 dni za darmo” (dane w tym samym pliku).
 5. W Xcode: u góry wybierz urządzenie **Any iOS Device**, potem menu **Product → Archive**. Po chwili kliknij **Distribute App → App Store Connect → Upload**.
 6. Po ok. 15 minutach wersja pojawi się w **TestFlight**. Zainstaluj ją na swoim iPhonie i sprawdź zakup (w TestFlight zakup jest darmowy, testowy).
 7. W App Store Connect uzupełnij kartę aplikacji tekstami i zrzutami z folderu `sklepy/`:
    - **Prywatność aplikacji**: „Nie zbieramy danych”,
    - **Kategoria**: Edukacja, zaznacz **Dla dzieci → 6–8 lat**,
-   - przy wersji dodaj zakupy `pelna_wersja` i `proba_5_dni` i kliknij **Dodaj do recenzji**.
+   - przy wersji dodaj zakup `pelna_wersja` i kliknij **Dodaj do recenzji**.
 8. Recenzja trwa zwykle 1–3 dni.
 
 ---
