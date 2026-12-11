@@ -28,6 +28,7 @@ WHAT'S INSIDE
 • Dividing: the same sums the other way round.
 • Mixed mode: multiplying and dividing together.
 • Beat the clock: how many right answers in 60 seconds?
+• Up to 12×12 if you like: one tick adds 11 and 12 to the questions, the map and the board.
 
 A TRICK FOR EVERY MISTAKE
 A wrong answer isn't just marked wrong. The child sees the right answer and a simple trick to work it out, for example "times 9: do times 10 and take away the number".
@@ -75,6 +76,7 @@ WAS STECKT DRIN
 • Teilen: dieselben Aufgaben andersherum.
 • Gemischt: Malnehmen und Teilen zusammen.
 • Gegen die Uhr: Wie viele richtige Antworten schaffst du in 60 Sekunden?
+• Bis 12×12, wer möchte: Ein Häkchen nimmt die 11 und 12 dazu, in den Aufgaben, auf der Karte und auf der Tafel.
 
 EIN TRICK BEI JEDEM FEHLER
 Ein Fehler wird nicht nur rot markiert. Das Kind sieht die richtige Antwort und einen einfachen Rechentrick, zum Beispiel „mal 9: rechne mal 10 und ziehe die Zahl ab“.
@@ -122,6 +124,7 @@ CE QU'IL Y A DEDANS
 • Division : les mêmes calculs dans l'autre sens.
 • Mélange : multiplication et division ensemble.
 • Chrono : combien de bonnes réponses en 60 secondes ?
+• Jusqu'à 12×12 si on veut : une case à cocher ajoute 11 et 12 aux calculs, à la carte et à la grille.
 
 UNE ASTUCE À CHAQUE ERREUR
 Une erreur n'est pas seulement signalée. L'enfant voit la bonne réponse et une astuce simple pour la trouver, par exemple « fois 9 : calcule fois 10 et enlève le nombre ».
@@ -169,6 +172,7 @@ WAT ZIT ERIN
 • Deelsommen: dezelfde sommen andersom.
 • Gemengd: keer- en deelsommen door elkaar.
 • Tegen de klok: hoeveel goede antwoorden in 60 seconden?
+• Tot 12×12 als je wilt: één vinkje voegt 11 en 12 toe aan de sommen, de kaart en het bord.
 
 EEN TRUC BIJ ELKE FOUT
 Een fout wordt niet alleen afgekeurd. Het kind ziet het goede antwoord en een eenvoudige truc om het uit te rekenen, bijvoorbeeld „keer 9: reken keer 10 en haal het getal eraf”.
@@ -216,6 +220,7 @@ COSA C'È DENTRO
 • Divisioni: le stesse operazioni al contrario.
 • Miste: moltiplicazioni e divisioni insieme.
 • A tempo: quante risposte giuste in 60 secondi?
+• Fino a 12×12, per chi vuole: una spunta aggiunge l'11 e il 12 alle domande, alla mappa e alla tabella.
 
 UN TRUCCO PER OGNI ERRORE
 Un errore non viene solo segnato. Il bambino vede la risposta giusta e un trucco semplice per trovarla, per esempio «per 9: fai per 10 e togli il numero».
@@ -263,6 +268,7 @@ QUÉ HAY DENTRO
 • Dividir: las mismas operaciones al revés.
 • Mezcla: multiplicar y dividir juntos.
 • Contrarreloj: ¿cuántas respuestas correctas en 60 segundos?
+• Hasta 12×12 si quieres: una casilla añade el 11 y el 12 a las preguntas, al mapa y al tablero.
 
 UN TRUCO EN CADA ERROR
 Un error no solo se marca. El niño ve la respuesta correcta y un truco sencillo para calcularla, por ejemplo «por 9: calcula por 10 y resta el número».

@@ -32,7 +32,7 @@ Tabliczka mnożenia i dzielenia jako gra dla dzieci 6–12 lat. Bez reklam.
 
 ## Tekst promocyjny (App Store, do 170 znaków)
 
-Tabliczka mnożenia i dzielenia jako kolorowa gra. Sztuczki po błędzie, plansza 10×10, zoo do zebrania i dyplom do wydruku. Bez reklam i bez abonamentu.
+Tabliczka mnożenia i dzielenia jako kolorowa gra. Sztuczki po błędzie, plansza, tabliczka do 12×12, zoo do zebrania i dyplom do wydruku. Bez reklam i bez abonamentu.
 
 ## Pełny opis (oba sklepy, do 4000 znaków)
 
@@ -44,8 +44,11 @@ CZTERY RODZAJE GRY
 • Tryb mieszany: mnożenie i dzielenie razem.
 • Gra na czas: ile dobrych odpowiedzi zdążysz dać w 60 sekund? Pobij swój rekord!
 
-PLANSZA 10×10
+PLANSZA 10×10 ALBO 12×12
 Cała tabliczka na jednej planszy do samodzielnego wypełniania. Dziecko dotyka puste pole i wpisuje wynik. Dobra odpowiedź zostaje, a błędna zostaje przekreślona. Za dwie dobre odpowiedzi z rzędu dostaje gumkę i może zmazać jeden błąd. Tak uczy się na własnych pomyłkach, a nie boi się ich.
+
+TABLICZKA DO 12×12 DLA CHĘTNYCH
+Jednym kwadracikiem na ekranie głównym dziecko może dodać liczby 11 i 12. Wtedy zadania, mapa mistrzostwa i plansza obejmują całą tabliczkę do 12×12. Każde dziecko w swoim profilu decyduje samo.
 
 SZTUCZKI PO BŁĘDZIE
 Po złej odpowiedzi Mattaboo nie tylko pokazuje dobry wynik. Podpowiada też prosty sposób, jak go policzyć, na przykład: „żeby policzyć 9 × 7, policz 10 × 7 i odejmij 7”. Dzięki temu dziecko rozumie, a nie tylko zapamiętuje.
