@@ -24,7 +24,7 @@ Mattaboo – tabliczka mnożenia
 
 ## Podtytuł (App Store, do 30 znaków)
 
-Mnożenie i dzielenie do 100
+Mnożenie i dzielenie
 
 ## Krótki opis (Google Play, do 80 znaków)
 
