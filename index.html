@@ -121,6 +121,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--yellow);outline
 .map{display:grid;grid-template-columns:20px repeat(10,minmax(0,1fr));gap:2px;font-variant-numeric:tabular-nums}
 .map div{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;font-size:.66rem;font-weight:800;min-width:0}
 .map .h{color:var(--muted);font-family:var(--display);font-size:.9rem}
+.map.m12{grid-template-columns:18px repeat(12,minmax(0,1fr));gap:2px}.map.m12 div{font-size:clamp(.56rem,2.6vw,.66rem);letter-spacing:-.03em;border-radius:5px}.map.m12 .h{font-size:.8rem}
 .legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:.85rem;color:var(--muted)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
 .lv0{background:rgba(127,127,160,.18);color:var(--muted)} .lv1{background:#ff8a9a;color:#5a0010} .lv2{background:#ffb36b;color:#5a2a00}
@@ -155,12 +156,20 @@ input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:1.2rem;
 .promo b{display:block;font-family:var(--display);font-size:1.3rem}
 #sig{text-align:center;font-family:var(--body);font-weight:800;font-size:.8rem;letter-spacing:.06em;color:rgba(255,255,255,.7);padding:0 16px max(14px,env(safe-area-inset-bottom,0px))}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
-/* plansza 10x10 */
+/* plansza 10x10 albo 12x12 */
+.board.b12 .c{border-radius:5px;font-size:clamp(.62rem,2.9vw,.95rem);letter-spacing:-.03em;line-height:1}
 .mode.wide{grid-column:1/-1;min-height:96px}
 .mode.wide .sym{font-size:3.6rem;top:auto;bottom:-6px;right:8px}
 .bd-info{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#fff;font-weight:800}
 .board{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;font-variant-numeric:tabular-nums;padding:8px}
+.board.b12{grid-template-columns:.75fr repeat(12,minmax(0,1fr));gap:2px;padding:6px}
+.t12{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.18);color:#fff;border-radius:var(--r);padding:12px 14px;cursor:pointer}
+.t12 input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--yellow);cursor:pointer}
+.t12 b{display:block;font-family:var(--display);font-size:1.15rem}
+.t12 small{display:block;opacity:.85;font-size:.85rem}
 .board .h{display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--muted);font-size:.95rem;aspect-ratio:1;border-radius:6px}
+.board.b12 .h{font-size:clamp(.7rem,3vw,.95rem);aspect-ratio:auto;min-height:100%;border-radius:5px}
+@media (max-width:430px){.sheet.board.b12{margin-inline:-10px;padding:5px}} /* mały telefon: plansza prawie do krawędzi ekranu, żeby pola 12×12 były jak największe */
 .board .h.on{background:var(--yellow);color:#1d1b2e}
 .board .c{aspect-ratio:1;min-width:0;padding:0;border-radius:6px;background:rgba(127,127,160,.16);font-family:var(--display);font-weight:800;font-size:clamp(.7rem,3.3vw,1rem);position:relative;color:var(--ink);display:grid;place-items:center}
 .board .c.ok{background:#5fdca8;color:#003d26}
@@ -240,6 +249,8 @@ I18N.pl={
   4:(n,r)=>["Razy 4",`Podwój dwa razy: ${n} → ${n*2} → ${r}.`],
   3:(n,r)=>["Razy 3",`Policz razy 2 i dodaj jeszcze raz: ${n*2} + ${n} = ${r}.`],
   6:(n,r)=>["Razy 6",`Policz razy 5 i dodaj jeszcze raz: ${n*5} + ${n} = ${r}.`],
+  11:(n,r)=>["Razy 11",`Policz razy 10 i dodaj jeszcze raz: ${n*10} + ${n} = ${r}.`],
+  12:(n,r)=>["Razy 12",`Policz razy 10 i dodaj razy 2: ${n*10} + ${n*2} = ${r}.`],
   8:(n,r)=>["Razy 8",`Podwój trzy razy: ${n} → ${n*2} → ${n*4} → ${r}.`],
   7:()=>["Siedem siódemek","7 × 7 = 49. Ten wynik trzeba po prostu zapamiętać. Powiedz go na głos 3 razy!"]},
  sayMul:(a,b)=>`${a} razy ${b}`,sayDiv:(x,a)=>`${x} podzielić przez ${a}`,sayAns:(s,n)=>`${s} to ${n}`,
@@ -253,7 +264,7 @@ I18N.pl={
  dNote:"Poproś rodzica albo nauczyciela, żeby wydrukował dyplom i się podpisał.",dShareTitle:"Dyplom Mistrza Tabliczki",
  dHold:"Przytrzymaj palec na dyplomie, żeby go zapisać w zdjęciach, a potem wydrukuj.",
  mapTitle:"Mapa mistrzostwa",
- mapIntro:g=>`Złote pole to działanie, które znasz na pamięć. Masz już <b>${g} ze 100</b>. Czerwone pola pojawiają się w grze częściej, żeby je poćwiczyć.`,
+ t12:"Tabliczka do 12×12",t12Sub:"Dodaje liczby 11 i 12 do zadań, mapy i planszy.",mapIntro:(g,t)=>`Złote pole to działanie, które znasz na pamięć. Masz już <b>${g} ${t>100?"z":"ze"} ${t}</b>. Czerwone pola pojawiają się w grze częściej, żeby je poćwiczyć.`,
  legend:["jeszcze nie było","do poćwiczenia","prawie","dobrze","bardzo dobrze","mistrz"],
  recTitle:"Moje rekordy",recTimed:"rekord na czas",recStreak:"najdłuższa seria",lastGames:"Ostatnie gry",
  noGames:"Zagraj pierwszą rundę, a tu pojawią się Twoje wyniki.",pts:" pkt",beat:n=>`Pobij swój rekord: zdobądź ${n} ${n===1?"punkt":n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?"punkty":"punktów"} w grze na czas!`,
@@ -284,7 +295,7 @@ I18N.pl={
  spaceP:["Czysto!","Kombo!","Bez pudła!","Mistrzowsko!","Level up!","Perfekcyjnie!","Tak jest!","Rakieta!"],
  divSym:":",
  /* plansza 10×10 (gotowe na grę z planszą) */
- bTitle:"Plansza 10×10",bSub:n=>`${n}/100 pól · wypełnij całą tabliczkę`,
+ bTitle:"Plansza 10×10",bSub:(n,t)=>`${n}/${t} pól · wypełnij całą tabliczkę`,
  bLblOk:(r,c,v)=>`${r} razy ${c} równa się ${v}`,bLblBad:(r,c,v)=>`${r} razy ${c}: błąd, wpisane ${v}`,bLblEmpty:(r,c)=>`${r} razy ${c}, puste pole`,
  bEraseHint:"Dotknij przekreślone pole, które chcesz zmazać.",bFull:"Cała tabliczka wypełniona!",bTap:"Dotknij puste pole i wpisz wynik.",
  bEraser:"Gumka",bReady:"gotowa!",bNew:"Nowa plansza",
@@ -319,6 +330,8 @@ I18N.en={
   4:(n,r)=>["Times 4",`Double it twice: ${n} → ${n*2} → ${r}.`],
   3:(n,r)=>["Times 3",`Do times 2 and add the number once more: ${n*2} + ${n} = ${r}.`],
   6:(n,r)=>["Times 6",`Do times 5 and add the number once more: ${n*5} + ${n} = ${r}.`],
+  11:(n,r)=>["Times 11",`Do times 10 and add the number once more: ${n*10} + ${n} = ${r}.`],
+  12:(n,r)=>["Times 12",`Do times 10 and add times 2: ${n*10} + ${n*2} = ${r}.`],
   8:(n,r)=>["Times 8",`Double it three times: ${n} → ${n*2} → ${n*4} → ${r}.`],
   7:()=>["Seven sevens","7 × 7 = 49. You just have to remember this one. Say it out loud 3 times!"]},
  sayMul:(a,b)=>`${a} times ${b}`,sayDiv:(x,a)=>`${x} divided by ${a}`,sayAns:(s,n)=>`${s} is ${n}`,
@@ -332,7 +345,7 @@ I18N.en={
  dNote:"Ask a parent or teacher to print the certificate and sign it.",dShareTitle:"Times Tables Champion certificate",
  dHold:"Press and hold the certificate to save it to your photos, then print it.",
  mapTitle:"Map of mastery",
- mapIntro:g=>`A gold square is a sum you know by heart. You have <b>${g} out of 100</b> so far. Red squares come up more often in the game so you can practise them.`,
+ t12:"Tables up to 12×12",t12Sub:"Adds 11 and 12 to the questions, the map and the board.",mapIntro:(g,t)=>`A gold square is a sum you know by heart. You have <b>${g} out of ${t}</b> so far. Red squares come up more often in the game so you can practise them.`,
  legend:["not yet","needs practice","nearly","good","very good","champion"],
  recTitle:"My records",recTimed:"beat the clock best",recStreak:"longest streak",lastGames:"Recent games",
  noGames:"Play your first round and your scores will show up here.",pts:" pts",beat:n=>`Beat your best: score ${n} ${n===1?"point":"points"} in beat the clock!`,
@@ -362,7 +375,7 @@ I18N.en={
  zooP:["Bravo!","Super!","Great!","Champion!","Keep it up!","Wow!","Brilliant!","Awesome!"],
  spaceP:["Clean!","Combo!","Bullseye!","Masterful!","Level up!","Perfect!","Yes!","Rocket!"],
  divSym:"÷",
- bTitle:"10×10 Board",bSub:n=>`${n}/100 squares · fill the whole table`,
+ bTitle:"10×10 Board",bSub:(n,t)=>`${n}/${t} squares · fill the whole table`,
  bLblOk:(r,c,v)=>`${r} times ${c} equals ${v}`,bLblBad:(r,c,v)=>`${r} times ${c}: wrong, you wrote ${v}`,bLblEmpty:(r,c)=>`${r} times ${c}, empty square`,
  bEraseHint:"Tap the crossed-out square you want to rub out.",bFull:"The whole table is filled in!",bTap:"Tap an empty square and type the answer.",
  bEraser:"Rubber",bReady:"ready!",bNew:"New board",
@@ -397,6 +410,8 @@ I18N.de={
   4:(n,r)=>["Mal 4",`Verdopple zweimal: ${n} → ${n*2} → ${r}.`],
   3:(n,r)=>["Mal 3",`Rechne mal 2 und zähle die Zahl noch einmal dazu: ${n*2} + ${n} = ${r}.`],
   6:(n,r)=>["Mal 6",`Rechne mal 5 und zähle die Zahl noch einmal dazu: ${n*5} + ${n} = ${r}.`],
+  11:(n,r)=>["Mal 11",`Rechne mal 10 und zähle die Zahl noch einmal dazu: ${n*10} + ${n} = ${r}.`],
+  12:(n,r)=>["Mal 12",`Rechne mal 10 und zähle mal 2 dazu: ${n*10} + ${n*2} = ${r}.`],
   8:(n,r)=>["Mal 8",`Verdopple dreimal: ${n} → ${n*2} → ${n*4} → ${r}.`],
   7:()=>["Sieben mal sieben","7 × 7 = 49. Das musst du dir einfach merken. Sag es 3-mal laut!"]},
  sayMul:(a,b)=>`${a} mal ${b}`,sayDiv:(x,a)=>`${x} geteilt durch ${a}`,sayAns:(s,n)=>`${s} ist ${n}`,
@@ -410,7 +425,7 @@ I18N.de={
  dNote:"Bitte Eltern oder Lehrkraft, die Urkunde auszudrucken und zu unterschreiben.",dShareTitle:"Einmaleins-Meister-Urkunde",
  dHold:"Halte den Finger auf die Urkunde, um sie in den Fotos zu speichern, und drucke sie dann aus.",
  mapTitle:"Meisterkarte",
- mapIntro:g=>`Ein goldenes Feld ist eine Aufgabe, die du auswendig kannst. Du hast schon <b>${g} von 100</b>. Rote Felder kommen im Spiel öfter dran, damit du sie üben kannst.`,
+ t12:"Einmaleins bis 12×12",t12Sub:"Nimmt die 11 und 12 dazu: in den Aufgaben, auf der Karte und auf der Tafel.",mapIntro:(g,t)=>`Ein goldenes Feld ist eine Aufgabe, die du auswendig kannst. Du hast schon <b>${g} von ${t}</b>. Rote Felder kommen im Spiel öfter dran, damit du sie üben kannst.`,
  legend:["noch nicht dran","üben","fast","gut","sehr gut","Meister"],
  recTitle:"Meine Rekorde",recTimed:"Rekord gegen die Uhr",recStreak:"längste Serie",lastGames:"Letzte Spiele",
  noGames:"Spiel deine erste Runde, dann erscheinen hier deine Ergebnisse.",pts:" Pkt.",beat:n=>`Knack deinen Rekord: Schaffe ${n} ${n===1?"Punkt":"Punkte"} gegen die Uhr!`,
@@ -440,7 +455,7 @@ I18N.de={
  zooP:["Bravo!","Super!","Klasse!","Spitze!","Weiter so!","Wow!","Toll!","Prima!"],
  spaceP:["Sauber!","Kombo!","Volltreffer!","Meisterhaft!","Level up!","Perfekt!","Jawohl!","Rakete!"],
  divSym:":",
- bTitle:"Tafel 10×10",bSub:n=>`${n}/100 Felder · füll das ganze Einmaleins aus`,
+ bTitle:"Tafel 10×10",bSub:(n,t)=>`${n}/${t} Felder · füll das ganze Einmaleins aus`,
  bLblOk:(r,c,v)=>`${r} mal ${c} ist ${v}`,bLblBad:(r,c,v)=>`${r} mal ${c}: falsch, eingegeben ${v}`,bLblEmpty:(r,c)=>`${r} mal ${c}, leeres Feld`,
  bEraseHint:"Tippe auf das durchgestrichene Feld, das du wegradieren willst.",bFull:"Das ganze Einmaleins ist ausgefüllt!",bTap:"Tippe auf ein leeres Feld und gib das Ergebnis ein.",
  bEraser:"Radiergummi",bReady:"bereit!",bNew:"Neue Tafel",
@@ -475,6 +490,8 @@ I18N.fr={
   4:(n,r)=>["Fois 4",`Double deux fois : ${n} → ${n*2} → ${r}.`],
   3:(n,r)=>["Fois 3",`Calcule fois 2 et ajoute le nombre encore une fois : ${n*2} + ${n} = ${r}.`],
   6:(n,r)=>["Fois 6",`Calcule fois 5 et ajoute le nombre encore une fois : ${n*5} + ${n} = ${r}.`],
+  11:(n,r)=>["Fois 11",`Calcule fois 10 et ajoute le nombre encore une fois : ${n*10} + ${n} = ${r}.`],
+  12:(n,r)=>["Fois 12",`Calcule fois 10 et ajoute fois 2 : ${n*10} + ${n*2} = ${r}.`],
   8:(n,r)=>["Fois 8",`Double trois fois : ${n} → ${n*2} → ${n*4} → ${r}.`],
   7:()=>["Sept fois sept","7 × 7 = 49. Celui-là, il faut le retenir par cœur. Dis-le 3 fois à voix haute !"]},
  sayMul:(a,b)=>`${a} fois ${b}`,sayDiv:(x,a)=>`${x} divisé par ${a}`,sayAns:(s,n)=>`${s} égale ${n}`,
@@ -488,7 +505,7 @@ I18N.fr={
  dNote:"Demande à un parent ou à ton enseignant d'imprimer le diplôme et de le signer.",dShareTitle:"Diplôme de champion des tables",
  dHold:"Appuie longuement sur le diplôme pour l'enregistrer dans tes photos, puis imprime-le.",
  mapTitle:"Carte des champions",
- mapIntro:g=>`Une case dorée, c'est un calcul que tu connais par cœur. Tu en as déjà <b>${g} sur 100</b>. Les cases rouges reviennent plus souvent dans le jeu pour que tu t'entraînes.`,
+ t12:"Tables jusqu'à 12×12",t12Sub:"Ajoute 11 et 12 aux calculs, à la carte et à la grille.",mapIntro:(g,t)=>`Une case dorée, c'est un calcul que tu connais par cœur. Tu en as déjà <b>${g} sur ${t}</b>. Les cases rouges reviennent plus souvent dans le jeu pour que tu t'entraînes.`,
  legend:["pas encore vu","à revoir","presque","bien","très bien","champion"],
  recTitle:"Mes records",recTimed:"record au chrono",recStreak:"plus longue série",lastGames:"Dernières parties",
  noGames:"Joue ta première partie et tes résultats apparaîtront ici.",pts:" pts",beat:n=>`Bats ton record : marque ${n} point${n===1?"":"s"} au chrono !`,
@@ -518,7 +535,7 @@ I18N.fr={
  zooP:["Bravo !","Super !","Génial !","Champion !","Continue !","Waouh !","Excellent !","Trop fort !"],
  spaceP:["Nickel !","Combo !","Dans le mille !","Magistral !","Level up !","Parfait !","Yes !","Fusée !"],
  divSym:"÷",
- bTitle:"Grille 10×10",bSub:n=>`${n}/100 cases · remplis toute la table`,
+ bTitle:"Grille 10×10",bSub:(n,t)=>`${n}/${t} cases · remplis toute la table`,
  bLblOk:(r,c,v)=>`${r} fois ${c} égale ${v}`,bLblBad:(r,c,v)=>`${r} fois ${c} : erreur, écrit ${v}`,bLblEmpty:(r,c)=>`${r} fois ${c}, case vide`,
  bEraseHint:"Touche la case barrée que tu veux effacer.",bFull:"Toute la table est remplie !",bTap:"Touche une case vide et écris le résultat.",
  bEraser:"Gomme",bReady:"prête !",bNew:"Nouvelle grille",
@@ -553,6 +570,8 @@ I18N.nl={
   4:(n,r)=>["Keer 4",`Verdubbel twee keer: ${n} → ${n*2} → ${r}.`],
   3:(n,r)=>["Keer 3",`Reken keer 2 en tel het getal er nog een keer bij: ${n*2} + ${n} = ${r}.`],
   6:(n,r)=>["Keer 6",`Reken keer 5 en tel het getal er nog een keer bij: ${n*5} + ${n} = ${r}.`],
+  11:(n,r)=>["Keer 11",`Reken keer 10 en tel het getal er nog een keer bij: ${n*10} + ${n} = ${r}.`],
+  12:(n,r)=>["Keer 12",`Reken keer 10 en tel er keer 2 bij: ${n*10} + ${n*2} = ${r}.`],
   8:(n,r)=>["Keer 8",`Verdubbel drie keer: ${n} → ${n*2} → ${n*4} → ${r}.`],
   7:()=>["Zeven keer zeven","7 × 7 = 49. Deze moet je gewoon onthouden. Zeg hem 3 keer hardop!"]},
  sayMul:(a,b)=>`${a} keer ${b}`,sayDiv:(x,a)=>`${x} gedeeld door ${a}`,sayAns:(s,n)=>`${s} is ${n}`,
@@ -566,7 +585,7 @@ I18N.nl={
  dNote:"Vraag een ouder of de juf of meester om het diploma af te drukken en te ondertekenen.",dShareTitle:"Tafelkampioen-diploma",
  dHold:"Houd je vinger op het diploma om het in je foto's te bewaren en druk het dan af.",
  mapTitle:"Kaart van de kampioen",
- mapIntro:g=>`Een gouden vakje is een som die je uit je hoofd kent. Je hebt er al <b>${g} van de 100</b>. Rode vakjes komen vaker terug in het spel, zodat je ze kunt oefenen.`,
+ t12:"Tafels tot 12×12",t12Sub:"Voegt 11 en 12 toe aan de sommen, de kaart en het bord.",mapIntro:(g,t)=>`Een gouden vakje is een som die je uit je hoofd kent. Je hebt er al <b>${g} van de ${t}</b>. Rode vakjes komen vaker terug in het spel, zodat je ze kunt oefenen.`,
  legend:["nog niet gehad","oefenen","bijna","goed","heel goed","kampioen"],
  recTitle:"Mijn records",recTimed:"record tegen de klok",recStreak:"langste reeks",lastGames:"Laatste spellen",
  noGames:"Speel je eerste ronde, dan verschijnen hier je scores.",pts:" ptn",beat:n=>`Verbeter je record: haal ${n} ${n===1?"punt":"punten"} tegen de klok!`,
@@ -596,7 +615,7 @@ I18N.nl={
  zooP:["Bravo!","Super!","Knap!","Kampioen!","Ga zo door!","Wauw!","Top!","Geweldig!"],
  spaceP:["Strak!","Combo!","Raak!","Meesterlijk!","Level up!","Perfect!","Yes!","Raket!"],
  divSym:":",
- bTitle:"Bord 10×10",bSub:n=>`${n}/100 vakjes · vul de hele tafel in`,
+ bTitle:"Bord 10×10",bSub:(n,t)=>`${n}/${t} vakjes · vul de hele tafel in`,
  bLblOk:(r,c,v)=>`${r} keer ${c} is ${v}`,bLblBad:(r,c,v)=>`${r} keer ${c}: fout, ingevuld ${v}`,bLblEmpty:(r,c)=>`${r} keer ${c}, leeg vakje`,
  bEraseHint:"Tik op het doorgestreepte vakje dat je wilt uitgummen.",bFull:"De hele tafel is ingevuld!",bTap:"Tik op een leeg vakje en vul de uitkomst in.",
  bEraser:"Gum",bReady:"klaar!",bNew:"Nieuw bord",
@@ -631,6 +650,8 @@ I18N.it={
   4:(n,r)=>["Per 4",`Raddoppia due volte: ${n} → ${n*2} → ${r}.`],
   3:(n,r)=>["Per 3",`Fai per 2 e aggiungi il numero ancora una volta: ${n*2} + ${n} = ${r}.`],
   6:(n,r)=>["Per 6",`Fai per 5 e aggiungi il numero ancora una volta: ${n*5} + ${n} = ${r}.`],
+  11:(n,r)=>["Per 11",`Fai per 10 e aggiungi il numero ancora una volta: ${n*10} + ${n} = ${r}.`],
+  12:(n,r)=>["Per 12",`Fai per 10 e aggiungi per 2: ${n*10} + ${n*2} = ${r}.`],
   8:(n,r)=>["Per 8",`Raddoppia tre volte: ${n} → ${n*2} → ${n*4} → ${r}.`],
   7:()=>["Sette per sette","7 × 7 = 49. Questo va proprio imparato a memoria. Dillo ad alta voce 3 volte!"]},
  sayMul:(a,b)=>`${a} per ${b}`,sayDiv:(x,a)=>`${x} diviso ${a}`,sayAns:(s,n)=>`${s} fa ${n}`,
@@ -644,7 +665,7 @@ I18N.it={
  dNote:"Chiedi a un genitore o all'insegnante di stampare il diploma e firmarlo.",dShareTitle:"Diploma di Campione delle Tabelline",
  dHold:"Tieni premuto il dito sul diploma per salvarlo nelle foto, poi stampalo.",
  mapTitle:"Mappa dei campioni",
- mapIntro:g=>`Una casella d'oro è un'operazione che sai a memoria. Ne hai già <b>${g} su 100</b>. Le caselle rosse tornano più spesso nel gioco, così puoi esercitarti.`,
+ t12:"Tabelline fino a 12×12",t12Sub:"Aggiunge l'11 e il 12 alle domande, alla mappa e alla tabella.",mapIntro:(g,t)=>`Una casella d'oro è un'operazione che sai a memoria. Ne hai già <b>${g} su ${t}</b>. Le caselle rosse tornano più spesso nel gioco, così puoi esercitarti.`,
  legend:["non ancora","da ripassare","quasi","bene","molto bene","campione"],
  recTitle:"I miei record",recTimed:"record a tempo",recStreak:"serie più lunga",lastGames:"Ultime partite",
  noGames:"Gioca la prima partita e qui vedrai i tuoi risultati.",pts:" pt",beat:n=>`Batti il tuo record: fai ${n} ${n===1?"punto":"punti"} nel gioco a tempo!`,
@@ -674,7 +695,7 @@ I18N.it={
  zooP:["Bravo!","Super!","Grande!","Campione!","Continua così!","Wow!","Ottimo!","Fantastico!"],
  spaceP:["Pulito!","Combo!","Centro!","Magistrale!","Level up!","Perfetto!","Sì!","Razzo!"],
  divSym:":",
- bTitle:"Tabella 10×10",bSub:n=>`${n}/100 caselle · completa tutta la tavola`,
+ bTitle:"Tabella 10×10",bSub:(n,t)=>`${n}/${t} caselle · completa tutta la tavola`,
  bLblOk:(r,c,v)=>`${r} per ${c} fa ${v}`,bLblBad:(r,c,v)=>`${r} per ${c}: sbagliato, scritto ${v}`,bLblEmpty:(r,c)=>`${r} per ${c}, casella vuota`,
  bEraseHint:"Tocca la casella barrata che vuoi cancellare.",bFull:"Tutta la tavola è completa!",bTap:"Tocca una casella vuota e scrivi il risultato.",
  bEraser:"Gomma",bReady:"pronta!",bNew:"Nuova tabella",
@@ -709,6 +730,8 @@ I18N.es={
   4:(n,r)=>["Por 4",`Duplica dos veces: ${n} → ${n*2} → ${r}.`],
   3:(n,r)=>["Por 3",`Calcula por 2 y suma el número una vez más: ${n*2} + ${n} = ${r}.`],
   6:(n,r)=>["Por 6",`Calcula por 5 y suma el número una vez más: ${n*5} + ${n} = ${r}.`],
+  11:(n,r)=>["Por 11",`Calcula por 10 y suma el número una vez más: ${n*10} + ${n} = ${r}.`],
+  12:(n,r)=>["Por 12",`Calcula por 10 y suma por 2: ${n*10} + ${n*2} = ${r}.`],
   8:(n,r)=>["Por 8",`Duplica tres veces: ${n} → ${n*2} → ${n*4} → ${r}.`],
   7:()=>["Siete por siete","7 × 7 = 49. Este hay que aprenderlo de memoria. ¡Dilo en voz alta 3 veces!"]},
  sayMul:(a,b)=>`${a} por ${b}`,sayDiv:(x,a)=>`${x} entre ${a}`,sayAns:(s,n)=>`${s} es ${n}`,
@@ -722,7 +745,7 @@ I18N.es={
  dNote:"Pide a tu madre, tu padre o tu docente que imprima el diploma y lo firme.",dShareTitle:"Diploma de Campeón de las Tablas",
  dHold:"Mantén el dedo sobre el diploma para guardarlo en tus fotos y luego imprímelo.",
  mapTitle:"Mapa del campeón",
- mapIntro:g=>`Una casilla dorada es una operación que te sabes de memoria. Ya tienes <b>${g} de 100</b>. Las casillas rojas salen más a menudo en el juego para que las practiques.`,
+ t12:"Tablas hasta 12×12",t12Sub:"Añade el 11 y el 12 a las preguntas, al mapa y al tablero.",mapIntro:(g,t)=>`Una casilla dorada es una operación que te sabes de memoria. Ya tienes <b>${g} de ${t}</b>. Las casillas rojas salen más a menudo en el juego para que las practiques.`,
  legend:["todavía no","a practicar","casi","bien","muy bien","campeón"],
  recTitle:"Mis récords",recTimed:"récord contrarreloj",recStreak:"racha más larga",lastGames:"Últimas partidas",
  noGames:"Juega tu primera ronda y aquí aparecerán tus resultados.",pts:" ptos",beat:n=>`Bate tu récord: ¡consigue ${n} ${n===1?"punto":"puntos"} en contrarreloj!`,
@@ -752,7 +775,7 @@ I18N.es={
  zooP:["¡Bravo!","¡Súper!","¡Genial!","¡Campeón!","¡Sigue así!","¡Guau!","¡Estupendo!","¡Increíble!"],
  spaceP:["¡Limpio!","¡Combo!","¡En el blanco!","¡Magistral!","¡Level up!","¡Perfecto!","¡Sí!","¡Cohete!"],
  divSym:":",
- bTitle:"Tablero 10×10",bSub:n=>`${n}/100 casillas · completa toda la tabla`,
+ bTitle:"Tablero 10×10",bSub:(n,t)=>`${n}/${t} casillas · completa toda la tabla`,
  bLblOk:(r,c,v)=>`${r} por ${c} es ${v}`,bLblBad:(r,c,v)=>`${r} por ${c}: error, escrito ${v}`,bLblEmpty:(r,c)=>`${r} por ${c}, casilla vacía`,
  bEraseHint:"Toca la casilla tachada que quieres borrar.",bFull:"¡Toda la tabla está completa!",bTap:"Toca una casilla vacía y escribe el resultado.",
  bEraser:"Goma",bReady:"¡lista!",bNew:"Tablero nuevo",
@@ -875,10 +898,11 @@ if(isNew)track("nowe-urzadzenie","Nowe urządzenie (start wersji próbnej)",true
 const me=()=>db.profiles.find(p=>p.id===db.current);
 
 /* ---------- facts & mastery ---------- */
+const TN=p=>p&&p.t12?12:10;   /* zakres tabliczki gracza: 10×10 albo 12×12 (przełącznik na ekranie głównym) */
 const fk=(a,b)=>Math.min(a,b)+"x"+Math.max(a,b);
 function level(p,a,b){const f=p.facts[fk(a,b)];if(!f)return 0;const v=f.c-f.w*1.5;return v<0?1:v<1.5?2:v<3?3:v<5?4:5}
 function pick(p){
-  const pool=[];for(let a=1;a<=10;a++)for(let b=1;b<=10;b++){const l=level(p,a,b);pool.push([a,b,[3,6,5,3,1.5,.6][l]])}
+  const pool=[],N=TN(p);for(let a=1;a<=N;a++)for(let b=1;b<=N;b++){const l=level(p,a,b);pool.push([a,b,[3,6,5,3,1.5,.6][l]])}
   let t=pool.reduce((s,x)=>s+x[2],0)*Math.random();for(const x of pool){t-=x[2];if(t<=0)return x}return pool[0];
 }
 function makeQ(p,kind){
@@ -954,7 +978,7 @@ function vNewProfile(){
     const p=blank(n,animal,style);db.profiles.push(p);db.current=p.id;save();vHome()};
 }
 
-function rank(p){let g=0;for(let r=1;r<=10;r++)for(let c=1;c<=10;c++)if(level(p,r,c)>=4)g++;return L.ranks[Math.min(5,Math.floor(g/20))]}
+function rank(p){const N=TN(p);let g=0;for(let r=1;r<=N;r++)for(let c=1;c<=N;c++)if(level(p,r,c)>=4)g++;return L.ranks[Math.min(5,Math.floor(g/(N*N/5)))]}
 const lockTag=m=>canPlay(m)?"":L.fullTag;
 function vHome(){
   const p=me();setStyle();
@@ -964,8 +988,9 @@ function vHome(){
    <button class="mode" data-m="div" style="background:var(--blue)"><span class="sym">${L.divSym}</span><b>${L.div}</b><small>${lockTag("div")||L.q10}</small></button>
    <button class="mode" data-m="mix" style="background:var(--violet)"><span class="sym">±</span><b>${L.mix}</b><small>${lockTag("mix")||L.mixSub}</small></button>
    <button class="mode" data-m="time" style="background:var(--orange)"><span class="sym">60</span><b>${L.time}</b><small>${lockTag("time")||L.record+": "+p.bestTimed}</small></button>
-   <button class="mode wide" id="board" style="background:var(--mint)"><span class="sym">10×10</span><b>${L.bTitle}</b><small>${lockTag("mul")||L.bSub(p.board&&Object.values(p.board.cells).filter(x=>x.ok).length||0)}</small></button>
+   <button class="mode wide" id="board" style="background:var(--mint)"><span class="sym">${TN(p)}×${TN(p)}</span><b>${bTitle(TN(p))}</b><small>${lockTag("mul")||L.bSub(p.board?bGood(p.board,TN(p)):0,TN(p)*TN(p))}</small></button>
   </div>
+  <label class="t12"><input type="checkbox" id="t12"${p.t12?" checked":""}><span><b>${L.t12}</b><small>${L.t12Sub}</small></span></label>
   <div class="extras">
    <button class="extra" id="zoo">${rosette(1,10)}${T.zoo}<small style="color:var(--muted)">${p.zoo.length}/24</small></button>
    <button class="extra" id="map"><svg viewBox="0 0 46 46" aria-hidden="true">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${c*11+1}" y="${r*11+1}" width="9" height="9" rx="2" fill="${["#ff8a9a","#ffb36b","#ffe066","#5fdca8","#ffc928"][(r+c)%5]}"/>`).join("")).join("")}</svg>${L.map}<small style="color:var(--muted)">${L.mapSub}</small></button>
@@ -974,6 +999,7 @@ function vHome(){
   ${p.example?'<p class="note">${L.exampleNote}</p>':""}`;
   app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>play(b.dataset.m));
   app.querySelector("#sw").onclick=vProfiles;
+  app.querySelector("#t12").onchange=e=>{p.t12=e.target.checked;save();vHome()};
   if(!isStandalone()&&!NATIVE){const ib=document.createElement("button");ib.className="big alt";ib.textContent=L.addHome;ib.onclick=install;app.appendChild(ib)}
   if(!isFull()&&promoOn()){const b=document.createElement("div");b.className="promo";
     const dl=Math.max(1,Math.ceil((PROMO_END-Date.now())/864e5));
@@ -1040,7 +1066,7 @@ function showPop(ms,cb){
 }
 /* Sztuczka nauczycielki: prosty sposób, jak dojść do wyniku, dobrany do łatwiejszego z dwóch czynników. */
 function trick(a,b){
-  const ord=[1,10,2,5,9,4,3,6,8];let k=ord.find(n=>n===a||n===b),n=k===a?b:a;
+  const ord=[1,10,2,5,9,4,3,6,8,11,12];let k=ord.find(n=>n===a||n===b),n=k===a?b:a;
   if(k===undefined)k=7;
   const [t,st]=L.tricks[k](n,n*k);return{t,s:st};
 }
@@ -1157,21 +1183,21 @@ async function vDiploma(){
   };
 }
 function vMap(){
-  const p=me();let cells='<div></div>';
-  for(let c=1;c<=10;c++)cells+=`<div class="h">${c}</div>`;
-  for(let r=1;r<=10;r++){cells+=`<div class="h">${r}</div>`;for(let c=1;c<=10;c++)cells+=`<div class="lv${level(p,r,c)}">${r*c}</div>`}
-  let gold=0;for(let r=1;r<=10;r++)for(let c=1;c<=10;c++)if(level(p,r,c)===5)gold++;
+  const p=me(),N=TN(p);let cells='<div></div>';
+  for(let c=1;c<=N;c++)cells+=`<div class="h">${c}</div>`;
+  for(let r=1;r<=N;r++){cells+=`<div class="h">${r}</div>`;for(let c=1;c<=N;c++)cells+=`<div class="lv${level(p,r,c)}">${r*c}</div>`}
+  let gold=0;for(let r=1;r<=N;r++)for(let c=1;c<=N;c++)if(level(p,r,c)===5)gold++;
   app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.mapTitle}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
-   <p style="margin:0">${L.mapIntro(gold)}</p>
-   <div class="mapwrap"><div class="map">${cells}</div></div>
+   <p style="margin:0">${L.mapIntro(gold,N*N)}</p>
+   <div class="mapwrap"><div class="map m${N}">${cells}</div></div>
    <div class="legend">${L.legend.map((t,i)=>`<span><i class="lv${i}"></i>${t}</span>`).join("")}</div>
   </div>`;
   app.querySelector(".back").onclick=vHome;
 }
 /* nazwa trybu w historii gier: nowe wpisy mają klucz trybu (k), starsze zapisane po polsku (m) */
 const PL_MODES={"Mnożenie":"mul","Dzielenie":"div","Mieszane":"mix","Na czas":"time","Plansza 10×10":"board"};
-function roundName(r){const k=r.k||PL_MODES[r.m];return k==="board"?L.bTitle:k&&L[k]?L[k]:(r.m||"")}
+function roundName(r){const k=r.k||PL_MODES[r.m];return k==="board"?bTitle(r.n||10):k&&L[k]?L[k]:(r.m||"")}
 function vRecords(){
   const p=me();
   app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.recTitle}</h1></div>
@@ -1182,36 +1208,42 @@ function vRecords(){
   app.querySelector(".back").onclick=vHome;
 }
 
-/* ---------- plansza 10×10: dziecko samo wybiera pole i wpisuje wynik ----------
+/* ---------- plansza 10×10 albo 12×12: dziecko samo wybiera pole i wpisuje wynik ----------
    Dobry wynik zostaje na planszy. Zły zostaje przekreślony czerwonym krzyżykiem.
    Po 2 dobrych odpowiedziach z rzędu dziecko dostaje gumkę: może zmazać jedno przekreślone pole i spróbować jeszcze raz.
    Postęp zapisuje się w profilu gracza, więc planszę można kończyć na raty. */
+/* rozmiar planszy idzie za przełącznikiem gracza: 10×10 (100 pól) albo 12×12 (144 pola) */
+let BN=10,BT=100;
+const bTitle=n=>L.bTitle.replace("10×10",n+"×"+n);
+const bCount=(bd,n,ok)=>Object.entries(bd.cells).filter(([k,x])=>{const [r,c]=k.split("x").map(Number);return !!x.ok===ok&&r<=n&&c<=n}).length;
+const bGood=(bd,n)=>bCount(bd,n,true),bBad=(bd,n)=>bCount(bd,n,false);
 let B=null;
 function vBoard(){
   const p=me();
   if(!p.board)p.board={cells:{},streak:0,miss:0};
+  BN=TN(p);BT=BN*BN;
   B={sel:null,input:"",erase:false,lock:false};
   drawBoard();
 }
 function drawBoard(){
-  const p=me(),bd=p.board,cells=bd.cells,good=Object.values(cells).filter(x=>x.ok).length,bad=Object.values(cells).filter(x=>!x.ok).length;
+  const p=me(),bd=p.board,cells=bd.cells,good=bGood(bd,BN),bad=bBad(bd,BN);
   const has=bd.streak>=2,sel=B.sel;
   let g='<div></div>';
-  for(let c=1;c<=10;c++)g+=`<div class="h${sel&&sel[1]===c?" on":""}">${c}</div>`;
-  for(let r=1;r<=10;r++){g+=`<div class="h${sel&&sel[0]===r?" on":""}">${r}</div>`;
-    for(let c=1;c<=10;c++){const x=cells[r+"x"+c],isSel=sel&&sel[0]===r&&sel[1]===c;
+  for(let c=1;c<=BN;c++)g+=`<div class="h${sel&&sel[1]===c?" on":""}">${c}</div>`;
+  for(let r=1;r<=BN;r++){g+=`<div class="h${sel&&sel[0]===r?" on":""}">${r}</div>`;
+    for(let c=1;c<=BN;c++){const x=cells[r+"x"+c],isSel=sel&&sel[0]===r&&sel[1]===c;
       const cls=isSel?"sel":x?(x.ok?"ok":"bad"):"";
       const lab=x?(x.ok?L.bLblOk(r,c,x.v):L.bLblBad(r,c,x.v)):L.bLblEmpty(r,c);
       g+=`<button class="c ${cls}" data-r="${r}" data-c="${c}" aria-label="${lab}">${isSel?(B.input||"?"):x?x.v:""}</button>`}}
   const q=sel?`<span>${sel[0]} × ${sel[1]} = <span class="ans">${B.input||"?"}</span></span>`
     :B.erase?`<small>${L.bEraseHint}</small>`
-    :`<small>${good===100?L.bFull:L.bTap}</small>`;
-  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.bTitle}</h1></div>
-  <div class="bd-info"><span class="pill">✓ ${good}/100</span><span class="pill">✗ ${bad}</span>
+    :`<small>${good>=BT?L.bFull:L.bTap}</small>`;
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${bTitle(BN)}</h1></div>
+  <div class="bd-info"><span class="pill">✓ ${good}/${BT}</span><span class="pill">✗ ${bad}</span>
    <button class="eraser${has?" on":""}" id="er" aria-pressed="${B.erase}">🧽 ${L.bEraser} ${has?L.bReady:`${Math.min(bd.streak,2)}/2`}</button></div>
-  <div class="sheet board${B.erase?" erase":""}" id="bd">${g}</div>
+  <div class="sheet board b${BN}${B.erase?" erase":""}" id="bd">${g}</div>
   <div class="sheet bd-q" id="bq">${q}</div>
-  ${good===100?`<button class="big" id="new">${L.bNew}</button>`:
+  ${good>=BT?`<button class="big" id="new">${L.bNew}</button>`:
   `<div class="keys bkeys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join("")}
    <button class="key del" data-k="del" aria-label="${L.del}">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">OK</button></div>`}
   <p class="note">${L.bNote}${good||bad?` <button id="clr" style="background:none;color:inherit;text-decoration:underline;font-weight:800;padding:0">${L.bRestart}</button>`:""}</p>`;
@@ -1252,21 +1284,21 @@ function bCheck(){
   p.facts[key]=p.facts[key]||{c:0,w:0};p.facts[key][good?"c":"w"]++;
   if(good)bd.streak++;else{bd.streak=0;bd.miss++}
   B.sel=null;B.input="";save();
-  const full=Object.values(bd.cells).filter(x=>x.ok).length===100;
+  const full=bGood(bd,BN)>=BT;
   if(full)return bDone();
   if(!good){drawBoard();const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>${L.bOops(r,c,bd.cells[r+"x"+c].v)}</small>`;return}
   const justGot=bd.streak===2;
   drawBoard();
-  if(justGot&&Object.values(bd.cells).some(x=>!x.ok)){const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>${L.bGot}</small>`}
+  if(justGot&&bBad(bd,BN)){const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>${L.bGot}</small>`}
 }
 function bDone(){
   const p=me(),bd=p.board;let newAnimal=null;
   const free=ANIMALS.map((_,i)=>i).filter(i=>!p.zoo.includes(i));if(free.length){newAnimal=free[Math.floor(Math.random()*free.length)];p.zoo.push(newAnimal)}
-  const d=new Date();p.rounds.unshift({k:"board",s:100,t:100,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);
+  const d=new Date();p.rounds.unshift({k:"board",n:BN,s:BT,t:BT,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);
   save();
   app.innerHTML=`<div class="sheet result">
    <h2 style="font-size:1.6rem">${L.bFull}</h2>
-   <div class="score">100/100</div>
+   <div class="score">${BT}/${BT}</div>
    <p style="margin:0;color:var(--muted)">${L.bMisses(bd.miss)}</p>
    ${newAnimal!==null?`<div class="rosette" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${NAMES[newAnimal]}!</p>`:""}
   </div>
