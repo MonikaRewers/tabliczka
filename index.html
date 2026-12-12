@@ -996,7 +996,7 @@ function play(mode){
   const p=me();
   G={mode,kind:mode==="time"?"mix":mode,i:0,total:mode==="time"?Infinity:10,ok:0,streak:0,best:0,input:"",q:null,end:mode==="time"?Date.now()+60000:0,lock:false};
   next();
-  if(mode==="time"){timer=setInterval(()=>{const left=Math.max(0,Math.ceil((G.end-Date.now())/1000));const el=document.getElementById("tl");if(el)el.textContent=left+" s";const bar=document.getElementById("bar");if(bar)bar.style.width=(left/60*100)+"%";if(left<=0)finish()},250)}
+  if(mode==="time"){timer=setInterval(()=>{if(G.hintAt)return;const left=Math.max(0,Math.ceil((G.end-Date.now())/1000));const el=document.getElementById("tl");if(el)el.textContent=left+" s";const bar=document.getElementById("bar");if(bar)bar.style.width=(left/60*100)+"%";if(left<=0)finish()},250)}
 }
 function next(){G.q=makeQ(me(),G.kind);G.input="";G.lock=false;vGame()}
 function vGame(){
@@ -1022,7 +1022,7 @@ function press(k){
   else if(G.input.length<3)G.input+=k;
   const a=document.getElementById("ans");if(a)a.textContent=G.input||"?";
 }
-document.addEventListener("keydown",e=>{if(!G||!document.getElementById("qcard"))return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("del");else if(e.key==="Enter")press("ok")});
+document.addEventListener("keydown",e=>{if(G&&G.hintAt&&e.key==="Enter"&&!e.repeat){e.preventDefault();closeHint();return}if(!G||!document.getElementById("qcard"))return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("del");else if(e.key==="Enter")press("ok")});
 
 function check(){
   const p=me(),q=G.q,good=+G.input===q.ans,key=fk(q.a,q.b);
@@ -1055,9 +1055,19 @@ function vFamily(q){
    <div class="trick"><div class="tt">💡 ${L.trick}: ${tr.t}</div><div>${div?L.trickFor(q.a,q.b)+(/^\d/.test(tr.s)?tr.s:tr.s[0].toLowerCase()+tr.s.slice(1)):tr.s}</div></div>
    <button class="big" id="go">${L.next}</button>
   </div>`;
-  app.querySelector("#go").onclick=advance;
+  /* Podpowiedź zostaje na ekranie, aż dziecko samo kliknie „Dalej” albo naciśnie Enter.
+     W grze na czas zegar stoi, dopóki podpowiedź jest widoczna. Przez pierwszą chwilę przycisk
+     nie reaguje, żeby przypadkowe drugie stuknięcie w OK nie zamknęło podpowiedzi od razu. */
+  G.hintAt=Date.now();
+  const go=app.querySelector("#go");go.disabled=true;go.style.opacity=".5";
+  setTimeout(()=>{go.disabled=false;go.style.opacity=""},1200);
+  go.onclick=closeHint;
   say(L.sayAns(spoken(q),q.ans));
-  if(G.mode==="time")setTimeout(()=>{if(document.getElementById("go"))advance()},3200);
+}
+function closeHint(){
+  const go=document.getElementById("go");if(!G||!G.hintAt||!go||go.disabled)return;
+  if(G.mode==="time")G.end+=Date.now()-G.hintAt;
+  G.hintAt=0;hush();advance();
 }
 function finish(){
   if(G.done)return;G.done=true;clearInterval(timer);hush();const p=me(),timed=G.mode==="time";
