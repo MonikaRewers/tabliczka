@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -40,11 +40,14 @@ body[data-style="mistrz"] .mode b{text-transform:uppercase;letter-spacing:.04em;
 body[data-style="mistrz"] .pop .praise{transform:skewX(-8deg);text-transform:uppercase;letter-spacing:.06em;color:var(--yellow)}
 body[data-style="mistrz"] .scallop{display:none}
 .rank{display:inline-block;margin-top:2px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);font-family:var(--body)}
+/* Aplikacja zawsze w rozmiarze ekranu: bez powiększania podwójnym stuknięciem i szczypaniem (iPhone i Android) */
 html,body{min-height:100%}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%}
+body{touch-action:manipulation}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:600;
   background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.08) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.06) 0 2px,transparent 3px);
   background-size:38px 38px,52px 52px;overflow-x:hidden}
-#app{max-width:520px;margin:0 auto;box-sizing:border-box;
+#app{max-width:520px;width:100%;min-width:0;margin:0 auto;box-sizing:border-box;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:max(14px,env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-bottom,0px));
   display:flex;flex-direction:column;gap:14px}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
@@ -59,7 +62,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--yellow);outline
 .top .who{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px 4px 4px;font-weight:800}
 .back{background:rgba(0,0,0,.2);color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.4rem}
 
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .mode{border-radius:var(--r);padding:16px 12px 14px;color:#fff;text-align:left;box-shadow:0 6px 0 var(--shadow);position:relative;overflow:hidden;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;transition:transform .12s}
 .mode:active{transform:translateY(4px);box-shadow:0 2px 0 var(--shadow)}
 .mode b{font-family:var(--display);font-size:1.35rem;line-height:1}
@@ -167,6 +170,8 @@ input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:1.2rem;
 .t12 input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--yellow);cursor:pointer}
 .t12 b{display:block;font-family:var(--display);font-size:1.15rem}
 .t12 small{display:block;opacity:.85;font-size:.85rem}
+.t12>span{flex:1;min-width:0;overflow-wrap:anywhere}
+#app>*:not(.board){min-width:0;max-width:100%}
 .board .h{display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--muted);font-size:.95rem;aspect-ratio:1;border-radius:6px}
 .board.b12 .h{font-size:clamp(.7rem,3vw,.95rem);aspect-ratio:auto;min-height:100%;border-radius:5px}
 @media (max-width:430px){.sheet.board.b12{margin-inline:-10px;padding:5px}} /* mały telefon: plansza prawie do krawędzi ekranu, żeby pola 12×12 były jak największe */
@@ -932,6 +937,8 @@ const spoken=q=>q.kind==="mul"?L.sayMul(q.a,q.b):L.sayDiv(q.a*q.b,q.a);
 
 /* ---------- views ---------- */
 const app=document.getElementById("app");
+/* iPhone: blokada powiększania szczypaniem (Safari czasem pomija user-scalable=no) */
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function avatar(p,size){return `<span class="avatar" style="${size?`width:${size}px;height:${size}px`:""}">${rosette(p.animal,10,p.style)}<span>${(p.style==="mistrz"?SPACE_A:ZOO_A)[p.animal]}</span></span>`}
 function setStyle(){const st=(me()&&me().style)||"maluch";document.body.dataset.style=st;useSet(st)}
