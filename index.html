@@ -282,7 +282,7 @@ I18N.pl={
  dNote:"Poproś rodzica albo nauczyciela, żeby wydrukował dyplom i się podpisał.",dShareTitle:"Dyplom Mistrza Tabliczki",
  dHold:"Przytrzymaj palec na dyplomie, żeby go zapisać w zdjęciach, a potem wydrukuj.",
  mapTitle:"Mapa mistrzostwa",
- repBtn:"📩 Wyślij raport rodzicowi",repWait:"Zagraj najpierw kilka rund, a raport będzie gotowy.",repGate:"Raport o postępach wysyła dorosły. Poproś rodzica, żeby wpisał wynik działania:",repTitle:(n,d)=>`${n} – postępy w Mattaboo (${d})`,repKnow:(g,t)=>`✅ Zna na pamięć ${g} z ${t} działań`,repPractice:"🔴 Do poćwiczenia",repNone:"🌟 Nie ma działań, z którymi ma kłopot",repZoo:n=>`🦊 Zoo: ${n} z 24 zwierzątek`,repRecord:n=>`⏱ Rekord w grze na czas: ${n}`,repStreak:n=>`🔥 Najdłuższa seria dobrych odpowiedzi: ${n}`,repFoot:"Mattaboo – tabliczka mnożenia i dzielenia · www.revers.com.pl",repCopied:"Raport skopiowany. Wklej go w wiadomości.",
+ repBtn:"📩 Wyślij raport rodzicowi",brag:"📣 Pochwal się rekordem",bragGate:"Rekordem chwali się dorosły. Poproś rodzica, żeby wpisał wynik działania:",cardRec:"REKORD W GRZE NA CZAS",cardSub:"w 60 sekund",cardChal:"Pobijesz mój rekord? 💪",cardFoot:"tabliczka mnożenia i dzielenia",cardTitle:"Mój rekord w Mattaboo",repWait:"Zagraj najpierw kilka rund, a raport będzie gotowy.",repGate:"Raport o postępach wysyła dorosły. Poproś rodzica, żeby wpisał wynik działania:",repTitle:(n,d)=>`${n} – postępy w Mattaboo (${d})`,repKnow:(g,t)=>`✅ Zna na pamięć ${g} z ${t} działań`,repPractice:"🔴 Do poćwiczenia",repNone:"🌟 Nie ma działań, z którymi ma kłopot",repZoo:n=>`🦊 Zoo: ${n} z 24 zwierzątek`,repRecord:n=>`⏱ Rekord w grze na czas: ${n}`,repStreak:n=>`🔥 Najdłuższa seria dobrych odpowiedzi: ${n}`,repFoot:"Mattaboo – tabliczka mnożenia i dzielenia · www.revers.com.pl",repCopied:"Raport skopiowany. Wklej go w wiadomości.",
  t12:"Tabliczka do 12×12",t12Sub:"Dodaje liczby 11 i 12 do zadań, mapy i planszy.",mapIntro:(g,t)=>`Złote pole to działanie, które znasz na pamięć. Masz już <b>${g} ${t>100?"z":"ze"} ${t}</b>. Czerwone pola pojawiają się w grze częściej, żeby je poćwiczyć.`,
  legend:["jeszcze nie było","do poćwiczenia","prawie","dobrze","bardzo dobrze","mistrz"],
  recTitle:"Moje rekordy",recTimed:"rekord na czas",recStreak:"najdłuższa seria",lastGames:"Ostatnie gry",
@@ -364,7 +364,7 @@ I18N.en={
  dNote:"Ask a parent or teacher to print the certificate and sign it.",dShareTitle:"Times Tables Champion certificate",
  dHold:"Press and hold the certificate to save it to your photos, then print it.",
  mapTitle:"Map of mastery",
- repBtn:"📩 Send a report to a parent",repWait:"Play a few rounds first and the report will be ready.",repGate:"A grown-up sends the progress report. Ask a parent to type in the answer:",repTitle:(n,d)=>`${n} – progress in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Knows ${g} of ${t} facts by heart`,repPractice:"🔴 To practise",repNone:"🌟 No facts causing trouble",repZoo:n=>`🦊 Zoo: ${n} of 24 animals`,repRecord:n=>`⏱ Beat-the-clock record: ${n}`,repStreak:n=>`🔥 Longest streak of right answers: ${n}`,repFoot:"Mattaboo – times tables · www.revers.com.pl",repCopied:"Report copied. Paste it into a message.",
+ repBtn:"📩 Send a report to a parent",brag:"📣 Show off your record",bragGate:"A grown-up shares the record. Ask a parent to type in the answer:",cardRec:"BEAT-THE-CLOCK RECORD",cardSub:"in 60 seconds",cardChal:"Can you beat my record? 💪",cardFoot:"times tables game",cardTitle:"My Mattaboo record",repWait:"Play a few rounds first and the report will be ready.",repGate:"A grown-up sends the progress report. Ask a parent to type in the answer:",repTitle:(n,d)=>`${n} – progress in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Knows ${g} of ${t} facts by heart`,repPractice:"🔴 To practise",repNone:"🌟 No facts causing trouble",repZoo:n=>`🦊 Zoo: ${n} of 24 animals`,repRecord:n=>`⏱ Beat-the-clock record: ${n}`,repStreak:n=>`🔥 Longest streak of right answers: ${n}`,repFoot:"Mattaboo – times tables · www.revers.com.pl",repCopied:"Report copied. Paste it into a message.",
  t12:"Tables up to 12×12",t12Sub:"Adds 11 and 12 to the questions, the map and the board.",mapIntro:(g,t)=>`A gold square is a sum you know by heart. You have <b>${g} out of ${t}</b> so far. Red squares come up more often in the game so you can practise them.`,
  legend:["not yet","needs practice","nearly","good","very good","champion"],
  recTitle:"My records",recTimed:"beat the clock best",recStreak:"longest streak",lastGames:"Recent games",
@@ -445,7 +445,7 @@ I18N.de={
  dNote:"Bitte Eltern oder Lehrkraft, die Urkunde auszudrucken und zu unterschreiben.",dShareTitle:"Einmaleins-Meister-Urkunde",
  dHold:"Halte den Finger auf die Urkunde, um sie in den Fotos zu speichern, und drucke sie dann aus.",
  mapTitle:"Meisterkarte",
- repBtn:"📩 Bericht an die Eltern senden",repWait:"Spiele zuerst ein paar Runden, dann ist der Bericht fertig.",repGate:"Den Bericht sendet ein Erwachsener. Bitte deine Eltern, das Ergebnis einzugeben:",repTitle:(n,d)=>`${n} – Fortschritt in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Kann ${g} von ${t} Aufgaben auswendig`,repPractice:"🔴 Noch üben",repNone:"🌟 Keine Aufgaben, die Probleme machen",repZoo:n=>`🦊 Zoo: ${n} von 24 Tieren`,repRecord:n=>`⏱ Rekord gegen die Uhr: ${n}`,repStreak:n=>`🔥 Längste Serie richtiger Antworten: ${n}`,repFoot:"Mattaboo – Einmaleins · www.revers.com.pl",repCopied:"Bericht kopiert. Füge ihn in eine Nachricht ein.",
+ repBtn:"📩 Bericht an die Eltern senden",brag:"📣 Rekord teilen",bragGate:"Den Rekord teilt ein Erwachsener. Bitte deine Eltern, das Ergebnis einzugeben:",cardRec:"REKORD GEGEN DIE UHR",cardSub:"in 60 Sekunden",cardChal:"Schlägst du meinen Rekord? 💪",cardFoot:"Einmaleins-Spiel",cardTitle:"Mein Mattaboo-Rekord",repWait:"Spiele zuerst ein paar Runden, dann ist der Bericht fertig.",repGate:"Den Bericht sendet ein Erwachsener. Bitte deine Eltern, das Ergebnis einzugeben:",repTitle:(n,d)=>`${n} – Fortschritt in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Kann ${g} von ${t} Aufgaben auswendig`,repPractice:"🔴 Noch üben",repNone:"🌟 Keine Aufgaben, die Probleme machen",repZoo:n=>`🦊 Zoo: ${n} von 24 Tieren`,repRecord:n=>`⏱ Rekord gegen die Uhr: ${n}`,repStreak:n=>`🔥 Längste Serie richtiger Antworten: ${n}`,repFoot:"Mattaboo – Einmaleins · www.revers.com.pl",repCopied:"Bericht kopiert. Füge ihn in eine Nachricht ein.",
  t12:"Einmaleins bis 12×12",t12Sub:"Nimmt die 11 und 12 dazu: in den Aufgaben, auf der Karte und auf der Tafel.",mapIntro:(g,t)=>`Ein goldenes Feld ist eine Aufgabe, die du auswendig kannst. Du hast schon <b>${g} von ${t}</b>. Rote Felder kommen im Spiel öfter dran, damit du sie üben kannst.`,
  legend:["noch nicht dran","üben","fast","gut","sehr gut","Meister"],
  recTitle:"Meine Rekorde",recTimed:"Rekord gegen die Uhr",recStreak:"längste Serie",lastGames:"Letzte Spiele",
@@ -526,7 +526,7 @@ I18N.fr={
  dNote:"Demande à un parent ou à ton enseignant d'imprimer le diplôme et de le signer.",dShareTitle:"Diplôme de champion des tables",
  dHold:"Appuie longuement sur le diplôme pour l'enregistrer dans tes photos, puis imprime-le.",
  mapTitle:"Carte des champions",
- repBtn:"📩 Envoyer un bilan aux parents",repWait:"Joue d'abord quelques parties et le bilan sera prêt.",repGate:"C'est un adulte qui envoie le bilan. Demande à un parent d'écrire le résultat :",repTitle:(n,d)=>`${n} – progrès dans Mattaboo (${d})`,repKnow:(g,t)=>`✅ Connaît par cœur ${g} calculs sur ${t}`,repPractice:"🔴 À travailler",repNone:"🌟 Aucun calcul ne pose problème",repZoo:n=>`🦊 Zoo : ${n} animaux sur 24`,repRecord:n=>`⏱ Record au chrono : ${n}`,repStreak:n=>`🔥 Plus longue série de bonnes réponses : ${n}`,repFoot:"Mattaboo – tables de multiplication · www.revers.com.pl",repCopied:"Bilan copié. Colle-le dans un message.",
+ repBtn:"📩 Envoyer un bilan aux parents",brag:"📣 Partager mon record",bragGate:"C'est un adulte qui partage le record. Demande à un parent d'écrire le résultat :",cardRec:"RECORD AU CHRONO",cardSub:"en 60 secondes",cardChal:"Tu bats mon record ? 💪",cardFoot:"jeu des tables de multiplication",cardTitle:"Mon record Mattaboo",repWait:"Joue d'abord quelques parties et le bilan sera prêt.",repGate:"C'est un adulte qui envoie le bilan. Demande à un parent d'écrire le résultat :",repTitle:(n,d)=>`${n} – progrès dans Mattaboo (${d})`,repKnow:(g,t)=>`✅ Connaît par cœur ${g} calculs sur ${t}`,repPractice:"🔴 À travailler",repNone:"🌟 Aucun calcul ne pose problème",repZoo:n=>`🦊 Zoo : ${n} animaux sur 24`,repRecord:n=>`⏱ Record au chrono : ${n}`,repStreak:n=>`🔥 Plus longue série de bonnes réponses : ${n}`,repFoot:"Mattaboo – tables de multiplication · www.revers.com.pl",repCopied:"Bilan copié. Colle-le dans un message.",
  t12:"Tables jusqu'à 12×12",t12Sub:"Ajoute 11 et 12 aux calculs, à la carte et à la grille.",mapIntro:(g,t)=>`Une case dorée, c'est un calcul que tu connais par cœur. Tu en as déjà <b>${g} sur ${t}</b>. Les cases rouges reviennent plus souvent dans le jeu pour que tu t'entraînes.`,
  legend:["pas encore vu","à revoir","presque","bien","très bien","champion"],
  recTitle:"Mes records",recTimed:"record au chrono",recStreak:"plus longue série",lastGames:"Dernières parties",
@@ -607,7 +607,7 @@ I18N.nl={
  dNote:"Vraag een ouder of de juf of meester om het diploma af te drukken en te ondertekenen.",dShareTitle:"Tafelkampioen-diploma",
  dHold:"Houd je vinger op het diploma om het in je foto's te bewaren en druk het dan af.",
  mapTitle:"Kaart van de kampioen",
- repBtn:"📩 Stuur een verslag naar ouders",repWait:"Speel eerst een paar rondes, dan is het verslag klaar.",repGate:"Een volwassene stuurt het verslag. Vraag een ouder om het antwoord in te typen:",repTitle:(n,d)=>`${n} – voortgang in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Kent ${g} van de ${t} sommen uit het hoofd`,repPractice:"🔴 Nog oefenen",repNone:"🌟 Geen sommen die moeilijk gaan",repZoo:n=>`🦊 Dierentuin: ${n} van 24 dieren`,repRecord:n=>`⏱ Record tegen de klok: ${n}`,repStreak:n=>`🔥 Langste reeks goede antwoorden: ${n}`,repFoot:"Mattaboo – tafels oefenen · www.revers.com.pl",repCopied:"Verslag gekopieerd. Plak het in een bericht.",
+ repBtn:"📩 Stuur een verslag naar ouders",brag:"📣 Deel je record",bragGate:"Een volwassene deelt het record. Vraag een ouder om het antwoord in te typen:",cardRec:"RECORD TEGEN DE KLOK",cardSub:"in 60 seconden",cardChal:"Verbreek jij mijn record? 💪",cardFoot:"tafels-spel",cardTitle:"Mijn Mattaboo-record",repWait:"Speel eerst een paar rondes, dan is het verslag klaar.",repGate:"Een volwassene stuurt het verslag. Vraag een ouder om het antwoord in te typen:",repTitle:(n,d)=>`${n} – voortgang in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Kent ${g} van de ${t} sommen uit het hoofd`,repPractice:"🔴 Nog oefenen",repNone:"🌟 Geen sommen die moeilijk gaan",repZoo:n=>`🦊 Dierentuin: ${n} van 24 dieren`,repRecord:n=>`⏱ Record tegen de klok: ${n}`,repStreak:n=>`🔥 Langste reeks goede antwoorden: ${n}`,repFoot:"Mattaboo – tafels oefenen · www.revers.com.pl",repCopied:"Verslag gekopieerd. Plak het in een bericht.",
  t12:"Tafels tot 12×12",t12Sub:"Voegt 11 en 12 toe aan de sommen, de kaart en het bord.",mapIntro:(g,t)=>`Een gouden vakje is een som die je uit je hoofd kent. Je hebt er al <b>${g} van de ${t}</b>. Rode vakjes komen vaker terug in het spel, zodat je ze kunt oefenen.`,
  legend:["nog niet gehad","oefenen","bijna","goed","heel goed","kampioen"],
  recTitle:"Mijn records",recTimed:"record tegen de klok",recStreak:"langste reeks",lastGames:"Laatste spellen",
@@ -688,7 +688,7 @@ I18N.it={
  dNote:"Chiedi a un genitore o all'insegnante di stampare il diploma e firmarlo.",dShareTitle:"Diploma di Campione delle Tabelline",
  dHold:"Tieni premuto il dito sul diploma per salvarlo nelle foto, poi stampalo.",
  mapTitle:"Mappa dei campioni",
- repBtn:"📩 Invia un resoconto ai genitori",repWait:"Gioca prima qualche partita e il resoconto sarà pronto.",repGate:"Il resoconto lo invia un adulto. Chiedi a un genitore di scrivere il risultato:",repTitle:(n,d)=>`${n} – progressi in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Sa a memoria ${g} operazioni su ${t}`,repPractice:"🔴 Da ripassare",repNone:"🌟 Nessuna operazione difficile",repZoo:n=>`🦊 Zoo: ${n} animali su 24`,repRecord:n=>`⏱ Record contro il tempo: ${n}`,repStreak:n=>`🔥 Serie più lunga di risposte giuste: ${n}`,repFoot:"Mattaboo – tabelline · www.revers.com.pl",repCopied:"Resoconto copiato. Incollalo in un messaggio.",
+ repBtn:"📩 Invia un resoconto ai genitori",brag:"📣 Condividi il record",bragGate:"Il record lo condivide un adulto. Chiedi a un genitore di scrivere il risultato:",cardRec:"RECORD CONTRO IL TEMPO",cardSub:"in 60 secondi",cardChal:"Batti il mio record? 💪",cardFoot:"gioco delle tabelline",cardTitle:"Il mio record su Mattaboo",repWait:"Gioca prima qualche partita e il resoconto sarà pronto.",repGate:"Il resoconto lo invia un adulto. Chiedi a un genitore di scrivere il risultato:",repTitle:(n,d)=>`${n} – progressi in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Sa a memoria ${g} operazioni su ${t}`,repPractice:"🔴 Da ripassare",repNone:"🌟 Nessuna operazione difficile",repZoo:n=>`🦊 Zoo: ${n} animali su 24`,repRecord:n=>`⏱ Record contro il tempo: ${n}`,repStreak:n=>`🔥 Serie più lunga di risposte giuste: ${n}`,repFoot:"Mattaboo – tabelline · www.revers.com.pl",repCopied:"Resoconto copiato. Incollalo in un messaggio.",
  t12:"Tabelline fino a 12×12",t12Sub:"Aggiunge l'11 e il 12 alle domande, alla mappa e alla tabella.",mapIntro:(g,t)=>`Una casella d'oro è un'operazione che sai a memoria. Ne hai già <b>${g} su ${t}</b>. Le caselle rosse tornano più spesso nel gioco, così puoi esercitarti.`,
  legend:["non ancora","da ripassare","quasi","bene","molto bene","campione"],
  recTitle:"I miei record",recTimed:"record a tempo",recStreak:"serie più lunga",lastGames:"Ultime partite",
@@ -769,7 +769,7 @@ I18N.es={
  dNote:"Pide a tu madre, tu padre o tu docente que imprima el diploma y lo firme.",dShareTitle:"Diploma de Campeón de las Tablas",
  dHold:"Mantén el dedo sobre el diploma para guardarlo en tus fotos y luego imprímelo.",
  mapTitle:"Mapa del campeón",
- repBtn:"📩 Enviar un informe a los padres",repWait:"Juega primero unas rondas y el informe estará listo.",repGate:"El informe lo envía un adulto. Pide a tu padre o madre que escriba el resultado:",repTitle:(n,d)=>`${n} – progreso en Mattaboo (${d})`,repKnow:(g,t)=>`✅ Se sabe de memoria ${g} de ${t} operaciones`,repPractice:"🔴 Para practicar",repNone:"🌟 Ninguna operación le cuesta",repZoo:n=>`🦊 Zoo: ${n} de 24 animales`,repRecord:n=>`⏱ Récord contrarreloj: ${n}`,repStreak:n=>`🔥 Racha más larga de respuestas correctas: ${n}`,repFoot:"Mattaboo – tablas de multiplicar · www.revers.com.pl",repCopied:"Informe copiado. Pégalo en un mensaje.",
+ repBtn:"📩 Enviar un informe a los padres",brag:"📣 Presume de récord",bragGate:"El récord lo comparte un adulto. Pide a tu padre o madre que escriba el resultado:",cardRec:"RÉCORD CONTRARRELOJ",cardSub:"en 60 segundos",cardChal:"¿Superas mi récord? 💪",cardFoot:"juego de tablas de multiplicar",cardTitle:"Mi récord en Mattaboo",repWait:"Juega primero unas rondas y el informe estará listo.",repGate:"El informe lo envía un adulto. Pide a tu padre o madre que escriba el resultado:",repTitle:(n,d)=>`${n} – progreso en Mattaboo (${d})`,repKnow:(g,t)=>`✅ Se sabe de memoria ${g} de ${t} operaciones`,repPractice:"🔴 Para practicar",repNone:"🌟 Ninguna operación le cuesta",repZoo:n=>`🦊 Zoo: ${n} de 24 animales`,repRecord:n=>`⏱ Récord contrarreloj: ${n}`,repStreak:n=>`🔥 Racha más larga de respuestas correctas: ${n}`,repFoot:"Mattaboo – tablas de multiplicar · www.revers.com.pl",repCopied:"Informe copiado. Pégalo en un mensaje.",
  t12:"Tablas hasta 12×12",t12Sub:"Añade el 11 y el 12 a las preguntas, al mapa y al tablero.",mapIntro:(g,t)=>`Una casilla dorada es una operación que te sabes de memoria. Ya tienes <b>${g} de ${t}</b>. Las casillas rojas salen más a menudo en el juego para que las practiques.`,
  legend:["todavía no","a practicar","casi","bien","muy bien","campeón"],
  recTitle:"Mis récords",recTimed:"récord contrarreloj",recStreak:"racha más larga",lastGames:"Últimas partidas",
@@ -1156,8 +1156,10 @@ function finish(){
    ${newAnimal!==null?`<div class="rosette${tierCls(E.t)}" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${["","🥈 ","🥇 "][E.t]}${NAMES[newAnimal]}!</p>${E.full&&E.t<2?`<p style="margin:0;font-weight:800;color:var(--pink)">${L.tierNew[E.t+1]}</p>`:""}`:tierBefore>2?"":`<p style="margin:0">${timed?L.get15:L.get8}, ${T.hint}.</p>`}
   </div>
   ${E&&E.full?`<button class="big diploma-btn${tierCls(E.t)}" id="dip">${L.getAll}</button>`:""}
+  ${timed&&record&&G.ok>0?`<button class="big" id="brag" style="background:var(--pink);color:#fff">${L.brag}</button>`:""}
   <button class="big" id="again">${L.again}</button><button class="big alt" id="home">${L.menu}</button>`;
   app.querySelector("#again").onclick=()=>play(G.mode);app.querySelector("#home").onclick=vHome;
+  if(app.querySelector("#brag"))app.querySelector("#brag").onclick=()=>parentGate(bragRecord,L.bragGate);
   if(app.querySelector("#dip"))app.querySelector("#dip").onclick=()=>vDiploma(E.t);
   if(won||record)confetti();
 }
@@ -1223,9 +1225,7 @@ async function vDiploma(t){
   confetti();
   app.querySelector("#dshare").onclick=async()=>{
     if(!NATIVE){window.print();return}
-    try{const blob=await (await fetch(url)).blob(),f=new File([blob],file,{type:"image/png"});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:L.dShareTitle});return}}catch(e){if(e&&e.name==="AbortError")return}
-    app.querySelector("#dnote").textContent=L.dHold;
+    if(!await shareImage(url,file,L.dShareTitle))app.querySelector("#dnote").textContent=L.dHold;
   };
 }
 function vMap(){
@@ -1265,6 +1265,60 @@ async function shareReport(){
   }catch(e){if(e&&(e.name==="AbortError"||/cancel/i.test(e.message||"")))return}
   try{await navigator.clipboard.writeText(text);toastMsg(L.repCopied)}catch(e){window.prompt("",text)}
 }
+
+/* ---------- karta „Pobij mój rekord!” (obrazek 1080×1350 do Facebooka / Instagrama) ---------- */
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function recordCard(p){
+  try{await document.fonts.load('800 60px "Baloo 2"');await document.fonts.load('600 40px "Baloo 2"')}catch(e){}
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D='"Baloo 2","Nunito",sans-serif';
+  const space=p.style==="mistrz",bg=space?"#16163a":"#ffc928",sheet=space?"#232352":"#fffaf0",ink=space?"#f4f2ff":"#1d1b2e",muted=space?"#a9a6d6":"#5b5870";
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  /* promienie w tle */
+  x.save();x.translate(W/2,560);x.fillStyle=space?"rgba(255,255,255,.04)":"rgba(255,255,255,.22)";
+  for(let k=0;k<18;k++){x.rotate(Math.PI/9);x.beginPath();x.moveTo(0,0);x.lineTo(-90,-1400);x.lineTo(90,-1400);x.closePath();x.fill()}x.restore();
+  /* kropki */
+  const pal=["#e8293f","#2f6cf6","#22c58b","#ff4fa3","#7b3fe4","#ff7a1a"];for(let k=0;k<26;k++){x.fillStyle=pal[k%6];x.globalAlpha=.55;x.beginPath();x.arc((k*397)%W,(k*251)%H,6+(k%4)*3,0,7);x.fill()}x.globalAlpha=1;
+  /* nagłówek: ikona + Mattaboo */
+  const ic=await loadImg("icon-512.png");const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  x.textBaseline="middle";x.font=`800 96px ${D}`;const tw=x.measureText("Mattaboo").width,hx=(W-(130+28+tw))/2;
+  if(ic){x.save();rr(hx,50,130,130,30);x.clip();x.drawImage(ic,hx,50,130,130);x.restore()}
+  x.fillStyle=ink;x.textAlign="left";x.fillText("Mattaboo",hx+158,120);
+  /* karta */
+  x.fillStyle="rgba(0,0,0,.14)";rr(70,314,W-140,800,56);x.fill();x.fillStyle=sheet;rr(70,300,W-140,800,56);x.fill();
+  x.textAlign="center";
+  /* rozeta z awatarem */
+  const c=PALETTES[(p.animal||0)%PALETTES.length],cx=W/2,cy=300;
+  for(let n=0;n<12;n++){const a=n/12*Math.PI*2;x.fillStyle=c[0];x.beginPath();x.arc(cx+Math.cos(a)*70,cy+Math.sin(a)*70,24,0,7);x.fill()}
+  x.fillStyle=c[1];x.beginPath();x.arc(cx,cy,66,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,54,0,7);x.fill();
+  x.font=`70px ${D}`;x.fillText((space?SPACE_A:ZOO_A)[p.animal]||"⭐",cx,cy+4);
+  /* imię */
+  let name=p.name.replace("Przykład: ","").slice(0,20),fs=110;x.font=`800 ${fs}px ${D}`;while(x.measureText(name).width>W-240&&fs>56){fs-=6;x.font=`800 ${fs}px ${D}`}
+  x.fillStyle="#2f6cf6";x.fillText(name,W/2,465);
+  x.fillStyle=muted;x.font=`800 46px ${D}`;x.fillText(L.cardRec,W/2,555);
+  x.fillStyle=space?"#ffc928":"#e8293f";x.font=`800 300px ${D}`;x.fillText(String(p.bestTimed),W/2,730);
+  x.fillStyle=ink;x.font=`800 56px ${D}`;x.fillText(L.cardSub,W/2,885);
+  /* wyzwanie */
+  x.font=`800 58px ${D}`;const cw=x.measureText(L.cardChal).width+90;x.fillStyle="#ff4fa3";rr((W-cw)/2,945,cw,110,55);x.fill();x.fillStyle="#fff";x.fillText(L.cardChal,W/2,1003);
+  /* stopka */
+  x.fillStyle=ink;x.font=`800 50px ${D}`;x.fillText("Mattaboo – "+L.cardFoot,W/2,1185);
+  x.fillStyle=muted;x.font=`600 40px ${D}`;x.fillText("App Store · www.revers.com.pl",W/2,1250);
+  return cv.toDataURL("image/png");
+}
+/* udostępnienie obrazka: aplikacja – wtyczki Share + Filesystem, przeglądarka – Web Share z plikiem albo pobranie */
+async function shareImage(url,file,title){
+  const P=window.Capacitor&&Capacitor.Plugins||{},SH=NATIVE&&(P.Share||(Capacitor.registerPlugin&&Capacitor.registerPlugin("Share"))),FS=NATIVE&&(P.Filesystem||(Capacitor.registerPlugin&&Capacitor.registerPlugin("Filesystem")));
+  try{
+    if(SH&&FS){const r=await FS.writeFile({path:file,data:url.split(",")[1],directory:"CACHE"});await SH.share({title,files:[r.uri],dialogTitle:title});return true}
+    const blob=await (await fetch(url)).blob(),f=new File([blob],file,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}
+  }catch(e){if(e&&(e.name==="AbortError"||/cancel/i.test(e.message||"")))return true}
+  if(!NATIVE){const a=document.createElement("a");a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();return true}
+  return false;
+}
+async function bragRecord(){
+  const p=me(),url=await recordCard(p),file="mattaboo-rekord-"+p.name.replace(/[^\p{L}\p{N}]+/gu,"-").toLowerCase()+".png";
+  vRecords();shareImage(url,file,L.cardTitle);
+}
 function toastMsg(t){const m=document.createElement("div");m.className="toastmsg";m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),2600)}
 /* nazwa trybu w historii gier: nowe wpisy mają klucz trybu (k), starsze zapisane po polsku (m) */
 const PL_MODES={"Mnożenie":"mul","Dzielenie":"div","Mieszane":"mix","Na czas":"time","Plansza 10×10":"board"};
@@ -1275,8 +1329,10 @@ function vRecords(){
   <div class="stats"><div class="stat"><b>${p.bestTimed}</b>${L.recTimed}</div><div class="stat"><b>${p.bestStreak}</b>${L.recStreak}</div></div>
   <div class="sheet"><h3 style="font-size:1.25rem;margin-bottom:6px">${L.lastGames}</h3>
    ${p.rounds.length?`<ul class="hist">${p.rounds.slice(0,10).map(r=>`<li><span>${r.d} · ${esc(roundName(r))}</span><b>${r.s}${r.t?"/"+r.t:L.pts}</b></li>`).join("")}</ul>`:`<p style="margin:0;color:var(--muted)">${L.noGames}</p>`}
-   <p style="margin:12px 0 0;font-weight:800;color:var(--pink)">${L.beat(p.bestTimed+1)}</p></div>`;
+   <p style="margin:12px 0 0;font-weight:800;color:var(--pink)">${L.beat(p.bestTimed+1)}</p></div>
+  ${p.bestTimed>0?`<button class="big" id="brag" style="background:var(--pink);color:#fff">${L.brag}</button>`:""}`;
   app.querySelector(".back").onclick=vHome;
+  if(app.querySelector("#brag"))app.querySelector("#brag").onclick=()=>parentGate(bragRecord,L.bragGate);
 }
 
 /* ---------- plansza 10×10 albo 12×12: dziecko samo wybiera pole i wpisuje wynik ----------
