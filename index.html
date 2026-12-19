@@ -1253,7 +1253,7 @@ function reportText(p){
   const d=new Date(),date=`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${d.getFullYear()}`;
   return [L.repTitle(p.name,date),"",L.repKnow(gold,N*N),
     weak.length?`${L.repPractice}: ${weak.slice(0,6).map(x=>`${x.b} × ${x.a}`).join(", ")}`:L.repNone,
-    L.repZoo(p.zoo.length)+(col(p,1).length?` · 🥈 ${col(p,1).length}/24`:"")+(col(p,2).length?` · 🥇 ${col(p,2).length}/24`:""),L.repRecord(p.bestTimed),L.repStreak(p.bestStreak),"",L.repFoot].join("\n");
+    `${p.style==="mistrz"?"🚀":"🦊"} ${(p.style==="mistrz"?L.space:L.zoo).zoo}: ${p.zoo.length}/24`+(col(p,1).length?` · 🥈 ${col(p,1).length}/24`:"")+(col(p,2).length?` · 🥇 ${col(p,2).length}/24`:""),L.repRecord(p.bestTimed),L.repStreak(p.bestStreak),"",L.repFoot].join("\n");
 }
 async function shareReport(){
   const p=me(),text=reportText(p),title=text.split("\n")[0];
