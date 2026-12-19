@@ -1300,8 +1300,9 @@ async function recordCard(p){
   /* wyzwanie */
   x.font=`800 58px ${D}`;const cw=x.measureText(L.cardChal).width+90;x.fillStyle="#ff4fa3";rr((W-cw)/2,945,cw,110,55);x.fill();x.fillStyle="#fff";x.fillText(L.cardChal,W/2,1003);
   /* stopka */
-  x.fillStyle=ink;x.font=`800 50px ${D}`;x.fillText("Mattaboo – "+L.cardFoot,W/2,1185);
-  x.fillStyle=muted;x.font=`600 40px ${D}`;x.fillText("App Store · www.revers.com.pl",W/2,1250);
+  x.fillStyle=ink;x.font=`800 50px ${D}`;x.fillText("Mattaboo – "+L.cardFoot,W/2,1160);
+  const bd=await loadImg("app-store-badge.svg");x.font=`600 38px ${D}`;const ww=x.measureText("www.revers.com.pl").width,bw=bd?270:0,bh=90,gap=bd?36:0,sx=(W-(bw+gap+ww))/2;
+  if(bd)x.drawImage(bd,sx,1222,bw,bh);x.fillStyle=muted;x.textAlign="left";x.fillText("www.revers.com.pl",sx+bw+gap,1268);x.textAlign="center";
   return cv.toDataURL("image/png");
 }
 /* udostępnienie obrazka: aplikacja – wtyczki Share + Filesystem, przeglądarka – Web Share z plikiem albo pobranie */
