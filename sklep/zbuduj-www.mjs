@@ -39,5 +39,5 @@ html = html
   .replace(/<link rel="manifest"[^>]*>\n?/, "");
 if (html === before || html.includes("fonts.googleapis.com")) throw new Error("Nie udało się podmienić czcionek w index.html");
 writeFileSync(join(www, "index.html"), html);
-for (const f of ["icon-180.png", "icon-192.png", "icon-512.png", "app-store-badge.svg"]) copyFileSync(join(root, f), join(www, f));
+for (const f of ["icon-180.png", "icon-192.png", "icon-512.png", "app-store-badge.svg", "google-play-badge.svg"]) copyFileSync(join(root, f), join(www, f));
 console.log("Gotowe: www/ zbudowane z index.html");
