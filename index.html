@@ -1271,7 +1271,7 @@ function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(
 async function recordCard(p){
   try{await document.fonts.load('800 60px "Baloo 2"');await document.fonts.load('600 40px "Baloo 2"')}catch(e){}
   const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D='"Baloo 2","Nunito",sans-serif';
-  const space=p.style==="mistrz",bg=space?"#16163a":"#ffc928",sheet=space?"#232352":"#fcefd0",ink=space?"#f4f2ff":"#1d1b2e",muted=space?"#a9a6d6":"#5b5870";
+  const space=p.style==="mistrz",bg=space?"#16163a":"#ffc928",sheet=space?"#232352":"#ffd96a",ink=space?"#f4f2ff":"#1d1b2e",muted=space?"#a9a6d6":"#5b5870";
   x.fillStyle=bg;x.fillRect(0,0,W,H);
   /* promienie w tle */
   x.save();x.translate(W/2,560);x.fillStyle=space?"rgba(255,255,255,.04)":"rgba(255,255,255,.22)";
