@@ -43,7 +43,7 @@ body[data-style="mistrz"] .scallop{display:none}
 /* Aplikacja zawsze w rozmiarze ekranu: bez powiększania podwójnym stuknięciem i szczypaniem (iPhone i Android) */
 html,body{min-height:100%}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%}
-body{touch-action:manipulation}
+body,body *{touch-action:manipulation}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:600;
   background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.08) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.06) 0 2px,transparent 3px);
   background-size:38px 38px,52px 52px;overflow-x:hidden}
@@ -939,6 +939,14 @@ const spoken=q=>q.kind==="mul"?L.sayMul(q.a,q.b):L.sayDiv(q.a*q.b,q.a);
 const app=document.getElementById("app");
 /* iPhone: blokada powiększania szczypaniem (Safari czasem pomija user-scalable=no) */
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+/* Blokada powiększania podwójnym stuknięciem (iPhone ignoruje czasem viewport i touch-action).
+   Drugie stuknięcie w ciągu 350 ms nie powiększa ekranu, a kliknięcie i tak się wykonuje,
+   więc szybkie wpisywanie cyfr działa jak zwykle. Pola tekstowe zostają bez zmian. */
+let lastTouchEnd=0;
+document.addEventListener("touchend",e=>{const now=Date.now();
+  if(now-lastTouchEnd<350&&e.cancelable&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();e.target.click()}
+  lastTouchEnd=now},{passive:false});
+document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function avatar(p,size){return `<span class="avatar" style="${size?`width:${size}px;height:${size}px`:""}">${rosette(p.animal,10,p.style)}<span>${(p.style==="mistrz"?SPACE_A:ZOO_A)[p.animal]}</span></span>`}
 function setStyle(){const st=(me()&&me().style)||"maluch";document.body.dataset.style=st;useSet(st)}

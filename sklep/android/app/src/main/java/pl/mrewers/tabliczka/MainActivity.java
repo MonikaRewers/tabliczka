@@ -11,4 +11,16 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }
+
+    // Aplikacja zawsze w rozmiarze ekranu: bez powiększania szczypaniem i podwójnym stuknięciem.
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            android.webkit.WebSettings s = getBridge().getWebView().getSettings();
+            s.setSupportZoom(false);
+            s.setBuiltInZoomControls(false);
+            s.setDisplayZoomControls(false);
+        }
+    }
 }
