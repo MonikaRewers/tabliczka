@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mattaboo">
-<meta name="author" content="2026@mrevers">
+<meta name="author" content="Revers, revers.com.pl">
 <meta name="description" content="Nauka tabliczki mnożenia i dzielenia dla dzieci 6–12 lat.">
 <title>Mattaboo – tabliczka mnożenia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@ body[data-style="mistrz"] .scallop{display:none}
 /* Aplikacja zawsze w rozmiarze ekranu: bez powiększania podwójnym stuknięciem i szczypaniem (iPhone i Android) */
 html,body{min-height:100%}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%}
-body{touch-action:manipulation}
+body,body *{touch-action:manipulation}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:600;
   background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.08) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.06) 0 2px,transparent 3px);
   background-size:38px 38px,52px 52px;overflow-x:hidden}
@@ -125,6 +125,19 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--yellow);outline
 .map div{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;font-size:.66rem;font-weight:800;min-width:0}
 .map .h{color:var(--muted);font-family:var(--display);font-size:.9rem}
 .map.m12{grid-template-columns:18px repeat(12,minmax(0,1fr));gap:2px}.map.m12 div{font-size:clamp(.56rem,2.6vw,.66rem);letter-spacing:-.03em;border-radius:5px}.map.m12 .h{font-size:.8rem}
+.toastmsg{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;z-index:50;max-width:90vw;text-align:center}
+.t-silver svg{filter:grayscale(1) brightness(1.12) contrast(1.05)}
+.t-gold svg{filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08)}
+.zoo.t-silver .slot:not(.locked),.zoo.t-gold .slot:not(.locked){border-radius:50%}
+.zoo.t-silver .slot:not(.locked) svg{filter:grayscale(1) brightness(1.12) contrast(1.05) drop-shadow(0 0 3px #c9d1da)}
+.zoo.t-gold .slot:not(.locked) svg{filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08) drop-shadow(0 0 4px #ffd75e)}
+.zoo .slot.locked svg{filter:none}
+.diploma-btn.t-silver{background:linear-gradient(135deg,#e9edf1,#9aa4ae);color:#1d1b2e}
+.diploma-btn.t-gold{background:linear-gradient(135deg,#ffe58a,#d19a12);color:#1d1b2e}
+.tiers{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.tier{flex:1;min-width:0;border-radius:999px;padding:8px 6px;font-weight:800;font-size:.9rem;background:rgba(0,0,0,.06);color:var(--ink)}
+.tier small{display:block;font-size:.75rem;opacity:.75}
+.tier.on{background:var(--yellow);color:#1d1b2e}
 .legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:.85rem;color:var(--muted)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
 .lv0{background:rgba(127,127,160,.18);color:var(--muted)} .lv1{background:#ff8a9a;color:#5a0010} .lv2{background:#ffb36b;color:#5a2a00}
@@ -213,7 +226,7 @@ body[data-style="mistrz"] .trick{background:rgba(255,201,40,.1)}
 </head>
 <body>
 <div id="app"></div>
-<footer id="sig">2026@mrevers</footer>
+<footer id="sig">© 2026 revers.com.pl</footer>
 <canvas id="confetti"></canvas>
 
 <script>
@@ -264,11 +277,12 @@ I18N.pl={
  get15:"Zdobądź 15 punktów albo pobij rekord",get8:"Zdobądź 8 na 10",getAll:"🏅 Masz wszystkie! Odbierz dyplom",
  again:"Jeszcze raz",menu:"Menu",starsAria:s=>`${s} z 3 gwiazdek`,
  myDiploma:"🏅 Mój dyplom",missing:"Brakuje jeszcze:",
- dTitle:"DYPLOM",dMaster:"Mistrz Tabliczki",dReceives:"otrzymuje",dFor:a=>`${a} w Mattaboo`,dDate:"data",dSign:"podpis rodzica lub nauczyciela",
+ dTitle:"DYPLOM",dMaster:"Mistrz Tabliczki",tierTabs:["🌈 Kolorowa","🥈 Srebrna","🥇 Złota"],dMasterT:["Mattaboo I stopnia znajomości tabliczki mnożenia","Mattaboo II stopnia znajomości tabliczki mnożenia","Mattaboo III stopnia znajomości tabliczki mnożenia"],tierGoal:["","Teraz zbieraj srebrną kolekcję! Za całą dostaniesz srebrny dyplom.","Teraz złota kolekcja! Za całą dostaniesz złoty dyplom."],tierDone:"Masz wszystkie trzy kolekcje: kolorową, srebrną i złotą. Prawdziwy mistrz!",tierNew:["","Nowa kolekcja: srebrna! 🥈","Nowa kolekcja: złota! 🥇"],dReceives:"otrzymuje",dFor:a=>`${a} w Mattaboo`,dDate:"data",dSign:"podpis rodzica lub nauczyciela",
  dFile:"dyplom",dAlt:n=>`Dyplom Mistrza Tabliczki dla ${n}`,dPrint:"🖨️ Drukuj",dShare:"📤 Zapisz albo wyślij",dSave:"💾 Zapisz obrazek",
  dNote:"Poproś rodzica albo nauczyciela, żeby wydrukował dyplom i się podpisał.",dShareTitle:"Dyplom Mistrza Tabliczki",
  dHold:"Przytrzymaj palec na dyplomie, żeby go zapisać w zdjęciach, a potem wydrukuj.",
  mapTitle:"Mapa mistrzostwa",
+ repBtn:"📩 Wyślij raport rodzicowi",brag:"📣 Pochwal się rekordem",bragGate:"Rekordem chwali się dorosły. Poproś rodzica, żeby wpisał wynik działania:",cardRec:"REKORD W GRZE NA CZAS",cardSub:"w 60 sekund",cardChal:"Pobijesz mój rekord? 💪",cardFoot:"tabliczka mnożenia i dzielenia",cardTitle:"Mój rekord w Mattaboo",repWait:"Zagraj najpierw kilka rund, a raport będzie gotowy.",repGate:"Raport o postępach wysyła dorosły. Poproś rodzica, żeby wpisał wynik działania:",repTitle:(n,d)=>`${n} – postępy w Mattaboo (${d})`,repKnow:(g,t)=>`✅ Zna na pamięć ${g} z ${t} działań`,repPractice:"🔴 Do poćwiczenia",repNone:"🌟 Nie ma działań, z którymi ma kłopot",repZoo:n=>`🦊 Zoo: ${n} z 24 zwierzątek`,repRecord:n=>`⏱ Rekord w grze na czas: ${n}`,repStreak:n=>`🔥 Najdłuższa seria dobrych odpowiedzi: ${n}`,repFoot:"Mattaboo – tabliczka mnożenia i dzielenia · www.revers.com.pl",repCopied:"Raport skopiowany. Wklej go w wiadomości.",
  t12:"Tabliczka do 12×12",t12Sub:"Dodaje liczby 11 i 12 do zadań, mapy i planszy.",mapIntro:(g,t)=>`Złote pole to działanie, które znasz na pamięć. Masz już <b>${g} ${t>100?"z":"ze"} ${t}</b>. Czerwone pola pojawiają się w grze częściej, żeby je poćwiczyć.`,
  legend:["jeszcze nie było","do poćwiczenia","prawie","dobrze","bardzo dobrze","mistrz"],
  recTitle:"Moje rekordy",recTimed:"rekord na czas",recStreak:"najdłuższa seria",lastGames:"Ostatnie gry",
@@ -279,7 +293,7 @@ I18N.pl={
  unlocked:"Gotowe! Wszystko odblokowane.",codeBad:"Ten kod nie pasuje. Sprawdź litery i cyfry i spróbuj jeszcze raz.",unlockBtn:"Odblokuj",
  codeNote:"Kod wpisujesz raz na każdym telefonie. Nie potrzebujesz konta ani internetu.",
  forParent:"Dla rodzica",gateText:"Pełną wersję kupuje dorosły. Poproś rodzica, żeby wpisał wynik działania:",result:"Wynik",gateWrong:"To nie jest poprawny wynik.",
- storeText:"Pełna wersja otwiera całą grę: mnożenie, dzielenie, tryb mieszany, grę na czas i planszę 10×10.",oneFeeStore:"Jedna opłata, na zawsze.",
+ storeText:"Pełna wersja otwiera całą grę: mnożenie, dzielenie, tryb mieszany, grę na czas, planszę i tabliczkę do 12×12.",oneFeeStore:"Jedna opłata, na zawsze.",
  buyFull:"Kup pełną wersję",buyFullFor:p=>`Kup pełną wersję za ${p}`,restore:"Przywróć zakup",
  restoreNote:"Pełna wersja kupiona wcześniej na tym samym koncie Apple lub Google? Stuknij „Przywróć zakup”.",
  connecting:"Łączę ze sklepem…",cancelled:"Zakup anulowany.",buyFail:"Nie udało się kupić. Spróbuj jeszcze raz.",
@@ -345,11 +359,12 @@ I18N.en={
  get15:"Score 15 points or beat your best",get8:"Get 8 out of 10",getAll:"🏅 You've got them all! Get your certificate",
  again:"Play again",menu:"Menu",starsAria:s=>`${s} of 3 stars`,
  myDiploma:"🏅 My certificate",missing:"Still to go:",
- dTitle:"CERTIFICATE",dMaster:"Times Tables Champion",dReceives:"is awarded to",dFor:a=>`${a} in Mattaboo`,dDate:"date",dSign:"parent or teacher signature",
+ dTitle:"CERTIFICATE",dMaster:"Times Tables Champion",tierTabs:["🌈 Colour","🥈 Silver","🥇 Gold"],dMasterT:["Mattaboo times tables – Level I","Mattaboo times tables – Level II","Mattaboo times tables – Level III"],tierGoal:["","Now collect the silver set! Finish it and you'll get a silver certificate.","Now the gold set! Finish it and you'll get a gold certificate."],tierDone:"You have all three sets: colour, silver and gold. A true champion!",tierNew:["","New set: silver! 🥈","New set: gold! 🥇"],dReceives:"is awarded to",dFor:a=>`${a} in Mattaboo`,dDate:"date",dSign:"parent or teacher signature",
  dFile:"certificate",dAlt:n=>`Times Tables Champion certificate for ${n}`,dPrint:"🖨️ Print",dShare:"📤 Save or send",dSave:"💾 Save picture",
  dNote:"Ask a parent or teacher to print the certificate and sign it.",dShareTitle:"Times Tables Champion certificate",
  dHold:"Press and hold the certificate to save it to your photos, then print it.",
  mapTitle:"Map of mastery",
+ repBtn:"📩 Send a report to a parent",brag:"📣 Show off your record",bragGate:"A grown-up shares the record. Ask a parent to type in the answer:",cardRec:"BEAT-THE-CLOCK RECORD",cardSub:"in 60 seconds",cardChal:"Can you beat my record? 💪",cardFoot:"times tables game",cardTitle:"My Mattaboo record",repWait:"Play a few rounds first and the report will be ready.",repGate:"A grown-up sends the progress report. Ask a parent to type in the answer:",repTitle:(n,d)=>`${n} – progress in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Knows ${g} of ${t} facts by heart`,repPractice:"🔴 To practise",repNone:"🌟 No facts causing trouble",repZoo:n=>`🦊 Zoo: ${n} of 24 animals`,repRecord:n=>`⏱ Beat-the-clock record: ${n}`,repStreak:n=>`🔥 Longest streak of right answers: ${n}`,repFoot:"Mattaboo – times tables · www.revers.com.pl",repCopied:"Report copied. Paste it into a message.",
  t12:"Tables up to 12×12",t12Sub:"Adds 11 and 12 to the questions, the map and the board.",mapIntro:(g,t)=>`A gold square is a sum you know by heart. You have <b>${g} out of ${t}</b> so far. Red squares come up more often in the game so you can practise them.`,
  legend:["not yet","needs practice","nearly","good","very good","champion"],
  recTitle:"My records",recTimed:"beat the clock best",recStreak:"longest streak",lastGames:"Recent games",
@@ -360,7 +375,7 @@ I18N.en={
  unlocked:"Done! Everything is unlocked.",codeBad:"That code doesn't match. Check the letters and numbers and try again.",unlockBtn:"Unlock",
  codeNote:"Enter the code once on each phone. No account or internet needed.",
  forParent:"For grown-ups",gateText:"The full version is bought by an adult. Ask a parent to type in the answer:",result:"Answer",gateWrong:"That's not the right answer.",
- storeText:"The full version opens the whole game: multiplying, dividing, mixed, beat the clock and the 10×10 board.",oneFeeStore:"One payment, for ever.",
+ storeText:"The full version opens the whole game: multiplying, dividing, mixed, beat the clock, the board and the times table up to 12×12.",oneFeeStore:"One payment, for ever.",
  buyFull:"Buy the full version",buyFullFor:p=>`Buy the full version for ${p}`,restore:"Restore purchase",
  restoreNote:"Bought the full version before on the same Apple or Google account? Tap “Restore purchase”.",
  connecting:"Connecting to the store…",cancelled:"Purchase cancelled.",buyFail:"The purchase didn't work. Please try again.",
@@ -425,11 +440,12 @@ I18N.de={
  get15:"Schaffe 15 Punkte oder einen neuen Rekord",get8:"Schaffe 8 von 10",getAll:"🏅 Du hast alle! Hol dir deine Urkunde",
  again:"Nochmal",menu:"Menü",starsAria:s=>`${s} von 3 Sternen`,
  myDiploma:"🏅 Meine Urkunde",missing:"Es fehlen noch:",
- dTitle:"URKUNDE",dMaster:"Einmaleins-Meister",dReceives:"verliehen an",dFor:a=>`${a} in Mattaboo`,dDate:"Datum",dSign:"Unterschrift Eltern oder Lehrkraft",
+ dTitle:"URKUNDE",dMaster:"Einmaleins-Meister",tierTabs:["🌈 Bunt","🥈 Silber","🥇 Gold"],dMasterT:["Mattaboo Einmaleins – Stufe I","Mattaboo Einmaleins – Stufe II","Mattaboo Einmaleins – Stufe III"],tierGoal:["","Jetzt sammle die Silber-Sammlung! Dafür gibt es eine silberne Urkunde.","Jetzt die Gold-Sammlung! Dafür gibt es eine goldene Urkunde."],tierDone:"Du hast alle drei Sammlungen: bunt, Silber und Gold. Ein echter Meister!",tierNew:["","Neue Sammlung: Silber! 🥈","Neue Sammlung: Gold! 🥇"],dReceives:"verliehen an",dFor:a=>`${a} in Mattaboo`,dDate:"Datum",dSign:"Unterschrift Eltern oder Lehrkraft",
  dFile:"urkunde",dAlt:n=>`Einmaleins-Meister-Urkunde für ${n}`,dPrint:"🖨️ Drucken",dShare:"📤 Speichern oder senden",dSave:"💾 Bild speichern",
  dNote:"Bitte Eltern oder Lehrkraft, die Urkunde auszudrucken und zu unterschreiben.",dShareTitle:"Einmaleins-Meister-Urkunde",
  dHold:"Halte den Finger auf die Urkunde, um sie in den Fotos zu speichern, und drucke sie dann aus.",
  mapTitle:"Meisterkarte",
+ repBtn:"📩 Bericht an die Eltern senden",brag:"📣 Rekord teilen",bragGate:"Den Rekord teilt ein Erwachsener. Bitte deine Eltern, das Ergebnis einzugeben:",cardRec:"REKORD GEGEN DIE UHR",cardSub:"in 60 Sekunden",cardChal:"Schlägst du meinen Rekord? 💪",cardFoot:"Einmaleins-Spiel",cardTitle:"Mein Mattaboo-Rekord",repWait:"Spiele zuerst ein paar Runden, dann ist der Bericht fertig.",repGate:"Den Bericht sendet ein Erwachsener. Bitte deine Eltern, das Ergebnis einzugeben:",repTitle:(n,d)=>`${n} – Fortschritt in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Kann ${g} von ${t} Aufgaben auswendig`,repPractice:"🔴 Noch üben",repNone:"🌟 Keine Aufgaben, die Probleme machen",repZoo:n=>`🦊 Zoo: ${n} von 24 Tieren`,repRecord:n=>`⏱ Rekord gegen die Uhr: ${n}`,repStreak:n=>`🔥 Längste Serie richtiger Antworten: ${n}`,repFoot:"Mattaboo – Einmaleins · www.revers.com.pl",repCopied:"Bericht kopiert. Füge ihn in eine Nachricht ein.",
  t12:"Einmaleins bis 12×12",t12Sub:"Nimmt die 11 und 12 dazu: in den Aufgaben, auf der Karte und auf der Tafel.",mapIntro:(g,t)=>`Ein goldenes Feld ist eine Aufgabe, die du auswendig kannst. Du hast schon <b>${g} von ${t}</b>. Rote Felder kommen im Spiel öfter dran, damit du sie üben kannst.`,
  legend:["noch nicht dran","üben","fast","gut","sehr gut","Meister"],
  recTitle:"Meine Rekorde",recTimed:"Rekord gegen die Uhr",recStreak:"längste Serie",lastGames:"Letzte Spiele",
@@ -440,7 +456,7 @@ I18N.de={
  unlocked:"Fertig! Alles ist freigeschaltet.",codeBad:"Dieser Code passt nicht. Prüfe Buchstaben und Zahlen und versuche es noch einmal.",unlockBtn:"Freischalten",
  codeNote:"Den Code gibst du auf jedem Handy einmal ein. Du brauchst kein Konto und kein Internet.",
  forParent:"Für Eltern",gateText:"Die Vollversion kauft ein Erwachsener. Bitte deine Eltern, das Ergebnis einzugeben:",result:"Ergebnis",gateWrong:"Das ist nicht das richtige Ergebnis.",
- storeText:"Die Vollversion öffnet das ganze Spiel: Malnehmen, Teilen, Gemischt, Gegen die Uhr und das 10×10-Brett.",oneFeeStore:"Einmal zahlen, für immer.",
+ storeText:"Die Vollversion öffnet das ganze Spiel: Malnehmen, Teilen, Gemischt, Gegen die Uhr, das Brett und das Einmaleins bis 12×12.",oneFeeStore:"Einmal zahlen, für immer.",
  buyFull:"Vollversion kaufen",buyFullFor:p=>`Vollversion kaufen für ${p}`,restore:"Kauf wiederherstellen",
  restoreNote:"Vollversion schon mit demselben Apple- oder Google-Konto gekauft? Tippe auf „Kauf wiederherstellen“.",
  connecting:"Verbinde mit dem Store…",cancelled:"Kauf abgebrochen.",buyFail:"Der Kauf hat nicht geklappt. Versuche es noch einmal.",
@@ -505,11 +521,12 @@ I18N.fr={
  get15:"Marque 15 points ou bats ton record",get8:"Obtiens 8 sur 10",getAll:"🏅 Tu les as tous ! Reçois ton diplôme",
  again:"Rejouer",menu:"Menu",starsAria:s=>`${s} étoile${s>1?"s":""} sur 3`,
  myDiploma:"🏅 Mon diplôme",missing:"Il en manque encore :",
- dTitle:"DIPLÔME",dMaster:"Champion des tables",dReceives:"est décerné à",dFor:a=>`${a} dans Mattaboo`,dDate:"date",dSign:"signature du parent ou de l'enseignant",
+ dTitle:"DIPLÔME",dMaster:"Champion des tables",tierTabs:["🌈 Couleur","🥈 Argent","🥇 Or"],dMasterT:["Mattaboo tables de multiplication – niveau I","Mattaboo tables de multiplication – niveau II","Mattaboo tables de multiplication – niveau III"],tierGoal:["","Maintenant, la collection d'argent ! Complète-la pour un diplôme d'argent.","Maintenant, la collection d'or ! Complète-la pour un diplôme d'or."],tierDone:"Tu as les trois collections : couleur, argent et or. Un vrai champion !",tierNew:["","Nouvelle collection : argent ! 🥈","Nouvelle collection : or ! 🥇"],dReceives:"est décerné à",dFor:a=>`${a} dans Mattaboo`,dDate:"date",dSign:"signature du parent ou de l'enseignant",
  dFile:"diplome",dAlt:n=>`Diplôme de champion des tables pour ${n}`,dPrint:"🖨️ Imprimer",dShare:"📤 Enregistrer ou envoyer",dSave:"💾 Enregistrer l'image",
  dNote:"Demande à un parent ou à ton enseignant d'imprimer le diplôme et de le signer.",dShareTitle:"Diplôme de champion des tables",
  dHold:"Appuie longuement sur le diplôme pour l'enregistrer dans tes photos, puis imprime-le.",
  mapTitle:"Carte des champions",
+ repBtn:"📩 Envoyer un bilan aux parents",brag:"📣 Partager mon record",bragGate:"C'est un adulte qui partage le record. Demande à un parent d'écrire le résultat :",cardRec:"RECORD AU CHRONO",cardSub:"en 60 secondes",cardChal:"Tu bats mon record ? 💪",cardFoot:"jeu des tables de multiplication",cardTitle:"Mon record Mattaboo",repWait:"Joue d'abord quelques parties et le bilan sera prêt.",repGate:"C'est un adulte qui envoie le bilan. Demande à un parent d'écrire le résultat :",repTitle:(n,d)=>`${n} – progrès dans Mattaboo (${d})`,repKnow:(g,t)=>`✅ Connaît par cœur ${g} calculs sur ${t}`,repPractice:"🔴 À travailler",repNone:"🌟 Aucun calcul ne pose problème",repZoo:n=>`🦊 Zoo : ${n} animaux sur 24`,repRecord:n=>`⏱ Record au chrono : ${n}`,repStreak:n=>`🔥 Plus longue série de bonnes réponses : ${n}`,repFoot:"Mattaboo – tables de multiplication · www.revers.com.pl",repCopied:"Bilan copié. Colle-le dans un message.",
  t12:"Tables jusqu'à 12×12",t12Sub:"Ajoute 11 et 12 aux calculs, à la carte et à la grille.",mapIntro:(g,t)=>`Une case dorée, c'est un calcul que tu connais par cœur. Tu en as déjà <b>${g} sur ${t}</b>. Les cases rouges reviennent plus souvent dans le jeu pour que tu t'entraînes.`,
  legend:["pas encore vu","à revoir","presque","bien","très bien","champion"],
  recTitle:"Mes records",recTimed:"record au chrono",recStreak:"plus longue série",lastGames:"Dernières parties",
@@ -520,7 +537,7 @@ I18N.fr={
  unlocked:"C'est fait ! Tout est débloqué.",codeBad:"Ce code ne correspond pas. Vérifie les lettres et les chiffres et réessaie.",unlockBtn:"Débloquer",
  codeNote:"Tu entres le code une seule fois sur chaque téléphone. Pas besoin de compte ni d'internet.",
  forParent:"Pour les parents",gateText:"La version complète est achetée par un adulte. Demande à un parent d'écrire le résultat :",result:"Résultat",gateWrong:"Ce n'est pas le bon résultat.",
- storeText:"La version complète ouvre tout le jeu : multiplication, division, mélange, chrono et la grille 10×10.",oneFeeStore:"Un seul paiement, pour toujours.",
+ storeText:"La version complète ouvre tout le jeu : multiplication, division, mélange, chrono, la grille et les tables jusqu’à 12×12.",oneFeeStore:"Un seul paiement, pour toujours.",
  buyFull:"Acheter la version complète",buyFullFor:p=>`Acheter la version complète pour ${p}`,restore:"Restaurer l'achat",
  restoreNote:"Version complète déjà achetée avec le même compte Apple ou Google ? Touche « Restaurer l'achat ».",
  connecting:"Connexion à la boutique…",cancelled:"Achat annulé.",buyFail:"L'achat n'a pas fonctionné. Réessaie.",
@@ -585,11 +602,12 @@ I18N.nl={
  get15:"Haal 15 punten of verbeter je record",get8:"Haal 8 van de 10",getAll:"🏅 Je hebt ze allemaal! Haal je diploma",
  again:"Nog een keer",menu:"Menu",starsAria:s=>`${s} van 3 sterren`,
  myDiploma:"🏅 Mijn diploma",missing:"Nog te gaan:",
- dTitle:"DIPLOMA",dMaster:"Tafelkampioen",dReceives:"uitgereikt aan",dFor:a=>`${a} in Mattaboo`,dDate:"datum",dSign:"handtekening ouder of leerkracht",
+ dTitle:"DIPLOMA",dMaster:"Tafelkampioen",tierTabs:["🌈 Kleur","🥈 Zilver","🥇 Goud"],dMasterT:["Mattaboo tafels – niveau I","Mattaboo tafels – niveau II","Mattaboo tafels – niveau III"],tierGoal:["","Verzamel nu de zilveren set! Maak hem af voor een zilveren diploma.","Nu de gouden set! Maak hem af voor een gouden diploma."],tierDone:"Je hebt alle drie de sets: kleur, zilver en goud. Een echte kampioen!",tierNew:["","Nieuwe set: zilver! 🥈","Nieuwe set: goud! 🥇"],dReceives:"uitgereikt aan",dFor:a=>`${a} in Mattaboo`,dDate:"datum",dSign:"handtekening ouder of leerkracht",
  dFile:"diploma",dAlt:n=>`Tafelkampioen-diploma voor ${n}`,dPrint:"🖨️ Afdrukken",dShare:"📤 Bewaren of versturen",dSave:"💾 Afbeelding bewaren",
  dNote:"Vraag een ouder of de juf of meester om het diploma af te drukken en te ondertekenen.",dShareTitle:"Tafelkampioen-diploma",
  dHold:"Houd je vinger op het diploma om het in je foto's te bewaren en druk het dan af.",
  mapTitle:"Kaart van de kampioen",
+ repBtn:"📩 Stuur een verslag naar ouders",brag:"📣 Deel je record",bragGate:"Een volwassene deelt het record. Vraag een ouder om het antwoord in te typen:",cardRec:"RECORD TEGEN DE KLOK",cardSub:"in 60 seconden",cardChal:"Verbreek jij mijn record? 💪",cardFoot:"tafels-spel",cardTitle:"Mijn Mattaboo-record",repWait:"Speel eerst een paar rondes, dan is het verslag klaar.",repGate:"Een volwassene stuurt het verslag. Vraag een ouder om het antwoord in te typen:",repTitle:(n,d)=>`${n} – voortgang in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Kent ${g} van de ${t} sommen uit het hoofd`,repPractice:"🔴 Nog oefenen",repNone:"🌟 Geen sommen die moeilijk gaan",repZoo:n=>`🦊 Dierentuin: ${n} van 24 dieren`,repRecord:n=>`⏱ Record tegen de klok: ${n}`,repStreak:n=>`🔥 Langste reeks goede antwoorden: ${n}`,repFoot:"Mattaboo – tafels oefenen · www.revers.com.pl",repCopied:"Verslag gekopieerd. Plak het in een bericht.",
  t12:"Tafels tot 12×12",t12Sub:"Voegt 11 en 12 toe aan de sommen, de kaart en het bord.",mapIntro:(g,t)=>`Een gouden vakje is een som die je uit je hoofd kent. Je hebt er al <b>${g} van de ${t}</b>. Rode vakjes komen vaker terug in het spel, zodat je ze kunt oefenen.`,
  legend:["nog niet gehad","oefenen","bijna","goed","heel goed","kampioen"],
  recTitle:"Mijn records",recTimed:"record tegen de klok",recStreak:"langste reeks",lastGames:"Laatste spellen",
@@ -600,7 +618,7 @@ I18N.nl={
  unlocked:"Klaar! Alles is ontgrendeld.",codeBad:"Deze code klopt niet. Controleer de letters en cijfers en probeer het opnieuw.",unlockBtn:"Ontgrendelen",
  codeNote:"Je vult de code één keer in op elke telefoon. Geen account of internet nodig.",
  forParent:"Voor ouders",gateText:"De volledige versie wordt door een volwassene gekocht. Vraag een ouder om de uitkomst in te vullen:",result:"Uitkomst",gateWrong:"Dat is niet de goede uitkomst.",
- storeText:"De volledige versie opent het hele spel: keersommen, deelsommen, gemengd, tegen de klok en het 10×10-bord.",oneFeeStore:"Eén keer betalen, voor altijd.",
+ storeText:"De volledige versie opent het hele spel: keersommen, deelsommen, gemengd, tegen de klok, het bord en de tafels tot 12×12.",oneFeeStore:"Eén keer betalen, voor altijd.",
  buyFull:"Koop de volledige versie",buyFullFor:p=>`Koop de volledige versie voor ${p}`,restore:"Aankoop herstellen",
  restoreNote:"De volledige versie al gekocht met hetzelfde Apple- of Google-account? Tik op „Aankoop herstellen”.",
  connecting:"Verbinden met de winkel…",cancelled:"Aankoop geannuleerd.",buyFail:"Kopen is niet gelukt. Probeer het nog een keer.",
@@ -665,11 +683,12 @@ I18N.it={
  get15:"Fai 15 punti o batti il tuo record",get8:"Fai 8 su 10",getAll:"🏅 Li hai tutti! Ritira il diploma",
  again:"Ancora",menu:"Menu",starsAria:s=>`${s} stelle su 3`,
  myDiploma:"🏅 Il mio diploma",missing:"Ne mancano ancora:",
- dTitle:"DIPLOMA",dMaster:"Campione delle Tabelline",dReceives:"viene assegnato a",dFor:a=>`${a} in Mattaboo`,dDate:"data",dSign:"firma del genitore o dell'insegnante",
+ dTitle:"DIPLOMA",dMaster:"Campione delle Tabelline",tierTabs:["🌈 Colori","🥈 Argento","🥇 Oro"],dMasterT:["Mattaboo tabelline – livello I","Mattaboo tabelline – livello II","Mattaboo tabelline – livello III"],tierGoal:["","Ora raccogli la collezione d'argento! Completala per un diploma d'argento.","Ora la collezione d'oro! Completala per un diploma d'oro."],tierDone:"Hai tutte e tre le collezioni: colori, argento e oro. Un vero campione!",tierNew:["","Nuova collezione: argento! 🥈","Nuova collezione: oro! 🥇"],dReceives:"viene assegnato a",dFor:a=>`${a} in Mattaboo`,dDate:"data",dSign:"firma del genitore o dell'insegnante",
  dFile:"diploma",dAlt:n=>`Diploma di Campione delle Tabelline per ${n}`,dPrint:"🖨️ Stampa",dShare:"📤 Salva o invia",dSave:"💾 Salva immagine",
  dNote:"Chiedi a un genitore o all'insegnante di stampare il diploma e firmarlo.",dShareTitle:"Diploma di Campione delle Tabelline",
  dHold:"Tieni premuto il dito sul diploma per salvarlo nelle foto, poi stampalo.",
  mapTitle:"Mappa dei campioni",
+ repBtn:"📩 Invia un resoconto ai genitori",brag:"📣 Condividi il record",bragGate:"Il record lo condivide un adulto. Chiedi a un genitore di scrivere il risultato:",cardRec:"RECORD CONTRO IL TEMPO",cardSub:"in 60 secondi",cardChal:"Batti il mio record? 💪",cardFoot:"gioco delle tabelline",cardTitle:"Il mio record su Mattaboo",repWait:"Gioca prima qualche partita e il resoconto sarà pronto.",repGate:"Il resoconto lo invia un adulto. Chiedi a un genitore di scrivere il risultato:",repTitle:(n,d)=>`${n} – progressi in Mattaboo (${d})`,repKnow:(g,t)=>`✅ Sa a memoria ${g} operazioni su ${t}`,repPractice:"🔴 Da ripassare",repNone:"🌟 Nessuna operazione difficile",repZoo:n=>`🦊 Zoo: ${n} animali su 24`,repRecord:n=>`⏱ Record contro il tempo: ${n}`,repStreak:n=>`🔥 Serie più lunga di risposte giuste: ${n}`,repFoot:"Mattaboo – tabelline · www.revers.com.pl",repCopied:"Resoconto copiato. Incollalo in un messaggio.",
  t12:"Tabelline fino a 12×12",t12Sub:"Aggiunge l'11 e il 12 alle domande, alla mappa e alla tabella.",mapIntro:(g,t)=>`Una casella d'oro è un'operazione che sai a memoria. Ne hai già <b>${g} su ${t}</b>. Le caselle rosse tornano più spesso nel gioco, così puoi esercitarti.`,
  legend:["non ancora","da ripassare","quasi","bene","molto bene","campione"],
  recTitle:"I miei record",recTimed:"record a tempo",recStreak:"serie più lunga",lastGames:"Ultime partite",
@@ -680,7 +699,7 @@ I18N.it={
  unlocked:"Fatto! Tutto sbloccato.",codeBad:"Questo codice non va bene. Controlla lettere e numeri e riprova.",unlockBtn:"Sblocca",
  codeNote:"Il codice si inserisce una volta su ogni telefono. Non servono account né internet.",
  forParent:"Per i genitori",gateText:"La versione completa la compra un adulto. Chiedi a un genitore di scrivere il risultato:",result:"Risultato",gateWrong:"Non è il risultato giusto.",
- storeText:"La versione completa apre tutto il gioco: moltiplicazioni, divisioni, misto, contro il tempo e la tabella 10×10.",oneFeeStore:"Un solo pagamento, per sempre.",
+ storeText:"La versione completa apre tutto il gioco: moltiplicazioni, divisioni, misto, contro il tempo, la tabella e le tabelline fino a 12×12.",oneFeeStore:"Un solo pagamento, per sempre.",
  buyFull:"Compra la versione completa",buyFullFor:p=>`Compra la versione completa a ${p}`,restore:"Ripristina acquisto",
  restoreNote:"Versione completa già comprata con lo stesso account Apple o Google? Tocca «Ripristina acquisto».",
  connecting:"Collegamento allo store…",cancelled:"Acquisto annullato.",buyFail:"L'acquisto non è riuscito. Riprova.",
@@ -745,11 +764,12 @@ I18N.es={
  get15:"Consigue 15 puntos o bate tu récord",get8:"Consigue 8 de 10",getAll:"🏅 ¡Los tienes todos! Recoge tu diploma",
  again:"Otra vez",menu:"Menú",starsAria:s=>`${s} de 3 estrellas`,
  myDiploma:"🏅 Mi diploma",missing:"Faltan todavía:",
- dTitle:"DIPLOMA",dMaster:"Campeón de las Tablas",dReceives:"se otorga a",dFor:a=>`${a} en Mattaboo`,dDate:"fecha",dSign:"firma del padre, la madre o el docente",
+ dTitle:"DIPLOMA",dMaster:"Campeón de las Tablas",tierTabs:["🌈 Color","🥈 Plata","🥇 Oro"],dMasterT:["Mattaboo tablas de multiplicar – nivel I","Mattaboo tablas de multiplicar – nivel II","Mattaboo tablas de multiplicar – nivel III"],tierGoal:["","¡Ahora colecciona la serie de plata! Complétala y tendrás un diploma de plata.","¡Ahora la serie de oro! Complétala y tendrás un diploma de oro."],tierDone:"Tienes las tres series: color, plata y oro. ¡Un verdadero campeón!",tierNew:["","Nueva serie: ¡plata! 🥈","Nueva serie: ¡oro! 🥇"],dReceives:"se otorga a",dFor:a=>`${a} en Mattaboo`,dDate:"fecha",dSign:"firma del padre, la madre o el docente",
  dFile:"diploma",dAlt:n=>`Diploma de Campeón de las Tablas para ${n}`,dPrint:"🖨️ Imprimir",dShare:"📤 Guardar o enviar",dSave:"💾 Guardar imagen",
  dNote:"Pide a tu madre, tu padre o tu docente que imprima el diploma y lo firme.",dShareTitle:"Diploma de Campeón de las Tablas",
  dHold:"Mantén el dedo sobre el diploma para guardarlo en tus fotos y luego imprímelo.",
  mapTitle:"Mapa del campeón",
+ repBtn:"📩 Enviar un informe a los padres",brag:"📣 Presume de récord",bragGate:"El récord lo comparte un adulto. Pide a tu padre o madre que escriba el resultado:",cardRec:"RÉCORD CONTRARRELOJ",cardSub:"en 60 segundos",cardChal:"¿Superas mi récord? 💪",cardFoot:"juego de tablas de multiplicar",cardTitle:"Mi récord en Mattaboo",repWait:"Juega primero unas rondas y el informe estará listo.",repGate:"El informe lo envía un adulto. Pide a tu padre o madre que escriba el resultado:",repTitle:(n,d)=>`${n} – progreso en Mattaboo (${d})`,repKnow:(g,t)=>`✅ Se sabe de memoria ${g} de ${t} operaciones`,repPractice:"🔴 Para practicar",repNone:"🌟 Ninguna operación le cuesta",repZoo:n=>`🦊 Zoo: ${n} de 24 animales`,repRecord:n=>`⏱ Récord contrarreloj: ${n}`,repStreak:n=>`🔥 Racha más larga de respuestas correctas: ${n}`,repFoot:"Mattaboo – tablas de multiplicar · www.revers.com.pl",repCopied:"Informe copiado. Pégalo en un mensaje.",
  t12:"Tablas hasta 12×12",t12Sub:"Añade el 11 y el 12 a las preguntas, al mapa y al tablero.",mapIntro:(g,t)=>`Una casilla dorada es una operación que te sabes de memoria. Ya tienes <b>${g} de ${t}</b>. Las casillas rojas salen más a menudo en el juego para que las practiques.`,
  legend:["todavía no","a practicar","casi","bien","muy bien","campeón"],
  recTitle:"Mis récords",recTimed:"récord contrarreloj",recStreak:"racha más larga",lastGames:"Últimas partidas",
@@ -760,7 +780,7 @@ I18N.es={
  unlocked:"¡Listo! Todo desbloqueado.",codeBad:"Este código no es válido. Revisa las letras y los números e inténtalo de nuevo.",unlockBtn:"Desbloquear",
  codeNote:"El código se escribe una vez en cada teléfono. No necesitas cuenta ni internet.",
  forParent:"Para adultos",gateText:"La versión completa la compra un adulto. Pide a tu madre o tu padre que escriba el resultado:",result:"Resultado",gateWrong:"Ese no es el resultado correcto.",
- storeText:"La versión completa abre todo el juego: multiplicar, dividir, mixto, contra reloj y el tablero 10×10.",oneFeeStore:"Un solo pago, para siempre.",
+ storeText:"La versión completa abre todo el juego: multiplicar, dividir, mixto, contra reloj, el tablero y las tablas hasta 12×12.",oneFeeStore:"Un solo pago, para siempre.",
  buyFull:"Comprar la versión completa",buyFullFor:p=>`Comprar la versión completa por ${p}`,restore:"Restaurar compra",
  restoreNote:"¿Ya compraste la versión completa con la misma cuenta de Apple o Google? Toca «Restaurar compra».",
  connecting:"Conectando con la tienda…",cancelled:"Compra cancelada.",buyFail:"No se pudo comprar. Inténtalo otra vez.",
@@ -905,6 +925,14 @@ const me=()=>db.profiles.find(p=>p.id===db.current);
 /* ---------- facts & mastery ---------- */
 const TN=p=>p&&p.t12?12:10;   /* zakres tabliczki gracza: 10×10 albo 12×12 (przełącznik na ekranie głównym) */
 const fk=(a,b)=>Math.min(a,b)+"x"+Math.max(a,b);
+/* trzy kolekcje: kolorowa (p.zoo), srebrna (p.zoo2), złota (p.zoo3). Następna otwiera się po zebraniu poprzedniej. */
+const COLS=["zoo","zoo2","zoo3"];
+const col=(p,t)=>p[COLS[t]]||(p[COLS[t]]=[]);
+function tierOf(p){for(let t=0;t<3;t++)if(col(p,t).length<24)return t;return 3}
+function earnAnimal(p){const t=tierOf(p);if(t>2)return null;const c=col(p,t),free=ANIMALS.map((_,i)=>i).filter(i=>!c.includes(i));if(!free.length)return null;
+  const i=free[Math.floor(Math.random()*free.length)];c.push(i);return{i,t,full:c.length>=24}}
+const tierCls=t=>t===1?" t-silver":t===2?" t-gold":"";
+function zooCount(p){const t=Math.min(tierOf(p),2);return (t?["","🥈 ","🥇 "][t]:"")+col(p,t).length+"/24"}
 function level(p,a,b){const f=p.facts[fk(a,b)];if(!f)return 0;const v=f.c-f.w*1.5;return v<0?1:v<1.5?2:v<3?3:v<5?4:5}
 function pick(p){
   const pool=[],N=TN(p);for(let a=1;a<=N;a++)for(let b=1;b<=N;b++){const l=level(p,a,b);pool.push([a,b,[3,6,5,3,1.5,.6][l]])}
@@ -939,6 +967,14 @@ const spoken=q=>q.kind==="mul"?L.sayMul(q.a,q.b):L.sayDiv(q.a*q.b,q.a);
 const app=document.getElementById("app");
 /* iPhone: blokada powiększania szczypaniem (Safari czasem pomija user-scalable=no) */
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+/* Blokada powiększania podwójnym stuknięciem (iPhone ignoruje czasem viewport i touch-action).
+   Drugie stuknięcie w ciągu 350 ms nie powiększa ekranu, a kliknięcie i tak się wykonuje,
+   więc szybkie wpisywanie cyfr działa jak zwykle. Pola tekstowe zostają bez zmian. */
+let lastTouchEnd=0;
+document.addEventListener("touchend",e=>{const now=Date.now();
+  if(now-lastTouchEnd<350&&e.cancelable&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();e.target.click()}
+  lastTouchEnd=now},{passive:false});
+document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function avatar(p,size){return `<span class="avatar" style="${size?`width:${size}px;height:${size}px`:""}">${rosette(p.animal,10,p.style)}<span>${(p.style==="mistrz"?SPACE_A:ZOO_A)[p.animal]}</span></span>`}
 function setStyle(){const st=(me()&&me().style)||"maluch";document.body.dataset.style=st;useSet(st)}
@@ -948,7 +984,7 @@ function vProfiles(){
   app.innerHTML=`<div class="top"><h1>${L.appName}</h1><button class="who" id="lng" aria-label="${L.lang}: ${LANG_NAMES[LG]}"><span style="font-size:1.3rem;padding-left:6px">${LANG_FLAGS[LG]}</span><span>${LG.toUpperCase()}</span></button></div>
   <div class="scallop"></div><div class="sheet" style="margin-top:-1px">
    <h2 style="font-size:1.5rem;margin-bottom:10px">${L.whoPlays}</h2>
-   <div class="profiles">${db.profiles.map(p=>`<button class="prof" data-id="${p.id}">${avatar(p)}<b>${esc(p.name)}</b><small>${p.zoo.length}/24 ${(p.style==="mistrz"?L.space:L.zoo).count}</small></button>`).join("")}</div>
+   <div class="profiles">${db.profiles.map(p=>`<button class="prof" data-id="${p.id}">${avatar(p)}<b>${esc(p.name)}</b><small>${zooCount(p)} ${(p.style==="mistrz"?L.space:L.zoo).count}</small></button>`).join("")}</div>
   </div>
   <button class="big" id="add">${L.newPlayer}</button>
   <p class="note">${L.savedNote}</p>`;
@@ -999,7 +1035,7 @@ function vHome(){
   </div>
   <label class="t12"><input type="checkbox" id="t12"${p.t12?" checked":""}><span><b>${L.t12}</b><small>${L.t12Sub}</small></span></label>
   <div class="extras">
-   <button class="extra" id="zoo">${rosette(1,10)}${T.zoo}<small style="color:var(--muted)">${p.zoo.length}/24</small></button>
+   <button class="extra" id="zoo">${rosette(1,10)}${T.zoo}<small style="color:var(--muted)">${zooCount(p)}</small></button>
    <button class="extra" id="map"><svg viewBox="0 0 46 46" aria-hidden="true">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${c*11+1}" y="${r*11+1}" width="9" height="9" rx="2" fill="${["#ff8a9a","#ffb36b","#ffe066","#5fdca8","#ffc928"][(r+c)%5]}"/>`).join("")).join("")}</svg>${L.map}<small style="color:var(--muted)">${L.mapSub}</small></button>
    <button class="extra" id="rec"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M12 6h22v10a11 11 0 0 1-22 0z" fill="#ffc928"/><path d="M12 9H5a8 8 0 0 0 9 10M34 9h7a8 8 0 0 1-9 10" fill="none" stroke="#ff7a1a" stroke-width="3"/><rect x="19" y="27" width="8" height="7" fill="#ff7a1a"/><rect x="13" y="34" width="20" height="6" rx="2" fill="#e8293f"/></svg>${L.records}<small style="color:var(--muted)">${L.streakSub(p.bestStreak)}</small></button>
   </div>
@@ -1108,8 +1144,7 @@ function finish(){
   if(timed&&G.ok>p.bestTimed){p.bestTimed=G.ok;record=true}
   if(G.best>p.bestStreak){p.bestStreak=G.best;if(!timed)record=true}
   const won=timed?(record||G.ok>=15):G.ok>=8;
-  let newAnimal=null;
-  if(won){const free=ANIMALS.map((_,i)=>i).filter(i=>!p.zoo.includes(i));if(free.length){newAnimal=free[Math.floor(Math.random()*free.length)];p.zoo.push(newAnimal)}}
+  const tierBefore=tierOf(p),E=won?earnAnimal(p):null,newAnimal=E?E.i:null;
   const d=new Date();p.rounds.unshift({k:G.mode,s:G.ok,t:timed?0:10,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);save();
   const stars=timed?Math.min(3,Math.floor(G.ok/8)):G.ok>=10?3:G.ok>=8?2:G.ok>=5?1:0;
   app.innerHTML=`<div class="sheet result">
@@ -1118,32 +1153,38 @@ function finish(){
    <div class="score">${G.ok}${timed?"":"/10"}</div>
    <div style="font-size:2.2rem;letter-spacing:4px" aria-label="${L.starsAria(stars)}">${"★".repeat(stars)}<span style="opacity:.25">${"★".repeat(3-stars)}</span></div>
    <p style="margin:0;color:var(--muted)">${timed?L.yourRecord(p.bestTimed):""}${L.longest(G.best)}</p>
-   ${newAnimal!==null?`<div class="rosette" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${NAMES[newAnimal]}!</p>`:`<p style="margin:0">${timed?L.get15:L.get8}, ${T.hint}.</p>`}
+   ${newAnimal!==null?`<div class="rosette${tierCls(E.t)}" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${["","🥈 ","🥇 "][E.t]}${NAMES[newAnimal]}!</p>${E.full&&E.t<2?`<p style="margin:0;font-weight:800;color:var(--pink)">${L.tierNew[E.t+1]}</p>`:""}`:tierBefore>2?"":`<p style="margin:0">${timed?L.get15:L.get8}, ${T.hint}.</p>`}
   </div>
-  ${newAnimal!==null&&p.zoo.length>=ANIMALS.length?`<button class="big diploma-btn" id="dip">${L.getAll}</button>`:""}
+  ${E&&E.full?`<button class="big diploma-btn${tierCls(E.t)}" id="dip">${L.getAll}</button>`:""}
+  ${timed&&record&&G.ok>0?`<button class="big" id="brag" style="background:var(--pink);color:#fff">${L.brag}</button>`:""}
   <button class="big" id="again">${L.again}</button><button class="big alt" id="home">${L.menu}</button>`;
   app.querySelector("#again").onclick=()=>play(G.mode);app.querySelector("#home").onclick=vHome;
-  if(app.querySelector("#dip"))app.querySelector("#dip").onclick=vDiploma;
+  if(app.querySelector("#brag"))app.querySelector("#brag").onclick=()=>parentGate(bragRecord,L.bragGate);
+  if(app.querySelector("#dip"))app.querySelector("#dip").onclick=()=>vDiploma(E.t);
   if(won||record)confetti();
 }
 
 /* ---------- zoo, map, records ---------- */
-function vZoo(){
-  const p=me();
-  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${T.zoo}</h1><span class="pill" style="color:#fff">${p.zoo.length}/24</span></div>
-  <div class="sheet"><p style="margin:0 0 12px">${T.intro}</p>
-  ${p.zoo.length>=ANIMALS.length?`<button class="big diploma-btn" id="dip" style="margin-bottom:12px">${L.myDiploma}</button>`:`<p class="goal">🏅 ${T.goal} ${L.missing} <b>${ANIMALS.length-p.zoo.length}</b>.</p>`}
-  <div class="zoo">${ANIMALS.map((a,i)=>p.zoo.includes(i)?`<div class="slot" title="${NAMES[i]}">${rosette(i,10)}<span>${a}</span></div>`:`<div class="slot locked"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--muted)" stroke-width="4" stroke-dasharray="8 8"/></svg><span>${a}</span></div>`).join("")}</div></div>`;
+function vZoo(show){
+  const p=me(),cur=tierOf(p),top=Math.min(cur,2),t=typeof show==="number"?show:top,c=col(p,t),full=c.length>=24;
+  const tabs=top>0?`<div class="tiers">${[0,1,2].filter(i=>i<=top).map(i=>`<button class="tier${i===t?" on":""}" data-t="${i}">${L.tierTabs[i]} <small>${col(p,i).length}/24</small></button>`).join("")}</div>`:"";
+  const goal=cur>2?L.tierDone:t===0?T.goal:L.tierGoal[t];
+  app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${T.zoo}</h1><span class="pill" style="color:#fff">${zooCount(p)}</span></div>
+  <div class="sheet">${tabs}<p style="margin:0 0 12px">${T.intro}</p>
+  ${full?`<button class="big diploma-btn${tierCls(t)}" id="dip" style="margin-bottom:12px">${L.myDiploma}</button>`:""}
+  ${!full||cur>2?`<p class="goal">${["🏅","🥈","🥇"][t]} ${goal}${full?"":` ${L.missing} <b>${24-c.length}</b>.`}</p>`:""}
+  <div class="zoo${tierCls(t)}">${ANIMALS.map((a,i)=>c.includes(i)?`<div class="slot" title="${NAMES[i]}">${rosette(i,10)}<span>${a}</span></div>`:`<div class="slot locked"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--muted)" stroke-width="4" stroke-dasharray="8 8"/></svg><span>${a}</span></div>`).join("")}</div></div>`;
   app.querySelector(".back").onclick=vHome;
-  if(app.querySelector("#dip"))app.querySelector("#dip").onclick=vDiploma;
+  app.querySelectorAll(".tier").forEach(b=>b.onclick=()=>vZoo(+b.dataset.t));
+  if(app.querySelector("#dip"))app.querySelector("#dip").onclick=()=>vDiploma(t);
 }
 /* ---------- dyplom do wydruku (po zebraniu całego zoo / całej galaktyki) ---------- */
-function diplomaCanvas(p){
+function diplomaCanvas(p,t){t=t||0;const MED=["#e8293f","#8e99a6","#c9971c"][t];
   const W=1754,H=1240,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
   const pal=["#e8293f","#ffc928","#2f6cf6","#22c58b","#ff4fa3","#7b3fe4","#ff7a1a"],D='"Baloo 2","Nunito",sans-serif';
   x.fillStyle="#fffaf0";x.fillRect(0,0,W,H);
   /* ramka z wycinankowych kropek */
-  x.lineWidth=14;x.strokeStyle="#e8293f";x.strokeRect(40,40,W-80,H-80);
+  x.lineWidth=14;x.strokeStyle=MED;x.strokeRect(40,40,W-80,H-80);
   x.lineWidth=4;x.strokeStyle="#2f6cf6";x.strokeRect(66,66,W-132,H-132);
   let k=0;const dot=(cx,cy)=>{x.fillStyle=pal[k++%pal.length];x.beginPath();x.arc(cx,cy,9,0,7);x.fill()};
   for(let i=90;i<=W-90;i+=44){dot(i,92);dot(i,H-92)}
@@ -1154,9 +1195,9 @@ function diplomaCanvas(p){
     x.fillStyle=c[2];x.beginPath();x.arc(cx,cy,r*.62,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,r*.5,0,7);x.fill()};
   ros(230,230,95,0);ros(W-230,230,95,2);
   x.textAlign="center";x.textBaseline="middle";
-  x.font=`70px ${D}`;x.fillText(ANIMALS[p.animal]||"⭐",230,234);x.fillText("🏅",W-230,234);
-  x.fillStyle="#e8293f";x.font=`800 150px ${D}`;x.fillText(L.dTitle,W/2,250);
-  x.fillStyle="#1d1b2e";x.font=`800 64px ${D}`;x.fillText(L.dMaster,W/2,385);
+  x.font=`70px ${D}`;x.fillText(ANIMALS[p.animal]||"⭐",230,234);x.fillText(["🏅","🥈","🥇"][t],W-230,234);
+  x.fillStyle=MED;x.font=`800 150px ${D}`;x.fillText(L.dTitle,W/2,250);
+  x.fillStyle="#1d1b2e";{const ln=(L.dMasterT||[])[t]||L.dMaster;let f=64;x.font=`800 ${f}px ${D}`;while(x.measureText(ln).width>W-300&&f>36){f-=2;x.font=`800 ${f}px ${D}`}x.fillText(ln,W/2,385)}
   x.font=`600 42px ${D}`;x.fillStyle="#555";x.fillText(L.dReceives,W/2,475);
   let name=p.name.replace("Przykład: ","").slice(0,24),fs=120;x.font=`800 ${fs}px ${D}`;
   while(x.measureText(name).width>W-520&&fs>50){fs-=6;x.font=`800 ${fs}px ${D}`}
@@ -1171,22 +1212,20 @@ function diplomaCanvas(p){
   x.font=`600 30px ${D}`;x.fillStyle="#777";x.fillText(L.dDate,430,1085);x.fillText(L.dSign,W-430,1085);
   return cv;
 }
-async function vDiploma(){
-  const p=me();if(p.zoo.length<ANIMALS.length)return vZoo();
+async function vDiploma(t){
+  t=+t||0;const p=me();if(col(p,t).length<24)return vZoo();
   try{await document.fonts.load('800 60px "Baloo 2"');await document.fonts.load('600 40px "Baloo 2"')}catch(e){}
-  const url=diplomaCanvas(p).toDataURL("image/png"),file=L.dFile+"-"+p.name.replace(/[^\p{L}\p{N}]+/gu,"-").toLowerCase()+".png";
+  const url=diplomaCanvas(p,t).toDataURL("image/png"),file=L.dFile+"-"+p.name.replace(/[^\p{L}\p{N}]+/gu,"-").toLowerCase()+".png";
   app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.myDiploma.replace("🏅 ","")}</h1></div>
   <div class="sheet diploma"><img src="${url}" alt="${esc(L.dAlt(p.name))}"></div>
   <button class="big" id="dshare">${NATIVE?L.dShare:L.dPrint}</button>
   ${NATIVE?"":`<a class="big alt" id="dsave" href="${url}" download="${file}" style="display:block;text-align:center;text-decoration:none">${L.dSave}</a>`}
   <p class="note" id="dnote">${L.dNote}</p>`;
-  app.querySelector(".back").onclick=vZoo;
+  app.querySelector(".back").onclick=()=>vZoo(t);
   confetti();
   app.querySelector("#dshare").onclick=async()=>{
     if(!NATIVE){window.print();return}
-    try{const blob=await (await fetch(url)).blob(),f=new File([blob],file,{type:"image/png"});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:L.dShareTitle});return}}catch(e){if(e&&e.name==="AbortError")return}
-    app.querySelector("#dnote").textContent=L.dHold;
+    if(!await shareImage(url,file,L.dShareTitle))app.querySelector("#dnote").textContent=L.dHold;
   };
 }
 function vMap(){
@@ -1199,9 +1238,96 @@ function vMap(){
    <p style="margin:0">${L.mapIntro(gold,N*N)}</p>
    <div class="mapwrap"><div class="map m${N}">${cells}</div></div>
    <div class="legend">${L.legend.map((t,i)=>`<span><i class="lv${i}"></i>${t}</span>`).join("")}</div>
-  </div>`;
+  </div>
+  ${p.rounds.length||Object.keys(p.facts).length?`<button class="big" id="rep" style="background:var(--blue);color:#fff">${L.repBtn}</button>`:`<p class="note" style="text-align:center;margin:0">📩 ${L.repWait}</p>`}`;
   app.querySelector(".back").onclick=vHome;
+  if(app.querySelector("#rep"))app.querySelector("#rep").onclick=()=>parentGate(shareReport,L.repGate);
 }
+/* ---------- raport dla rodzica: tekst o postępach, wysyłany zwykłym „Udostępnij” z telefonu.
+   Aplikacja nic nie wysyła sama i nie zna żadnego adresu: odbiorcę wybiera rodzic. ---------- */
+function reportText(p){
+  const N=TN(p);let gold=0;const weak=[];
+  for(let r=1;r<=N;r++)for(let c=1;c<=N;c++)if(level(p,r,c)===5)gold++;
+  for(let a=1;a<=N;a++)for(let b=a;b<=N;b++){const lv=level(p,a,b);if(lv===1||lv===2){const f=p.facts[fk(a,b)];weak.push({a,b,lv,w:f?f.w:0})}}
+  weak.sort((x,y)=>x.lv-y.lv||y.w-x.w);
+  const d=new Date(),date=`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${d.getFullYear()}`;
+  return [L.repTitle(p.name,date),"",L.repKnow(gold,N*N),
+    weak.length?`${L.repPractice}: ${weak.slice(0,6).map(x=>`${x.b} × ${x.a}`).join(", ")}`:L.repNone,
+    `${p.style==="mistrz"?"🚀":"🦊"} ${(p.style==="mistrz"?L.space:L.zoo).zoo}: ${p.zoo.length}/24`+(col(p,1).length?` · 🥈 ${col(p,1).length}/24`:"")+(col(p,2).length?` · 🥇 ${col(p,2).length}/24`:""),L.repRecord(p.bestTimed),L.repStreak(p.bestStreak),"",L.repFoot].join("\n");
+}
+async function shareReport(){
+  const p=me(),text=reportText(p),title=text.split("\n")[0];
+  vMap();
+  const SH=NATIVE&&window.Capacitor&&(Capacitor.Plugins&&Capacitor.Plugins.Share||(Capacitor.registerPlugin&&Capacitor.registerPlugin("Share")));
+  try{
+    if(SH){await SH.share({title,text,dialogTitle:L.repBtn});return}
+    if(navigator.share){await navigator.share({title,text});return}
+  }catch(e){if(e&&(e.name==="AbortError"||/cancel/i.test(e.message||"")))return}
+  try{await navigator.clipboard.writeText(text);toastMsg(L.repCopied)}catch(e){window.prompt("",text)}
+}
+
+/* ---------- karta „Pobij mój rekord!” (obrazek 1080×1350 do Facebooka / Instagrama) ---------- */
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function recordCard(p){
+  try{await document.fonts.load('800 60px "Baloo 2"');await document.fonts.load('600 40px "Baloo 2"')}catch(e){}
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D='"Baloo 2","Nunito",sans-serif';
+  const space=p.style==="mistrz",bg=space?"#16163a":"#ffc928",sheet=space?"#232352":"#ffd96a",ink=space?"#f4f2ff":"#1d1b2e",muted=space?"#a9a6d6":"#5b5870";
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  /* promienie w tle */
+  x.save();x.translate(W/2,560);x.fillStyle=space?"rgba(255,255,255,.04)":"rgba(255,255,255,.22)";
+  for(let k=0;k<18;k++){x.rotate(Math.PI/9);x.beginPath();x.moveTo(0,0);x.lineTo(-90,-1400);x.lineTo(90,-1400);x.closePath();x.fill()}x.restore();
+  /* kropki */
+  const pal=["#e8293f","#2f6cf6","#22c58b","#ff4fa3","#7b3fe4","#ff7a1a"];for(let k=0;k<26;k++){x.fillStyle=pal[k%6];x.globalAlpha=.55;x.beginPath();x.arc((k*397)%W,(k*251)%H,6+(k%4)*3,0,7);x.fill()}x.globalAlpha=1;
+  /* nagłówek: ikona + Mattaboo */
+  const ic=await loadImg("icon-512.png");const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  x.textBaseline="middle";x.font=`800 96px ${D}`;const tw=x.measureText("Mattaboo").width,hx=(W-(130+28+tw))/2;
+  if(ic){x.save();rr(hx,50,130,130,30);x.clip();x.drawImage(ic,hx,50,130,130);x.restore()}
+  x.fillStyle=ink;x.textAlign="left";x.fillText("Mattaboo",hx+158,120);
+  /* karta */
+  x.fillStyle="rgba(0,0,0,.14)";rr(70,314,W-140,800,56);x.fill();x.fillStyle=sheet;rr(70,300,W-140,800,56);x.fill();
+  x.textAlign="center";
+  /* rozeta z awatarem */
+  const c=PALETTES[(p.animal||0)%PALETTES.length],cx=W/2,cy=300;
+  for(let n=0;n<12;n++){const a=n/12*Math.PI*2;x.fillStyle=c[0];x.beginPath();x.arc(cx+Math.cos(a)*70,cy+Math.sin(a)*70,24,0,7);x.fill()}
+  x.fillStyle=c[1];x.beginPath();x.arc(cx,cy,66,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,54,0,7);x.fill();
+  x.font=`70px ${D}`;x.fillText((space?SPACE_A:ZOO_A)[p.animal]||"⭐",cx,cy+4);
+  /* imię */
+  let name=p.name.replace("Przykład: ","").slice(0,20),fs=110;x.font=`800 ${fs}px ${D}`;while(x.measureText(name).width>W-240&&fs>56){fs-=6;x.font=`800 ${fs}px ${D}`}
+  x.fillStyle="#2f6cf6";x.fillText(name,W/2,465);
+  x.fillStyle=muted;x.font=`800 46px ${D}`;x.fillText(L.cardRec,W/2,555);
+  x.fillStyle=space?"#ffc928":"#e8293f";x.font=`800 300px ${D}`;x.fillText(String(p.bestTimed),W/2,730);
+  x.fillStyle=ink;x.font=`800 56px ${D}`;x.fillText(L.cardSub,W/2,885);
+  /* wyzwanie */
+  x.font=`800 58px ${D}`;const cw=x.measureText(L.cardChal).width+90;x.fillStyle="#ff4fa3";rr((W-cw)/2,945,cw,110,55);x.fill();x.fillStyle="#fff";x.fillText(L.cardChal,W/2,1003);
+  /* stopka */
+  x.fillStyle=ink;x.font=`800 50px ${D}`;x.fillText("Mattaboo – "+L.cardFoot,W/2,1150);
+  /* odznaki sklepów: iPhone – App Store, Android – Google Play, przeglądarka – obie */
+  const plat=NATIVE&&Capacitor.getPlatform?Capacitor.getPlatform():"web",want=plat==="ios"?["app-store"]:plat==="android"?["google-play"]:["app-store","google-play"];
+  const bds=(await Promise.all(want.map(n=>loadImg(n+"-badge.svg")))).filter(Boolean),bh=84,bws=bds.map(b=>Math.round(bh*(b.naturalWidth||3)/(b.naturalHeight||1)));
+  x.font=`600 38px ${D}`;const ww=x.measureText("www.revers.com.pl").width;
+  if(bds.length<2){const bw=bws[0]||0,gap=bw?36:0,sx=(W-(bw+gap+ww))/2;if(bds[0])x.drawImage(bds[0],sx,1222,bw,bh);
+    x.fillStyle=muted;x.textAlign="left";x.fillText("www.revers.com.pl",sx+bw+gap,1265);}
+  else{const tot=bws[0]+24+bws[1];let sx=(W-tot)/2;bds.forEach((b,i)=>{x.drawImage(b,sx,1192,bws[i],bh);sx+=bws[i]+24});
+    x.fillStyle=muted;x.fillText("www.revers.com.pl",W/2,1318);}
+  x.textAlign="center";
+  return cv.toDataURL("image/png");
+}
+/* udostępnienie obrazka: aplikacja – wtyczki Share + Filesystem, przeglądarka – Web Share z plikiem albo pobranie */
+async function shareImage(url,file,title){
+  const P=window.Capacitor&&Capacitor.Plugins||{},SH=NATIVE&&(P.Share||(Capacitor.registerPlugin&&Capacitor.registerPlugin("Share"))),FS=NATIVE&&(P.Filesystem||(Capacitor.registerPlugin&&Capacitor.registerPlugin("Filesystem")));
+  try{
+    if(SH&&FS){const r=await FS.writeFile({path:file,data:url.split(",")[1],directory:"CACHE"});await SH.share({title,files:[r.uri],dialogTitle:title});return true}
+    const blob=await (await fetch(url)).blob(),f=new File([blob],file,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}
+  }catch(e){if(e&&(e.name==="AbortError"||/cancel/i.test(e.message||"")))return true}
+  if(!NATIVE){const a=document.createElement("a");a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();return true}
+  return false;
+}
+async function bragRecord(){
+  const p=me(),url=await recordCard(p),file="mattaboo-rekord-"+p.name.replace(/[^\p{L}\p{N}]+/gu,"-").toLowerCase()+".png";
+  vRecords();shareImage(url,file,L.cardTitle);
+}
+function toastMsg(t){const m=document.createElement("div");m.className="toastmsg";m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),2600)}
 /* nazwa trybu w historii gier: nowe wpisy mają klucz trybu (k), starsze zapisane po polsku (m) */
 const PL_MODES={"Mnożenie":"mul","Dzielenie":"div","Mieszane":"mix","Na czas":"time","Plansza 10×10":"board"};
 function roundName(r){const k=r.k||PL_MODES[r.m];return k==="board"?bTitle(r.n||10):k&&L[k]?L[k]:(r.m||"")}
@@ -1211,8 +1337,10 @@ function vRecords(){
   <div class="stats"><div class="stat"><b>${p.bestTimed}</b>${L.recTimed}</div><div class="stat"><b>${p.bestStreak}</b>${L.recStreak}</div></div>
   <div class="sheet"><h3 style="font-size:1.25rem;margin-bottom:6px">${L.lastGames}</h3>
    ${p.rounds.length?`<ul class="hist">${p.rounds.slice(0,10).map(r=>`<li><span>${r.d} · ${esc(roundName(r))}</span><b>${r.s}${r.t?"/"+r.t:L.pts}</b></li>`).join("")}</ul>`:`<p style="margin:0;color:var(--muted)">${L.noGames}</p>`}
-   <p style="margin:12px 0 0;font-weight:800;color:var(--pink)">${L.beat(p.bestTimed+1)}</p></div>`;
+   <p style="margin:12px 0 0;font-weight:800;color:var(--pink)">${L.beat(p.bestTimed+1)}</p></div>
+  ${p.bestTimed>0?`<button class="big" id="brag" style="background:var(--pink);color:#fff">${L.brag}</button>`:""}`;
   app.querySelector(".back").onclick=vHome;
+  if(app.querySelector("#brag"))app.querySelector("#brag").onclick=()=>parentGate(bragRecord,L.bragGate);
 }
 
 /* ---------- plansza 10×10 albo 12×12: dziecko samo wybiera pole i wpisuje wynik ----------
@@ -1299,18 +1427,19 @@ function bCheck(){
   if(justGot&&bBad(bd,BN)){const q=app.querySelector("#bq");if(q)q.innerHTML=`<small>${L.bGot}</small>`}
 }
 function bDone(){
-  const p=me(),bd=p.board;let newAnimal=null;
-  const free=ANIMALS.map((_,i)=>i).filter(i=>!p.zoo.includes(i));if(free.length){newAnimal=free[Math.floor(Math.random()*free.length)];p.zoo.push(newAnimal)}
+  const p=me(),bd=p.board,E=earnAnimal(p),newAnimal=E?E.i:null;
   const d=new Date();p.rounds.unshift({k:"board",n:BN,s:BT,t:BT,d:String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")});p.rounds=p.rounds.slice(0,30);
   save();
   app.innerHTML=`<div class="sheet result">
    <h2 style="font-size:1.6rem">${L.bFull}</h2>
    <div class="score">${BT}/${BT}</div>
    <p style="margin:0;color:var(--muted)">${L.bMisses(bd.miss)}</p>
-   ${newAnimal!==null?`<div class="rosette" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${NAMES[newAnimal]}!</p>`:""}
+   ${newAnimal!==null?`<div class="rosette${tierCls(E.t)}" style="margin-top:6px">${rosette(newAnimal)}<span class="animal">${ANIMALS[newAnimal]}</span></div><p style="margin:0;font-weight:800">${T.got}: ${["","🥈 ","🥇 "][E.t]}${NAMES[newAnimal]}!</p>${E.full&&E.t<2?`<p style="margin:0;font-weight:800;color:var(--pink)">${L.tierNew[E.t+1]}</p>`:""}`:""}
   </div>
+  ${E&&E.full?`<button class="big diploma-btn${tierCls(E.t)}" id="dip">${L.getAll}</button>`:""}
   <button class="big" id="see">${L.bSee}</button><button class="big alt" id="home">${L.menu}</button>`;
   app.querySelector("#see").onclick=vBoard;app.querySelector("#home").onclick=vHome;
+  if(app.querySelector("#dip"))app.querySelector("#dip").onclick=()=>vDiploma(E.t);
   confetti();
 }
 document.addEventListener("keydown",e=>{if(!B||!document.getElementById("bd"))return;if(/^[0-9]$/.test(e.key))bPress(e.key);else if(e.key==="Backspace")bPress("del");else if(e.key==="Enter")bPress("ok")});
@@ -1375,11 +1504,11 @@ function startTrial(){
   app.querySelector("#go").onclick=back;confetti();
 }
 /* Bramka dla rodzica: zakupy i przywracanie tylko po rozwiązaniu działania spoza tabliczki. */
-function parentGate(onPass){
+function parentGate(onPass,text){
   const a=[13,14,16,17,18,19,23,24,26,27,28,29][Math.floor(Math.random()*12)],b=12+Math.floor(Math.random()*8),back=()=>me()?vHome():vProfiles();
   app.innerHTML=`<div class="top"><button class="back" aria-label="${L.back}">←</button><h1>${L.forParent}</h1></div>
   <div class="sheet" style="display:flex;flex-direction:column;gap:12px">
-   <p style="margin:0;font-size:1.1rem">${L.gateText}</p>
+   <p style="margin:0;font-size:1.1rem">${text||L.gateText}</p>
    <div class="score" style="font-size:2rem;text-align:center">${a} × ${b} = ?</div>
    <input type="text" id="pg" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="${L.result}">
    <p id="pgm" style="margin:0;min-height:1.4em;font-weight:800;color:var(--red)"></p>
