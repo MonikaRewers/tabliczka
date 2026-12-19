@@ -36,7 +36,7 @@ Tabliczka mnożenia i dzielenia jako kolorowa gra. Sztuczki po błędzie, plansz
 
 ## Pełny opis (oba sklepy, do 4000 znaków)
 
-Mattaboo by Revers to gra, z którą dziecko w wieku 6–12 lat uczy się tabliczki mnożenia i dzielenia do 100. Idealna dla uczniów klas 2, 3 i 4. Krótko, kolorowo i bez stresu: kilka minut dziennie wystarczy, żeby z każdym dniem znać na pamięć coraz więcej działań.
+Mattaboo by Revers to gra, z którą dziecko w wieku 6–12 lat uczy się tabliczki mnożenia i dzielenia do 100, a dla chętnych do 12×12. Idealna dla uczniów klas 2, 3 i 4. Krótko, kolorowo i bez stresu: kilka minut dziennie wystarczy, żeby z każdym dniem znać na pamięć coraz więcej działań.
 
 CZTERY RODZAJE GRY
 • Mnożenie: 10 pytań w rundzie, duże przyciski jak na kalkulatorze.
@@ -79,7 +79,7 @@ BEZPIECZNIE DLA DZIECI
 • Zakup jest chroniony bramką dla rodzica, więc dziecko niczego nie kupi przypadkiem.
 
 5 DNI ZA DARMO, POTEM JEDNA OPŁATA
-Całą grę można wypróbować za darmo przez 5 dni. Potem jedna opłata odblokowuje wszystko na zawsze: mnożenie, dzielenie, tryb mieszany, grę na czas i planszę 10×10. Płacisz tylko raz, bez abonamentu i bez ukrytych kosztów. Zakup działa na wszystkich urządzeniach z tym samym kontem Apple lub Google.
+Całą grę można wypróbować za darmo przez 5 dni. Potem jedna opłata odblokowuje wszystko na zawsze: mnożenie, dzielenie, tryb mieszany, grę na czas, planszę i tabliczkę do 12×12. Płacisz tylko raz, bez abonamentu i bez ukrytych kosztów. Zakup działa na wszystkich urządzeniach z tym samym kontem Apple lub Google.
 
 Mattaboo powstał w Polsce, z myślą o dzieciach, rodzicach i nauczycielach. Masz pytanie albo pomysł? Napisz: kontakt@revers.com.pl
 
