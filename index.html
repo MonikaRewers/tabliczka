@@ -10,7 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mattaboo">
 <meta name="author" content="Revers, revers.com.pl">
-<meta name="description" content="Nauka tabliczki mnożenia i dzielenia dla dzieci 6–12 lat.">
+<meta name="description" content="Mattaboo – gra do nauki tabliczki mnożenia i dzielenia dla dzieci 6–12 lat. Trzy kolekcje zwierzątek, dyplomy i raport dla rodzica. Bez reklam. Już w App Store.">
+<link rel="canonical" href="https://mattaboo.revers.com.pl/">
 <title>Mattaboo – tabliczka mnożenia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chakra+Petch:wght@600;700&family=Nunito:wght@600;800&display=swap">
@@ -813,6 +814,8 @@ const LANG_LIST=Object.keys(I18N);
 let LG=(function(){
   try{const q=new URLSearchParams(location.search).get("lang");if(q&&I18N[q]){localStorage.setItem(LANG_KEY,q);return q}
     const s=localStorage.getItem(LANG_KEY);if(s&&I18N[s])return s}catch(e){}
+  // Roboty wyszukiwarek (Googlebot ma przeglądarkę po angielsku) dostają wersję polską, żeby w Google był polski tytuł i opis.
+  if(/bot|crawl|spider|slurp|google-inspectiontool|lighthouse/i.test(navigator.userAgent||""))return "pl";
   for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""])){const c=String(l).slice(0,2).toLowerCase();if(I18N[c])return c}
   return "en";
 })();
