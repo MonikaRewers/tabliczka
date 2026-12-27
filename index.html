@@ -254,6 +254,7 @@ body[data-style="mistrz"] .trick{background:rgba(255,201,40,.1)}
 .dfinal{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:800}
 .dfinal span{display:flex;flex-direction:column;align-items:center}.dfinal small{font-family:var(--body);color:var(--muted);font-size:.95rem;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dfinal b{font-size:3rem;color:var(--pink);line-height:1}.dfinal i{font-style:normal;font-size:2.4rem}
+.agerow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}.agerow b{font-family:var(--display);font-size:1.1rem}
 .mode.duelbtn .sym{font-size:3.2rem;top:auto;bottom:-4px;right:10px}
 </style>
 
@@ -356,7 +357,7 @@ I18N.pl={
  bRestart:"Zacznij od nowa",bSure:"Na pewno?",bClear:"Tak, wyczyść planszę",bUseEraser:"Weź gumkę 🧽, żeby zmazać to pole.",
  bNeed2:"Odpowiedz dobrze 2 razy z rzędu, a dostaniesz gumkę do zmazania błędu.",bOops:(r,c,v)=>`Ups, ${r} × ${c} to nie ${v}. Pole zostaje przekreślone.`,
  bGot:"🧽 Masz gumkę! Możesz zmazać jedno przekreślone pole.",bMisses:n=>`Pomyłek po drodze: ${n}`,bSee:"Zobacz planszę",
- duel:"Pojedynek",duelSub:"we dwoje na jednym telefonie",duelHow:"Połóż telefon płasko między graczami. Każdy ma swoją połowę ekranu i to samo działanie. Punkt dostaje ten, kto pierwszy poda dobry wynik.",duelVs:"Z kim grasz?",guest:"Gość",duelWhat:"Co ćwiczymy?",duelHandi:"Fory: kto czeka chwilę, zanim może odpowiedzieć?",nobody:"Nikt",duelGo:"Start pojedynku!",duelReady:"Gotowi?",duelPoint:"Punkt!",duelMiss:"Pudło!",duelNobody:"Nikt nie trafił",duelWins:n=>`Wygrywa ${n}!`,duelTie:"Remis!",duelReview:"Do powtórki",duelRematch:"Rewanż",duelQuit:"Zakończ pojedynek",duelWait:"Fory…",duelAll:"Wszystko dobrze. Brawo, nic do powtórki!"
+ duel:"Pojedynek",duelSub:"we dwoje na jednym telefonie",duelHow:"Połóż telefon płasko między graczami. Każdy ma swoją połowę ekranu i to samo działanie. Punkt dostaje ten, kto pierwszy poda dobry wynik. Za złą odpowiedź są 2 sekundy przerwy.",duelVs:"Z kim grasz?",guest:"Gość",duelWhat:"Co ćwiczymy?",duelAge:"Ile lat mają gracze?",ageKid:"do 14 lat",ageOld:"powyżej 14 lat",duelAgeNote:"Gracz powyżej 14 lat czeka 2 sekundy, zanim może odpowiedzieć. Tak jest sprawiedliwie. Gdy obaj są w tej samej grupie, nikt nie czeka.",duelGo:"Start pojedynku!",duelReady:"Gotowi?",duelPoint:"Punkt!",duelMiss:"Pudło!",duelNobody:"Nikt nie trafił",duelWins:n=>`Wygrywa ${n}!`,duelTie:"Remis!",duelReview:"Do powtórki",duelRematch:"Rewanż",duelQuit:"Zakończ pojedynek",duelWait:"Fory…",duelAll:"Wszystko dobrze. Brawo, nic do powtórki!"
 };
 I18N.en={
  appName:"Mattaboo",appTitle:"Mattaboo – Times Tables",lang:"Language",
@@ -438,7 +439,7 @@ I18N.en={
  bRestart:"Start again",bSure:"Are you sure?",bClear:"Yes, clear the board",bUseEraser:"Use the rubber 🧽 to rub out this square.",
  bNeed2:"Get 2 right in a row and you'll win a rubber to rub out a mistake.",bOops:(r,c,v)=>`Oops, ${r} × ${c} isn't ${v}. The square gets crossed out.`,
  bGot:"🧽 You've got a rubber! You can rub out one crossed-out square.",bMisses:n=>`Mistakes along the way: ${n}`,bSee:"See the board",
- duel:"Duel",duelSub:"two players, one phone",duelHow:"Lay the phone flat between the players. Each one gets half of the screen and the same sum. The first to give the right answer scores a point.",duelVs:"Who are you playing with?",guest:"Guest",duelWhat:"What shall we practise?",duelHandi:"Head start: who waits a moment before answering?",nobody:"Nobody",duelGo:"Start the duel!",duelReady:"Ready?",duelPoint:"Point!",duelMiss:"Oops!",duelNobody:"Nobody got it",duelWins:n=>`${n} wins!`,duelTie:"It's a draw!",duelReview:"To practise again",duelRematch:"Rematch",duelQuit:"End the duel",duelWait:"Wait…",duelAll:"All correct. Well done, nothing to practise again!"
+ duel:"Duel",duelSub:"two players, one phone",duelHow:"Lay the phone flat between the players. Each one gets half of the screen and the same sum. The first to give the right answer scores a point. A wrong answer means a 2-second break.",duelVs:"Who are you playing with?",guest:"Guest",duelWhat:"What shall we practise?",duelAge:"How old are the players?",ageKid:"14 or under",ageOld:"over 14",duelAgeNote:"A player over 14 waits 2 seconds before they can answer. That keeps it fair. If both are in the same group, nobody waits.",duelGo:"Start the duel!",duelReady:"Ready?",duelPoint:"Point!",duelMiss:"Oops!",duelNobody:"Nobody got it",duelWins:n=>`${n} wins!`,duelTie:"It's a draw!",duelReview:"To practise again",duelRematch:"Rematch",duelQuit:"End the duel",duelWait:"Wait…",duelAll:"All correct. Well done, nothing to practise again!"
 };
 I18N.de={
  appName:"Mattaboo",appTitle:"Mattaboo – Einmaleins",lang:"Sprache",
@@ -520,7 +521,7 @@ I18N.de={
  bRestart:"Von vorn anfangen",bSure:"Bist du sicher?",bClear:"Ja, Tafel leeren",bUseEraser:"Nimm den Radiergummi 🧽, um dieses Feld wegzuradieren.",
  bNeed2:"Antworte 2-mal hintereinander richtig, dann bekommst du einen Radiergummi.",bOops:(r,c,v)=>`Hoppla, ${r} × ${c} ist nicht ${v}. Das Feld wird durchgestrichen.`,
  bGot:"🧽 Du hast einen Radiergummi! Du kannst ein durchgestrichenes Feld wegradieren.",bMisses:n=>`Fehler unterwegs: ${n}`,bSee:"Tafel ansehen",
- duel:"Duell",duelSub:"zu zweit an einem Handy",duelHow:"Leg das Handy flach zwischen die Spieler. Jeder hat seine Hälfte des Bildschirms und dieselbe Aufgabe. Wer zuerst richtig antwortet, bekommt den Punkt.",duelVs:"Mit wem spielst du?",guest:"Gast",duelWhat:"Was üben wir?",duelHandi:"Vorsprung: Wer wartet kurz, bevor er antworten darf?",nobody:"Niemand",duelGo:"Duell starten!",duelReady:"Bereit?",duelPoint:"Punkt!",duelMiss:"Daneben!",duelNobody:"Niemand hatte recht",duelWins:n=>`${n} gewinnt!`,duelTie:"Unentschieden!",duelReview:"Zum Wiederholen",duelRematch:"Revanche",duelQuit:"Duell beenden",duelWait:"Warten…",duelAll:"Alles richtig. Super, nichts zu wiederholen!"
+ duel:"Duell",duelSub:"zu zweit an einem Handy",duelHow:"Leg das Handy flach zwischen die Spieler. Jeder hat seine Hälfte des Bildschirms und dieselbe Aufgabe. Wer zuerst richtig antwortet, bekommt den Punkt. Nach einer falschen Antwort gibt es 2 Sekunden Pause.",duelVs:"Mit wem spielst du?",guest:"Gast",duelWhat:"Was üben wir?",duelAge:"Wie alt sind die Spieler?",ageKid:"bis 14",ageOld:"über 14",duelAgeNote:"Wer über 14 ist, wartet 2 Sekunden, bevor er antworten darf. So ist es fair. Sind beide in derselben Gruppe, wartet niemand.",duelGo:"Duell starten!",duelReady:"Bereit?",duelPoint:"Punkt!",duelMiss:"Daneben!",duelNobody:"Niemand hatte recht",duelWins:n=>`${n} gewinnt!`,duelTie:"Unentschieden!",duelReview:"Zum Wiederholen",duelRematch:"Revanche",duelQuit:"Duell beenden",duelWait:"Warten…",duelAll:"Alles richtig. Super, nichts zu wiederholen!"
 };
 I18N.fr={
  appName:"Mattaboo",appTitle:"Mattaboo – Apprends tes tables",lang:"Langue",
@@ -602,7 +603,7 @@ I18N.fr={
  bRestart:"Recommencer",bSure:"Tu es sûr ?",bClear:"Oui, vider la grille",bUseEraser:"Prends la gomme 🧽 pour effacer cette case.",
  bNeed2:"Réponds juste 2 fois d'affilée et tu gagneras une gomme pour effacer une erreur.",bOops:(r,c,v)=>`Oups, ${r} × ${c} ne fait pas ${v}. La case est barrée.`,
  bGot:"🧽 Tu as une gomme ! Tu peux effacer une case barrée.",bMisses:n=>`Erreurs en chemin : ${n}`,bSee:"Voir la grille",
- duel:"Duel",duelSub:"à deux sur un seul téléphone",duelHow:"Pose le téléphone à plat entre les joueurs. Chacun a sa moitié d'écran et le même calcul. Le premier qui donne la bonne réponse gagne le point.",duelVs:"Avec qui joues-tu ?",guest:"Invité",duelWhat:"Qu'est-ce qu'on révise ?",duelHandi:"Avantage : qui attend un peu avant de répondre ?",nobody:"Personne",duelGo:"Lancer le duel !",duelReady:"Prêts ?",duelPoint:"Point !",duelMiss:"Raté !",duelNobody:"Personne n'a trouvé",duelWins:n=>`${n} gagne !`,duelTie:"Égalité !",duelReview:"À revoir",duelRematch:"Revanche",duelQuit:"Arrêter le duel",duelWait:"Attends…",duelAll:"Tout est juste. Bravo, rien à revoir !"
+ duel:"Duel",duelSub:"à deux sur un seul téléphone",duelHow:"Pose le téléphone à plat entre les joueurs. Chacun a sa moitié d'écran et le même calcul. Le premier qui donne la bonne réponse gagne le point. Une mauvaise réponse, c'est 2 secondes de pause.",duelVs:"Avec qui joues-tu ?",guest:"Invité",duelWhat:"Qu'est-ce qu'on révise ?",duelAge:"Quel âge ont les joueurs ?",ageKid:"14 ans ou moins",ageOld:"plus de 14 ans",duelAgeNote:"Un joueur de plus de 14 ans attend 2 secondes avant de pouvoir répondre. C'est plus juste. Si les deux sont dans le même groupe, personne n'attend.",duelGo:"Lancer le duel !",duelReady:"Prêts ?",duelPoint:"Point !",duelMiss:"Raté !",duelNobody:"Personne n'a trouvé",duelWins:n=>`${n} gagne !`,duelTie:"Égalité !",duelReview:"À revoir",duelRematch:"Revanche",duelQuit:"Arrêter le duel",duelWait:"Attends…",duelAll:"Tout est juste. Bravo, rien à revoir !"
 };
 I18N.nl={
  appName:"Mattaboo",appTitle:"Mattaboo – Tafels oefenen",lang:"Taal",
@@ -684,7 +685,7 @@ I18N.nl={
  bRestart:"Opnieuw beginnen",bSure:"Weet je het zeker?",bClear:"Ja, maak het bord leeg",bUseEraser:"Pak de gum 🧽 om dit vakje uit te gummen.",
  bNeed2:"Geef 2 keer op rij het goede antwoord, dan krijg je een gum om een fout uit te gummen.",bOops:(r,c,v)=>`Oeps, ${r} × ${c} is geen ${v}. Het vakje wordt doorgestreept.`,
  bGot:"🧽 Je hebt een gum! Je mag één doorgestreept vakje uitgummen.",bMisses:n=>`Fouten onderweg: ${n}`,bSee:"Bekijk het bord",
- duel:"Duel",duelSub:"met z'n tweeën op één telefoon",duelHow:"Leg de telefoon plat tussen de spelers. Ieder heeft een eigen helft van het scherm en dezelfde som. Wie als eerste het goede antwoord geeft, krijgt het punt.",duelVs:"Met wie speel je?",guest:"Gast",duelWhat:"Wat oefenen we?",duelHandi:"Voorsprong: wie wacht even voordat hij mag antwoorden?",nobody:"Niemand",duelGo:"Start het duel!",duelReady:"Klaar?",duelPoint:"Punt!",duelMiss:"Mis!",duelNobody:"Niemand had het goed",duelWins:n=>`${n} wint!`,duelTie:"Gelijkspel!",duelReview:"Nog eens oefenen",duelRematch:"Revanche",duelQuit:"Duel stoppen",duelWait:"Wachten…",duelAll:"Alles goed. Knap, niets om te oefenen!"
+ duel:"Duel",duelSub:"met z'n tweeën op één telefoon",duelHow:"Leg de telefoon plat tussen de spelers. Ieder heeft een eigen helft van het scherm en dezelfde som. Wie als eerste het goede antwoord geeft, krijgt het punt. Een fout antwoord kost 2 seconden pauze.",duelVs:"Met wie speel je?",guest:"Gast",duelWhat:"Wat oefenen we?",duelAge:"Hoe oud zijn de spelers?",ageKid:"t/m 14 jaar",ageOld:"ouder dan 14",duelAgeNote:"Een speler ouder dan 14 wacht 2 seconden voordat hij mag antwoorden. Zo is het eerlijk. Zitten beiden in dezelfde groep, dan wacht niemand.",duelGo:"Start het duel!",duelReady:"Klaar?",duelPoint:"Punt!",duelMiss:"Mis!",duelNobody:"Niemand had het goed",duelWins:n=>`${n} wint!`,duelTie:"Gelijkspel!",duelReview:"Nog eens oefenen",duelRematch:"Revanche",duelQuit:"Duel stoppen",duelWait:"Wachten…",duelAll:"Alles goed. Knap, niets om te oefenen!"
 };
 I18N.it={
  appName:"Mattaboo",appTitle:"Mattaboo – Tabelline",lang:"Lingua",
@@ -766,7 +767,7 @@ I18N.it={
  bRestart:"Ricomincia",bSure:"Sei sicuro?",bClear:"Sì, svuota la tabella",bUseEraser:"Usa la gomma 🧽 per cancellare questa casella.",
  bNeed2:"Rispondi giusto 2 volte di fila e vincerai una gomma per cancellare un errore.",bOops:(r,c,v)=>`Ops, ${r} × ${c} non fa ${v}. La casella viene barrata.`,
  bGot:"🧽 Hai una gomma! Puoi cancellare una casella barrata.",bMisses:n=>`Errori lungo la strada: ${n}`,bSee:"Guarda la tabella",
- duel:"Sfida",duelSub:"in due su un solo telefono",duelHow:"Appoggia il telefono in piano tra i giocatori. Ognuno ha la sua metà dello schermo e la stessa operazione. Il punto va a chi dà per primo il risultato giusto.",duelVs:"Con chi giochi?",guest:"Ospite",duelWhat:"Cosa ripassiamo?",duelHandi:"Vantaggio: chi aspetta un attimo prima di rispondere?",nobody:"Nessuno",duelGo:"Inizia la sfida!",duelReady:"Pronti?",duelPoint:"Punto!",duelMiss:"Sbagliato!",duelNobody:"Nessuno ha indovinato",duelWins:n=>`Vince ${n}!`,duelTie:"Pareggio!",duelReview:"Da ripassare",duelRematch:"Rivincita",duelQuit:"Termina la sfida",duelWait:"Aspetta…",duelAll:"Tutto giusto. Bravi, niente da ripassare!"
+ duel:"Sfida",duelSub:"in due su un solo telefono",duelHow:"Appoggia il telefono in piano tra i giocatori. Ognuno ha la sua metà dello schermo e la stessa operazione. Il punto va a chi dà per primo il risultato giusto. Una risposta sbagliata costa 2 secondi di pausa.",duelVs:"Con chi giochi?",guest:"Ospite",duelWhat:"Cosa ripassiamo?",duelAge:"Quanti anni hanno i giocatori?",ageKid:"fino a 14 anni",ageOld:"più di 14 anni",duelAgeNote:"Chi ha più di 14 anni aspetta 2 secondi prima di rispondere. Così è giusto. Se sono nello stesso gruppo, nessuno aspetta.",duelGo:"Inizia la sfida!",duelReady:"Pronti?",duelPoint:"Punto!",duelMiss:"Sbagliato!",duelNobody:"Nessuno ha indovinato",duelWins:n=>`Vince ${n}!`,duelTie:"Pareggio!",duelReview:"Da ripassare",duelRematch:"Rivincita",duelQuit:"Termina la sfida",duelWait:"Aspetta…",duelAll:"Tutto giusto. Bravi, niente da ripassare!"
 };
 I18N.es={
  appName:"Mattaboo",appTitle:"Mattaboo – Aprende las tablas",lang:"Idioma",
@@ -848,7 +849,7 @@ I18N.es={
  bRestart:"Empezar de nuevo",bSure:"¿Seguro?",bClear:"Sí, vaciar el tablero",bUseEraser:"Usa la goma 🧽 para borrar esta casilla.",
  bNeed2:"Responde bien 2 veces seguidas y ganarás una goma para borrar un error.",bOops:(r,c,v)=>`Uy, ${r} × ${c} no es ${v}. La casilla queda tachada.`,
  bGot:"🧽 ¡Tienes una goma! Puedes borrar una casilla tachada.",bMisses:n=>`Errores por el camino: ${n}`,bSee:"Ver el tablero",
- duel:"Duelo",duelSub:"dos jugadores, un teléfono",duelHow:"Deja el teléfono plano entre los jugadores. Cada uno tiene su mitad de pantalla y la misma operación. El punto es para quien dé primero el resultado correcto.",duelVs:"¿Con quién juegas?",guest:"Invitado",duelWhat:"¿Qué practicamos?",duelHandi:"Ventaja: ¿quién espera un momento antes de responder?",nobody:"Nadie",duelGo:"¡Empieza el duelo!",duelReady:"¿Listos?",duelPoint:"¡Punto!",duelMiss:"¡Fallo!",duelNobody:"Nadie acertó",duelWins:n=>`¡Gana ${n}!`,duelTie:"¡Empate!",duelReview:"Para repasar",duelRematch:"Revancha",duelQuit:"Terminar el duelo",duelWait:"Espera…",duelAll:"Todo correcto. ¡Muy bien, nada que repasar!"
+ duel:"Duelo",duelSub:"dos jugadores, un teléfono",duelHow:"Deja el teléfono plano entre los jugadores. Cada uno tiene su mitad de pantalla y la misma operación. El punto es para quien dé primero el resultado correcto. Una respuesta incorrecta supone 2 segundos de pausa.",duelVs:"¿Con quién juegas?",guest:"Invitado",duelWhat:"¿Qué practicamos?",duelAge:"¿Cuántos años tienen los jugadores?",ageKid:"hasta 14 años",ageOld:"más de 14 años",duelAgeNote:"Quien tiene más de 14 años espera 2 segundos antes de responder. Así es justo. Si los dos están en el mismo grupo, nadie espera.",duelGo:"¡Empieza el duelo!",duelReady:"¿Listos?",duelPoint:"¡Punto!",duelMiss:"¡Fallo!",duelNobody:"Nadie acertó",duelWins:n=>`¡Gana ${n}!`,duelTie:"¡Empate!",duelReview:"Para repasar",duelRematch:"Revancha",duelQuit:"Terminar el duelo",duelWait:"Espera…",duelAll:"Todo correcto. ¡Muy bien, nada que repasar!"
 };
 const LANG_LIST=Object.keys(I18N);
 let LG=(function(){
@@ -1217,7 +1218,11 @@ function finish(){
    Cyfry łapiemy na pointerdown, bo zwykłe kliknięcie gubi stuknięcia, gdy dwie osoby naciskają naraz. */
 let D=null;
 const DUEL_N=10;
-function duelCfg(){const c=db.duel||(db.duel={kind:"mul",opp:"guest",hp:-1,hs:2});if(c.opp!=="guest"&&!db.profiles.some(p=>p.id===c.opp&&p.id!==db.current))c.opp="guest";return c}
+function duelCfg(){const c=db.duel||(db.duel={kind:"mul",opp:"guest",guestOld:true});if(c.guestOld===undefined)c.guestOld=true;
+  if(c.opp!=="guest"&&!db.profiles.some(p=>p.id===c.opp&&p.id!==db.current))c.opp="guest";return c}
+/* Fory: gracz powyżej 14 lat czeka 2 s przed każdą odpowiedzią. Zapisujemy tylko „do 14 / powyżej 14”, bez dokładnego wieku, i tylko na tym telefonie. */
+const DUEL_OLD_MS=2000;
+const isOld=(x,c)=>x?!!x.old:!!c.guestOld;
 function vDuelSetup(){
   const p=me(),c=duelCfg(),others=db.profiles.filter(x=>x.id!==p.id);setStyle();
   const opp=c.opp==="guest"?null:db.profiles.find(x=>x.id===c.opp);
@@ -1229,22 +1234,22 @@ function vDuelSetup(){
    <div class="choices" id="opp">${others.map(o=>`<button class="choice" data-o="${o.id}" aria-pressed="${c.opp===o.id}">${(o.style==="mistrz"?SPACE_A:ZOO_A)[o.animal]} ${esc(o.name.replace("Przykład: ",""))}</button>`).join("")}<button class="choice" data-o="guest" aria-pressed="${c.opp==="guest"}">👤 ${L.guest}</button></div>
    <div class="label" style="margin-top:14px">${L.duelWhat}</div>
    <div class="choices" id="kind">${[["mul","× "+L.mul],["div",L.divSym+" "+L.div],["mix","± "+L.mix]].map(([k,t])=>`<button class="choice" data-k="${k}" aria-pressed="${c.kind===k}">${t}</button>`).join("")}</div>
-   <div class="label" style="margin-top:14px">${L.duelHandi}</div>
-   <div class="choices" id="hp">${[[-1,L.nobody],[0,esc(n1)],[1,esc(n2)]].map(([k,t])=>`<button class="choice" data-h="${k}" aria-pressed="${c.hp===k}">${t}</button>`).join("")}</div>
-   ${c.hp>=0?`<div class="choices" id="hs" style="margin-top:8px">${[2,4].map(k=>`<button class="choice" data-s="${k}" aria-pressed="${c.hs===k}">⏳ ${k} s</button>`).join("")}</div>`:""}
+   <div class="label" style="margin-top:14px">${L.duelAge}</div>
+   ${[[p,n1,"me"],[opp,n2,"opp"]].map(([x,n,w])=>`<div class="agerow"><b>${esc(n)}</b><div class="choices" data-w="${w}">${[[0,L.ageKid],[1,L.ageOld]].map(([k,t])=>`<button class="choice" data-a="${k}" aria-pressed="${+isOld(x,c)===k}">${t}</button>`).join("")}</div></div>`).join("")}
+   <p style="margin:8px 0 0;color:var(--muted);font-size:.9rem">⏳ ${L.duelAgeNote}</p>
   </div>
   <button class="big" id="go">${L.duelGo}</button>`;
   app.querySelector(".back").onclick=vHome;
   app.querySelectorAll("#opp .choice").forEach(b=>b.onclick=()=>{c.opp=b.dataset.o;save();vDuelSetup()});
   app.querySelectorAll("#kind .choice").forEach(b=>b.onclick=()=>{c.kind=b.dataset.k;save();vDuelSetup()});
-  app.querySelectorAll("#hp .choice").forEach(b=>b.onclick=()=>{c.hp=+b.dataset.h;save();vDuelSetup()});
-  app.querySelectorAll("#hs .choice").forEach(b=>b.onclick=()=>{c.hs=+b.dataset.s;save();vDuelSetup()});
+  app.querySelectorAll(".agerow .choice").forEach(b=>b.onclick=()=>{const v=b.dataset.a==="1",w=b.parentNode.dataset.w;
+    if(w==="me")p.old=v;else if(opp)opp.old=v;else c.guestOld=v;save();vDuelSetup()});
   app.querySelector("#go").onclick=duelStart;
 }
 function duelStart(){
   const p=me(),c=duelCfg(),opp=c.opp==="guest"?null:db.profiles.find(x=>x.id===c.opp);
-  const pl=(x,fb)=>({name:x?x.name.replace("Przykład: ",""):fb,em:x?(x.style==="mistrz"?SPACE_A:ZOO_A)[x.animal]:"👤",score:0,input:"",locked:false,wait:0});
-  D={kind:c.kind,N:TN(p),i:0,q:null,lock:true,done:false,used:[],review:[],timers:[],hp:c.hp,hs:c.hs,p:[pl(p,"1"),pl(opp,L.guest)]};
+  const pl=(x,fb)=>({name:x?x.name.replace("Przykład: ",""):fb,em:x?(x.style==="mistrz"?SPACE_A:ZOO_A)[x.animal]:"👤",score:0,input:"",locked:false,wait:0,old:isOld(x,c)});
+  D={kind:c.kind,N:TN(p),i:0,q:null,lock:true,done:false,used:[],review:[],timers:[],p:[pl(p,"1"),pl(opp,L.guest)]};
   vDuel();duelCount(3);
 }
 function duelLater(fn,ms){if(D)D.timers.push(setTimeout(fn,ms))}
@@ -1281,13 +1286,19 @@ function duelNext(){
   if(D.i>=DUEL_N)return duelFinish();
   D.q=duelQ();D.i++;D.lock=false;
   document.getElementById("dround").textContent=document.getElementById("dround2").textContent=D.i+"/"+DUEL_N;
-  [0,1].forEach(s=>{const P=D.p[s];P.input="";P.locked=false;P.wait=0;
+  D.missed=false;
+  [0,1].forEach(s=>{const P=D.p[s];P.input="";P.locked=false;P.wait=0;P.miss=0;
     duelSet(s,`<span class="dexpr">${D.q.text} = <span class="ans" id="an${s}">?</span></span>`);
     document.getElementById("dk"+s).classList.remove("off","waiting")});
-  if(D.hp>=0&&D.hs>0){const s=D.hp,P=D.p[s],box=document.getElementById("dk"+s),w=document.getElementById("dw"+s);
-    P.wait=Date.now()+D.hs*1000;box.classList.add("waiting");
-    const tick=()=>{if(!D||D.done||!P.wait)return;const left=Math.ceil((P.wait-Date.now())/1000);
-      if(left<=0){P.wait=0;box.classList.remove("waiting");return}w.textContent="⏳ "+left;duelLater(tick,200)};tick()}
+  /* czeka tylko starszy z dwojga; gdy obaj są w tej samej grupie wieku, nikt nie czeka */
+  if(D.p[0].old!==D.p[1].old)duelWait(D.p[0].old?0:1,DUEL_OLD_MS);
+}
+/* klawiatura gracza czeka (fory albo kara za złą odpowiedź); po czasie wywołuje then() */
+function duelWait(s,ms,then){
+  const P=D.p[s],box=document.getElementById("dk"+s),w=document.getElementById("dw"+s),tok=(P.wt=(P.wt||0)+1),qi=D.i;
+  P.wait=Date.now()+ms;box.classList.add("waiting");
+  const tick=()=>{if(!D||D.done||P.wt!==tok||D.i!==qi||D.lock)return;const left=Math.ceil((P.wait-Date.now())/1000);
+    if(left<=0){P.wait=0;box.classList.remove("waiting");if(then)then();return}w.textContent="⏳ "+left;duelLater(tick,200)};tick();
 }
 function duelPress(s,k){
   if(!D||D.lock||D.done)return;const P=D.p[s];
@@ -1301,14 +1312,18 @@ function duelCheck(s){
   const P=D.p[s],O=D.p[1-s],q=D.q,sol=`${q.text} = <b>${q.ans}</b>`;
   if(+P.input===q.ans){
     D.lock=true;P.score++;document.getElementById("sc"+s).textContent=P.score;
-    if(O.locked)D.review.push(q);
+    if(D.missed)D.review.push(q);
     duelSet(s,`<span class="dwin">✓ ${L.duelPoint}</span><span class="dsol">${sol}</span>`,"good");
     duelSet(1-s,`<span class="dlose">${P.em} ${esc(P.name)}</span><span class="dsol">${sol}</span>`,"other");
     [0,1].forEach(x=>document.getElementById("dk"+x).classList.add("off"));
     duelLater(duelNext,1700);
   }else{
+    /* zła odpowiedź: 2 sekundy kary i można spróbować jeszcze raz; druga pomyłka przy tym samym działaniu blokuje gracza do następnego */
+    P.miss++;D.missed=true;
+    duelSet(s,`<span class="dexpr">${q.text} = <s>${esc(P.input)}</s></span><span class="dmiss">${P.miss<2?L.duelMiss+" ⏳ 2 s":L.duelMiss}</span>`,"bad shake");
+    P.input="";
+    if(P.miss<2){duelWait(s,2000,()=>duelSet(s,`<span class="dexpr">${q.text} = <span class="ans" id="an${s}">?</span></span>`));return}
     P.locked=true;document.getElementById("dk"+s).classList.add("off");
-    duelSet(s,`<span class="dexpr">${q.text} = <s>${esc(P.input)}</s></span><span class="dmiss">${L.duelMiss}</span>`,"bad shake");
     if(O.locked){D.lock=true;D.review.push(q);
       duelLater(()=>[0,1].forEach(x=>duelSet(x,`<span class="dlose">${L.duelNobody}</span><span class="dsol">${sol}</span>`,"other")),600);
       duelLater(duelNext,2600)}
