@@ -928,7 +928,11 @@ const daysLeft=()=>Math.max(0,TRIAL_DAYS-Math.floor((Date.now()-db.firstRun)/864
    (data zapisana na telefonie), bez zakupu i bez bramki dla rodzica. */
 const NATIVE_TRIAL_DAYS=5;
 const trialUsed=()=>!!db.trialStart;
-const trialDaysLeft=()=>db.trialStart?Math.max(0,Math.ceil((db.trialStart+NATIVE_TRIAL_DAYS*864e5-Date.now())/864e5)):0;
+/* Test zamknięty w Google Play: do 15 stycznia 2027 (czas polski) cała aplikacja działa na Androidzie za darmo,
+   także u testerów, którym 5 dni próby już minęło. Potem wraca zwykła próba. iPhone bez zmian. */
+const ANDROID_TEST_UNTIL=new Date("2027-01-16T00:00:00+01:00").getTime();
+const androidTestOn=()=>NATIVE&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="android"&&Date.now()<ANDROID_TEST_UNTIL;
+const trialDaysLeft=()=>androidTestOn()?Math.ceil((ANDROID_TEST_UNTIL-Date.now())/864e5):db.trialStart?Math.max(0,Math.ceil((db.trialStart+NATIVE_TRIAL_DAYS*864e5-Date.now())/864e5)):0;
 const trialOn=()=>NATIVE&&trialDaysLeft()>0;
 /* build 3 mógł zapisać zastępczą datę 1 (próba z zakupu bez daty): taką próbę zaczynamy od nowa */
 if(NATIVE&&(!db.trialStart||db.trialStart<1e12)){db.trialStart=Date.now();save()}
@@ -1719,10 +1723,12 @@ function vStoreUnlock(){
   const S=storeApi(),offline=()=>say(L.offline,"var(--red)");
   const tb=app.querySelector("#try");if(tb)tb.onclick=startTrial;
   app.querySelector("#buy").onclick=()=>{
-    const p=S&&storeReady&&S.get(PRODUCT_ID),offer=p&&p.getOffer();if(!offer)return offline();
-    say(L.connecting);afterUnlock=done;
+    const p=S&&storeReady&&S.get(PRODUCT_ID),offer=p&&p.getOffer();
+    /* bez oferty: pokaż, co dokładnie nie działa (skrót na końcu komunikatu pomaga znaleźć przyczynę) */
+    if(!offer){say(L.offline+" ("+(!S?"brak-wtyczki":!storeReady?"sklep-niegotowy":!p?"brak-produktu":"brak-oferty")+")","var(--red)");m.scrollIntoView({block:"center"});return}
+    say(L.connecting);m.scrollIntoView({block:"center"});afterUnlock=done;
     S.order(offer).then(err=>{if(!err)return;afterUnlock=null;
-      say(err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?L.cancelled:L.buyFail,err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?"":"var(--red)")})};
+      say(err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?L.cancelled:L.buyFail+" ("+err.code+(err.message?": "+err.message:"")+")",err.code===CdvPurchase.ErrorCode.PAYMENT_CANCELLED?"":"var(--red)")})};
   app.querySelector("#restore").onclick=()=>{
     if(!S||!storeReady)return offline();
     say(L.checking);afterUnlock=done;
