@@ -1099,7 +1099,8 @@ function vHome(){
     b.innerHTML=`<b>🎉 Dzień Tabliczki Mnożenia!</b>Cała aplikacja za darmo do 26 listopada: dzielenie, mieszane i gra na czas. Zostało ${dl} ${dl===1?"dzień":"dni"}.`;
     app.querySelector(".modes").before(b);
     const u=document.createElement("button");u.className="big alt";u.textContent="Zostaw na zawsze za "+PRICE;u.onclick=vUnlock;app.appendChild(u);
-  }else if(!isFull()){const u=document.createElement("button");u.className="big";u.textContent=NATIVE?L.unlockAll:L.unlockAllFor(PRICE);u.onclick=vUnlock;app.appendChild(u);
+  }else if(!isFull()){const u=document.createElement("button");u.className="big";if(androidTestOn())u.style.display="none";   /* test na Androidzie: wszystko otwarte, zakupu jeszcze nie ma, więc bez przycisku */
+    u.textContent=NATIVE?L.unlockAll:L.unlockAllFor(PRICE);u.onclick=vUnlock;app.appendChild(u);
     if(promoSoon()){const b=document.createElement("p");b.className="note";b.innerHTML="🎉 <b>20 listopada: Dzień Tabliczki Mnożenia.</b> Od 20 do 26 listopada cała aplikacja za darmo!";app.appendChild(b)}
     if(NATIVE&&!trialUsed()){const t=document.createElement("button");t.className="big alt";t.textContent="🎁 "+L.trialTry;t.onclick=()=>parentGate(startTrial);app.appendChild(t)}
     const n=document.createElement("p");n.className="note";const d=daysLeft();n.textContent=NATIVE?(trialOn()?L.trialOn(trialDaysLeft()):trialUsed()?L.trialEnded:L.trialNative):d>0?L.trialOn(d):L.trialOver;app.appendChild(n)}
